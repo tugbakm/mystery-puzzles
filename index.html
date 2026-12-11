@@ -305,7 +305,6 @@
             border: none !important;
         }
 
-        /* Blok ayırıcı kalın çizgiler */
         .thick-right {
             border-right: 2.5px solid var(--border) !important;
         }
@@ -593,7 +592,7 @@
                     id: "baron",
                     name: "Baron Kızıltuğ",
                     short: "Baron",
-                    icon: " monocle 🧐",
+                    icon: "🧐",
                     desc: "Eski kıtanın en nadir saatlerini toplayan, soğukkanlı bir aristokrat.",
                     meta: "Erkek • 1.80 • Sağlak • Gri Gözlü"
                 },
@@ -771,16 +770,111 @@
             ],
             hint: "Profesör Mermer mahzene inmediyse ve Bay Altınkese İç Avlu'daysa, Arşiv Mahzeni'nde kimin olduğunu hemen bulabilirsin!",
             solution: {
-                suspect: "prof",
+                suspect: "arch",
                 weapon: "bust",
                 place: "hall"
             },
             closingStory: "Harika iş! Profesör Mermer, Heykel Galerisi'ndeki Bronz Büst ile küratörü susturmuştu."
+        },
+        {
+            title: "4. Gala Gecesi ve Kırık Kristal",
+            story: "Çıkarım Ustası Logico, şehrin en şatafatlı sanat ödülleri gecesinde kırmızı halıdan içeri adım attığında kuliste büyük bir karmaşa yaşandığını fark etti. Gecenin baş sunucusu yerde yatıyordu; belli ki ödül konuşması başlamadan birileri sahne arkasında kendi senaryosunu yazmıştı.",
+            suspects: [
+                {
+                    id: "velvet",
+                    name: "Bayan Kadife",
+                    short: "Kadife",
+                    icon: "🎭",
+                    desc: "Kostüm odasının mutlak hâkimi; iğne ve iplikle en sert rakibinin bile ağzını dikebileceği söylenir.",
+                    meta: "Kadın • 1.65 • Sağlak • Ela Gözlü • Koyu Saçlı"
+                },
+                {
+                    id: "velours",
+                    name: "Maestro Velours",
+                    short: "Velours",
+                    icon: "🎼",
+                    desc: "Orkestra şefi; batonunu salladığında yalnızca kemanlar değil, kulisteki bardaklar da titrer.",
+                    meta: "Erkek • 1.81 • Solak • Gri Gözlü • Kır Saçlı"
+                },
+                {
+                    id: "bright",
+                    name: "Bay Parlak",
+                    short: "Parlak",
+                    icon: "✨",
+                    desc: "Sahne ışıkları ve özel efekt sorumlusu; her şeyin spot ışığı altında olmasını sever, gölgede kalmaktan nefret eder.",
+                    meta: "Erkek • 1.70 • Sağlak • Kahverengi Gözlü • Sarı Saçlı"
+                }
+            ],
+            weapons: [
+                {
+                    id: "metronome",
+                    name: "Ağır Metronom",
+                    short: "Metronom",
+                    icon: "🕰️",
+                    desc: "Ritmi şaşmayan ama kafaya indiği an tempoyu sonsuza dek kesebilen pirinç kasa.",
+                    meta: "Ağır"
+                },
+                {
+                    id: "flute",
+                    name: "Kırık Şampanya Kadehi",
+                    short: "Kadeh",
+                    icon: "🥂",
+                    desc: "Törenin açılışına saklanan kristalin keskin parçası.",
+                    meta: "Hafif"
+                },
+                {
+                    id: "rope",
+                    name: "İpek Sahne Halatı",
+                    short: "Halat",
+                    icon: "🪢",
+                    desc: "Ağır perdeleri çekmek için kullanılan kalın ama yumuşak dokulu halat.",
+                    meta: "Ne Hafif Ne Ağır"
+                }
+            ],
+            places: [
+                {
+                    id: "costume",
+                    name: "Kostüm Odası",
+                    short: "Kostüm",
+                    icon: "👗",
+                    desc: "Aynalar, askılar ve yarım kalmış payetli ceketlerle dolu dar oda.",
+                    meta: "İç Mekân"
+                },
+                {
+                    id: "pit",
+                    name: "Orkestra Çukuru",
+                    short: "Çukur",
+                    icon: "🎻",
+                    desc: "Sahnenin hemen önünde, nota sehpaları ve yaylı çalgıların bulunduğu loş alan.",
+                    meta: "İç Mekân"
+                },
+                {
+                    id: "catwalk",
+                    name: "Işık Köprüsü",
+                    short: "Köprü",
+                    icon: "💡",
+                    desc: "Sahnenin üstündeki dar metal geçit; aşağıya bakmak yükseklik korkusu olanlar için pek önerilmez.",
+                    meta: "Yüksek / İç Mekân"
+                }
+            ],
+            clues: [
+                "Bay Parlak yüksek yerlerden hoşlanmaz ve gece boyunca Işık Köprüsü'ne hiç çıkmadı.",
+                "Kırık şampanya kadehi Kostüm Odası'ndaki makyaj masasının yanında bulundu.",
+                "Maestro Velours elinde ağır metronomla görülmedi; zaten metronom Orkestra Çukuru'nda değildi.",
+                "İpek sahne halatı Işık Köprüsü'nde asılı duruyordu.",
+                "Bayan Kadife tüm gece boyunca Kostüm Odası'nda dikim yapıyordu."
+            ],
+            hint: "Bayan Kadife geceyi Kostüm Odası'nda geçirdi ve Kırık Şampanya Kadehi de orada! Işık Köprüsü'ndeki halatla kimin eşleştiğine bak.",
+            solution: {
+                suspect: "velvet",
+                weapon: "flute",
+                place: "costume"
+            },
+            closingStory: "Perde indi! Bayan Kadife, Kostüm Odası'ndaki Kırık Şampanya Kadehi ile geceye damgasını vurmuştu."
         }
     ];
 
     let currentCaseIdx = 0;
-    // Izgara durumu: her hücre için 0 (boş), 1 (X), 2 (✓)
     let gridStates = {};
 
     function initApp() {
@@ -873,7 +967,6 @@
         const table = document.getElementById("logicGrid");
         table.innerHTML = "";
 
-        // 1. Üst grup başlıkları (Boş köşe + ŞÜPHELİLER + YERLER)
         const trGroup = document.createElement("tr");
         trGroup.innerHTML = `
             <th class="dead-cell" colspan="2"></th>
@@ -882,7 +975,6 @@
         `;
         table.appendChild(trGroup);
 
-        // 2. Üst ikon başlıkları
         const trCols = document.createElement("tr");
         trCols.innerHTML = `<th class="dead-cell" colspan="2"></th>`;
         c.suspects.forEach((s, i) => {
@@ -895,7 +987,6 @@
         });
         table.appendChild(trCols);
 
-        // 3. Silahlar satırları (3 satır x 6 sütun)
         c.weapons.forEach((w, rIdx) => {
             const tr = document.createElement("tr");
             if (rIdx === 0) {
@@ -904,14 +995,12 @@
             const rowBorder = rIdx === 2 ? "thick-bottom thick-right" : "thick-right";
             tr.innerHTML += `<th class="axis-header ${rowBorder}" title="${w.name}">${w.icon}<small>${w.short}</small></th>`;
 
-            // Şüpheliler sütunları
             c.suspects.forEach((s, cIdx) => {
                 const cellKey = `w_${w.id}__s_${s.id}`;
                 const extraCls = `${cIdx === 2 ? "thick-right" : ""} ${rIdx === 2 ? "thick-bottom" : ""}`;
                 tr.appendChild(createCell(cellKey, extraCls));
             });
 
-            // Yerler sütunları
             c.places.forEach((p, cIdx) => {
                 const cellKey = `w_${w.id}__p_${p.id}`;
                 const extraCls = `${cIdx === 2 ? "thick-right" : ""} ${rIdx === 2 ? "thick-bottom" : ""}`;
@@ -921,7 +1010,6 @@
             table.appendChild(tr);
         });
 
-        // 4. Yerler satırları (3 satır x sadece 3 Şüpheli sütunu - L-şekli)
         c.places.forEach((p, rIdx) => {
             const tr = document.createElement("tr");
             if (rIdx === 0) {
