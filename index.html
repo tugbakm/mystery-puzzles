@@ -2618,7 +2618,35 @@
         renderArchive();
       }
     }
+(function setupQuestionIcon() {
+  const c = document.createElement("canvas");
+  c.width = 512;
+  c.height = 512;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#231d17";
+  ctx.fillRect(0, 0, 512, 512);
+  ctx.strokeStyle = "#f3c669";
+  ctx.lineWidth = 22;
+  ctx.strokeRect(28, 28, 456, 456);
+  ctx.fillStyle = "#f3c669";
+  ctx.font = "bold 310px Georgia, serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("?", 256, 274);
+  const pngUrl = c.toDataURL("image/png");
 
+  ["icon", "apple-touch-icon"].forEach((rel) => {
+    let link = document.querySelector(`link[rel="${rel}"]`);
+    if (!link) {
+      link = document.createElement("link");
+      link.rel = rel;
+      document.head.appendChild(link);
+    }
+    link.type = "image/png";
+    link.sizes = "512x512";
+    link.href = pngUrl;
+  });
+})();
     applyTheme();
     updateBanner();
     selectDiff("easy");
