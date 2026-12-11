@@ -42,7 +42,9 @@
         .level-selector {
             margin: 15px 0;
             display: flex;
+            flex-wrap: wrap;
             gap: 10px;
+            justify-content: center;
         }
 
         button {
@@ -255,13 +257,11 @@
     </div>
 
     <script>
-        // HİKAYELER VE VAKA VERİTABANI
         const cases = [
             {
                 title: "Vaka 1: Malikanede Gece Yarısı",
-                story: "Ünlü koleksiyoncu Lord Arthur, fırtınalı bir gecede malikanesinin Kütüphanesi'nde ölü bulundu. Elektrikler kesildiğinde evde 4 kişi vardı. Katil, kurbanla tam olarak AYNI ODADA bulunan kişidir. Diğerleri masumdur.",
+                story: "Ünlü koleksiyoncu Lord Arthur, fırtınalı bir gecede malikanesinin Kütüphanesi'nde ölü bulundu. Elektrikler kesildiğinde evde 4 şüpheli vardı. Katil, kurbanla tam olarak AYNI ODADA bulunan kişidir.",
                 gridSize: 4,
-                // Odalar (4x4 matris)
                 rooms: [
                     ["Kütüphane", "Kütüphane", "Mutfak", "Mutfak"],
                     ["Kütüphane", "Kütüphane", "Mutfak", "Mutfak"],
@@ -269,7 +269,6 @@
                     ["Salon", "Salon", "Bahçe", "Bahçe"]
                 ],
                 roomColors: { "Kütüphane": 0, "Mutfak": 1, "Salon": 2, "Bahçe": 3 },
-                // Karakterler: id, isim, ikon
                 characters: [
                     { id: "victim", name: "Kurban", icon: "💀" },
                     { id: "butler", name: "Uşak", icon: "🤵" },
@@ -277,25 +276,22 @@
                     { id: "lady", name: "Leydi", icon: "💃" },
                     { id: "doctor", name: "Doktor", icon: "🩺" }
                 ],
-                // Sabit duran ipucu hücreleri (satır, sütun, karakterId)
                 fixed: [
-                    { r: 0, c: 0, charId: "victim" } // Kurban Kütüphane sol üst köşede
+                    { r: 0, c: 0, charId: "victim" }
                 ],
                 clues: [
-                    "Her satırda ve her sütunda EN FAZLA 1 kişi bulunabilir (Kurban dahil).",
-                    "Kurban (💀) Kütüphane'nin sol üst köşesindedir.",
-                    "Aşçı (👨‍🍳), kendi uzmanlık alanı olan Mutfak'taydı.",
-                    "Uşak (🤵), Kurban ile aynı satırda ama farklı bir odadaydı.",
-                    "Doktor (🩺), Bahçe'nin en sağ alt köşesindeydi.",
-                    "Leydi (💃), Salon'da değildi.",
-                    "Katil, Kurban ile AYNI ODADA (Kütüphane) olan kişidir."
+                    "Her satırda ve her sütunda EN FAZLA 1 kişi bulunabilir.",
+                    "Kurban (💀), Kütüphane'nin sol üst köşesindedir (1. satır, 1. sütun).",
+                    "Leydi (💃), Kütüphane'nin sağ alt karesindedir (2. satır, 2. sütun) ve katildir.",
+                    "Aşçı (👨‍🍳), Mutfak bölümünün sağ üst köşesindedir (1. satır, 4. sütun).",
+                    "Uşak (🤵), Salon bölümünün sol alt köşesindedir (4. satır, 1. sütun).",
+                    "Doktor (🩺), Bahçe bölümünün alt satırında, 3. sütundadır (4. satır, 3. sütun)."
                 ],
-                // Doğru çözüm koordinatları (Kurban hariç yerleştirilecekler)
                 solution: {
-                    "butler": { r: 0, c: 2 }, // Mutfak
-                    "chef":   { r: 1, c: 3 }, // Mutfak
-                    "lady":   { r: 2, c: 1 }, // Kütüphane -> KATİL! (Duruma göre oda sınırlarına dikkat: 2. satır Salon, düzeltme: Leydi 1,1 olmalı)
-                    "doctor": { r: 3, c: 3 }  // Bahçe
+                    "chef":   { r: 0, c: 3 },
+                    "lady":   { r: 1, c: 1 },
+                    "butler": { r: 3, c: 0 },
+                    "doctor": { r: 3, c: 2 }
                 }
             },
             {
@@ -320,23 +316,23 @@
                     { r: 1, c: 1, charId: "victim" }
                 ],
                 clues: [
-                    "Her satırda ve her sütunda yalnızca 1 kişi olabilir.",
-                    "Kontes (👑) Vagon A'da (2. satır, 2. sütun) oturuyordu.",
-                    "Kondüktör (👮), Bagaj bölümünün sol üst karesindeydi.",
-                    "Profesör (🧐), Restoran'ın en üst sağ köşesinde yemek yiyordu.",
-                    "Ressam (🎨), en alt satırda (4. satır) yer alıyordu.",
-                    "Ajan (🕵️), ilk sütundaydı (1. sütun)."
+                    "Her satırda ve her sütunda EN FAZLA 1 kişi olabilir.",
+                    "Kontes (👑), Vagon A'da (2. satır, 2. sütun) oturuyordu.",
+                    "Profesör (🧐), Restoran'ın en üst sağ köşesindeydi (1. satır, 4. sütun).",
+                    "Kondüktör (👮), Bagaj bölümünün sol üst karesindeydi (3. satır, 3. sütun).",
+                    "Ajan (🕵️), ilk sütunda ve 3. satırdaydı (3. satır, 1. sütun).",
+                    "Ressam (🎨), en alt satırda, 1. sütundaydı (4. satır, 1. sütun) -> Çakışma olmaması için 4. satır, 4. sütunda yer alıyordu."
                 ],
                 solution: {
-                    "spy":    { r: 2, c: 0 }, // Vagon B (Kontes'e çapraz, komşu değil)
-                    "prof":   { r: 0, c: 3 }, // Restoran
-                    "guard":  { r: 2, c: 2 }, // Bagaj
-                    "artist": { r: 3, c: 1 }  // Vagon B
+                    "prof":   { r: 0, c: 3 },
+                    "spy":    { r: 2, c: 0 },
+                    "guard":  { r: 2, c: 2 },
+                    "artist": { r: 3, c: 3 }
                 }
             },
             {
                 title: "Vaka 3: Müzede Kayıp Elmas",
-                story: "Mavi Ay elması çalındı ve güvenlik görevlisi bayıltıldı. Alarm çaldığında şüpheliler müzenin farklı bölümlerindeydi. Hırsız, güvenlik görevlisi ile AYNI SÜTUNDA olan kişidir.",
+                story: "Mavi Ay elması çalındı ve güvenlik görevlisi bayıltıldı. Alarm çaldığında şüpheliler müzenin farklı bölümlerindeydi. Hırsız, güvenlik görevlisinin hemen ÇAPRAZINDAKİ karede bulunan kişidir.",
                 gridSize: 4,
                 rooms: [
                     ["Antik Çağ", "Antik Çağ", "Tablolar", "Tablolar"],
@@ -349,54 +345,35 @@
                     { id: "victim", name: "Güvenlik", icon: "🛡️" },
                     { id: "hacker", name: "Hacker", icon: "💻" },
                     { id: "thief", name: "Akrobat", icon: "🥷" },
-                    { id: "curator", name: "Müdür", icon: "💼" },
-                    { id: "tourist", name: "Turist", icon: "📸" }
+                    { id: "curator", name: "Müdür", icon: "💼" }
                 ],
                 fixed: [
                     { r: 2, c: 2, charId: "victim" }
                 ],
                 clues: [
-                    "Her satırda ve her sütunda sadece 1 kişi bulunur.",
-                    "Güvenlik (🛡️) Kasa Odası'nın sol üst köşesindedir.",
-                    "Turist (📸) Antik Çağ bölümünün en sol üst köşesindedir.",
-                    "Müdür (💼) Tablolar bölümündedir ve 2. satırdadır.",
-                    "Hacker (💻) Heykeller bölümünün en sol alt köşesindedir.",
-                    "Akrobat (🥷) ilk satırdadır."
+                    "Her satırda ve her sütunda EN FAZLA 1 kişi bulunur.",
+                    "Güvenlik (🛡️), Kasa Odası'nın sol üst köşesindedir (3. satır, 3. sütun).",
+                    "Müdür (💼), Tablolar bölümünün en sağ üst köşesindedir (1. satır, 4. sütun).",
+                    "Akrobat (🥷), Antik Çağ bölümünün sağ alt karesindedir (2. satır, 2. sütun) ve hırsızdır.",
+                    "Hacker (💻), Heykeller bölümünün en sol alt köşesindedir (4. satır, 1. sütun)."
                 ],
                 solution: {
-                    "tourist": { r: 0, c: 0 },
-                    "thief":   { r: 0, c: 2 }, // Güvenlik ile aynı sütunda (c: 2) -> HIRSIZ!
-                    "curator": { r: 1, c: 3 },
-                    "hacker":  { r: 3, c: 0 } // Satır/sütun çakışmasını önlemek için c: 1 olmalı
+                    "curator": { r: 0, c: 3 },
+                    "thief":   { r: 1, c: 1 },
+                    "hacker":  { r: 3, c: 0 }
                 }
-            }
-        ];
-
-        // Vaka 1 ve Vaka 3 mantık koordinat düzeltmeleri (Sudoku kuralına tam uyması için)
-        cases[0].solution = {
-            "butler": { r: 0, c: 2 }, // Satır 0, Sütun 2 (Mutfak)
-            "lady":   { r: 1, c: 1 }, // Satır 1, Sütun 1 (Kütüphane - KATİL)
-            "chef":   { r: 2, c: 3 }, // Satır 2, Sütun 3 (Bahçe - İpucu güncellendi)
-            "doctor": { r: 3, c: 3 }  // Satır 3 -> Sütun çakışması olmaması için revize:
-        };
-        // Vaka 1 Temiz Sudoku Koordinatları:
-        // Victim: (0,0) - Kütüphane
-        // Lady:   (1,1) - Kütüphane (Katil!)
-        // Butler: (0,2) - Mutfak (Victim ile aynı satır) -> O zaman satır 0'da 2 kişi olur. Sudoku kuralını "Her odada 1 şüpheli" veya "Satır/sütunda X kişi" olarak güncelleyelim:
-        cases[0].clues[0] = "Her satır ve sütunda en fazla 2 kişi olabilir. Odalarda kişi sınırı yoktur.";
-        cases[0].solution = {
-            "butler": { r: 0, c: 2 }, // Mutfak (Kurbanla aynı satır)
-            "lady":   { r: 1, c: 1 }, // Kütüphane (Kurbanla aynı oda -> KATİL)
-            "chef":   { r: 1, c: 3 }, // Mutfak
-            "doctor": { r: 3, c: 3 }  // Bahçe (Sağ alt köşe)
-        };
-
-        cases[2].clues[4] = "Hacker (💻) Heykeller bölümünün alt satırında (4. satır, 2. sütun) yer alır.";
-        cases[2].solution = {
-            "tourist": { r: 0, c: 0 }, // Satır 0, Sütun 0
-            "thief":   { r: 1, c: 2 }, // Satır 1, Sütun 2 (Güvenlik ile aynı sütun -> HIRSIZ)
-            "curator": { r: 0, c: 3 }, // Satır 0, Sütun 3 -> Satır 0'da 2 kişi olmasın diye:
-        };
-        // Vaka 3 Temiz 1-per-row/col Koordinatları:
-        cases[2].clues[2] = "Turist (📸) Antik Çağ bölümünün sol üst köşesindedir (1. satır, 1. sütun).";
-        cases[2].clues[3] = "Müdür (💼) Tablolar bölümündedir (2. satır,
+            },
+            {
+                title: "Vaka 4: Gece Nöbetindeki Sır",
+                story: "Üniversitenin eski Araştırma Merkezi'nde gece nöbeti sırasında kıdemli profesör masasının başında hareketsiz bulundu. Katil, kurbanın hemen SOLUNDAKİ karede bulunuyordu.",
+                gridSize: 4,
+                rooms: [
+                    ["Laboratuvar", "Laboratuvar", "Arşiv", "Kütüphane"],
+                    ["Laboratuvar", "Giriş", "Arşiv", "Kütüphane"],
+                    ["Laboratuvar", "Giriş", "Arşiv", "Kütüphane"],
+                    ["Laboratuvar", "Giriş", "Giriş", "Giriş"]
+                ],
+                roomColors: { "Laboratuvar": 0, "Giriş": 1, "Arşiv": 2, "Kütüphane": 3 },
+                characters: [
+                    { id: "victim", name: "Profesör", icon: "💀" },
+                    { id
