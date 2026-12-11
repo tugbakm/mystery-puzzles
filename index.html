@@ -71,7 +71,7 @@
             margin-top: 16px;
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 8px;
             justify-content: center;
         }
 
@@ -80,7 +80,7 @@
             background-color: var(--card-bg);
             color: var(--ink);
             border: 2px solid var(--border);
-            padding: 8px 16px;
+            padding: 7px 14px;
             font-weight: 700;
             cursor: pointer;
             border-radius: 4px;
@@ -1080,6 +1080,394 @@
                 place: "greenhouse"
             },
             closingStory: "Kusursuz çıkarım! Bayan Çiğdem, Tropik Sera'daki Döküm Sulama Kabı ile baş botanikçiyi ortadan kaldırmıştı."
+        },
+        {
+            title: "7. Sisli Limandaki Kasa",
+            difficulty: "Seviye 7 • Çok Zor",
+            story: "Gece yarısı liman deposundaki çelik kasa açık bulunduğunda gece bekçisi rıhtım kenarında hareketsiz yatıyordu. Sis yüzünden görüş mesafesi sıfıra inmişti; Logico yalnızca kanıtların birbirini dışlamasıyla gerçeğe ulaşabilirdi.",
+            suspects: [
+                {
+                    id: "marlow",
+                    name: "Denizci Marlow",
+                    short: "Marlow",
+                    icon: "🧭",
+                    desc: "Pusulasız bile rotasını şaşırmayan, eski harita koleksiyoncusu.",
+                    meta: "Erkek • 1.82 • Solak • Gri Gözlü"
+                },
+                {
+                    id: "vera",
+                    name: "Bayan Vera",
+                    short: "Vera",
+                    icon: "💎",
+                    desc: "Gümrük müfettişi; mühürlü her paketten şüphelenen keskin bakışlı bir kadın.",
+                    meta: "Kadın • 1.67 • Sağlak • Yeşil Gözlü"
+                },
+                {
+                    id: "kessler",
+                    name: "Bay Kessler",
+                    short: "Kessler",
+                    icon: "🔧",
+                    desc: "Vinç ve kilit ustası; paslanmış her mekanizmayı saniyeler içinde açabilir.",
+                    meta: "Erkek • 1.75 • Sağlak • Kahverengi Gözlü"
+                }
+            ],
+            weapons: [
+                {
+                    id: "crowbar",
+                    name: "Demir Levyeye Benzer Çubuk",
+                    short: "Demir Çubuk",
+                    icon: "🪛",
+                    desc: "Sandık kapaklarını sökmek için kullanılan ağır, ucu yassı çelik çubuk.",
+                    meta: "Ağır"
+                },
+                {
+                    id: "chain",
+                    name: "Paslı Zincir",
+                    short: "Zincir",
+                    icon: "⛓️",
+                    desc: "Kargo bağlamak için kullanılan soğuk ve ağır demir halkalar.",
+                    meta: "Ağır"
+                },
+                {
+                    id: "flare",
+                    name: "Ağır İşaret Feneri",
+                    short: "Fener",
+                    icon: "🔦",
+                    desc: "Sisi delmek için kullanılan kalın gövdeli, ağır pil hazneli el feneri.",
+                    meta: "Ne Hafif Ne Ağır"
+                }
+            ],
+            places: [
+                {
+                    id: "warehouse",
+                    name: "Gümrük Antreposu",
+                    short: "Antrepo",
+                    icon: "📦",
+                    desc: "Yüksek raflı, tahta kasalarla dolu kapalı depo alanı.",
+                    meta: "İç Mekân"
+                },
+                {
+                    id: "dock",
+                    name: "Sisli Rıhtım",
+                    short: "Rıhtım",
+                    icon: "🌫️",
+                    desc: "Deniz kokusunun ve yoğun sisin hâkim olduğu açık kıyı hattı.",
+                    meta: "Dış Mekân"
+                },
+                {
+                    id: "craneCabin",
+                    name: "Vinç Kabini",
+                    short: "Vinç K.",
+                    icon: "🏗️",
+                    desc: "Limanın üzerinde yükselen, camları buğulanmış dar kontrol kabini.",
+                    meta: "Yüksek / İç Mekân"
+                }
+            ],
+            clues: [
+                "Ağır işaret feneri kapalı depoda bulunmadı; yüksek kontrol kabininde de değildi.",
+                "Sağlak olan müfettiş (Bayan Vera) açık kıyı hattında değildi ve demir çubuğu taşımadı.",
+                "Paslı zincir açık kıyı hattında bırakılmıştı.",
+                "Denizci Marlow kapalı depoya girmedi ve yüksek kontrol kabinine de çıkmadı.",
+                "Cinayet kapalı depo alanında işlendi."
+            ],
+            hint: "Marlow kapalı depoya girmediyse ve kontrol kabinine de çıkmadıysa nerede olmak zorunda? Açık kıyı hattındaki silahı da buradan bul.",
+            solution: {
+                suspect: "vera",
+                weapon: "crowbar",
+                place: "warehouse"
+            },
+            closingStory: "Keskin bir mantık! Bayan Vera, Gümrük Antreposu'nda ağır çelik çubukla gece bekçisini saf dışı bırakmıştı."
+        },
+        {
+            title: "8. Kayıp Elmas Galası",
+            difficulty: "Seviye 8 • Çok Zor",
+            story: "Mücevher sergisinin kapanış gecesinde sergilenen Mavi Yıldız kolyesi ortadan kayboldu ve sergi müdürü ofisinde bulundu. Logico, şüphelilerin alışkanlıklarını ve silahların ağırlıklarını birleştirerek düğümü çözmeliydi.",
+            suspects: [
+                {
+                    id: "count",
+                    name: "Kont Vesper",
+                    short: "Kont Vesper",
+                    icon: "🧛",
+                    desc: "Gece kuşu lakaplı koleksiyoncu; parlak taşlara zaafı olduğu bilinir.",
+                    meta: "Erkek • 1.83 • Solak • Koyu Gözlü"
+                },
+                {
+                    id: "lila",
+                    name: "Bayan Lila",
+                    short: "Lila",
+                    icon: "🦚",
+                    desc: "Mücevher tasarımcısı; ince işçilik gerektiren her işte parmağı vardır.",
+                    meta: "Kadın • 1.65 • Sağlak • Ela Gözlü"
+                },
+                {
+                    id: "thorne",
+                    name: "Dedektif Thorne",
+                    short: "Thorne",
+                    icon: "🕵️‍♂️",
+                    desc: "Özel güvenlik danışmanı; soğukkanlılığıyla tanınır ama kalabalıktan pek hoşlanmaz.",
+                    meta: "Erkek • 1.78 • Sağlak • Gri Gözlü"
+                }
+            ],
+            weapons: [
+                {
+                    id: "candlestick",
+                    name: "Gümüş Şamdan",
+                    short: "Şamdan",
+                    icon: "🕯️",
+                    desc: "Üç kollu, ağır ve köşeli bir masa şamdanı.",
+                    meta: "Ağır"
+                },
+                {
+                    id: "statuette",
+                    name: "Yeşim Heykelcik",
+                    short: "Yeşim",
+                    icon: "🐉",
+                    desc: "Kırılgan görünen ama yoğunluğu yüksek, sert taş oyma.",
+                    meta: "Ne Hafif Ne Ağır"
+                },
+                {
+                    id: "pliers",
+                    name: "Kuyumcu Pensesi",
+                    short: "Pense",
+                    icon: "🛠️",
+                    desc: "İnce telleri ve ayar halkalarını koparmakta kullanılan çelik pense.",
+                    meta: "Hafif"
+                }
+            ],
+            places: [
+                {
+                    id: "gallery",
+                    name: "Vitrin Salonu",
+                    short: "Vitrin S.",
+                    icon: "💎",
+                    desc: "Cam fanusların ve spot ışıklarının sıralandığı ana sergi odası.",
+                    meta: "İç Mekân"
+                },
+                {
+                    id: "terrace",
+                    name: "Ay Işığı Terası",
+                    short: "Teras",
+                    icon: "🌙",
+                    desc: "Gece serinliğinde sigara içilen, taş korkuluklu açık teras.",
+                    meta: "Dış Mekân"
+                },
+                {
+                    id: "directorRoom",
+                    name: "Müdür Odası",
+                    short: "Müdür O.",
+                    icon: "🗄️",
+                    desc: "Kilitli çekmeceleri ve kadife perdeleri bulunan özel çalışma odası.",
+                    meta: "İç Mekân"
+                }
+            ],
+            clues: [
+                "Yeşim heykelcik açık terasta değildi; kadife perdeli özel çalışma odasında da bulunmadı.",
+                "Solak olan şüpheli açık terasta yıldızları izliyordu.",
+                "Kuyumcu pensesi özel çalışma odasında masanın üzerinde duruyordu.",
+                "Bayan Lila ana sergi odasındaki cam fanusların yanında değildi.",
+                "Cinayet kadife perdeli özel çalışma odasında işlendi."
+            ],
+            hint: "Solak şüphelinin nerede olduğunu ve çalışma odasındaki silahın ne olduğunu bulduğunda, geriye kalan iki kişiyi yerleştirmek çok kolaylaşacak.",
+            solution: {
+                suspect: "lila",
+                weapon: "pliers",
+                place: "directorRoom"
+            },
+            closingStory: "Harika bir çıkarım! Bayan Lila, Müdür Odası'nda Kuyumcu Pensesi ile sergi müdürünü alt etmişti."
+        },
+        {
+            title: "9. Dağ Evindeki Kar Fırtınası",
+            difficulty: "Seviye 9 • Usta Dedektif",
+            story: "Çığ düşmesi dağ evinin yolunu tamamen kapattığında ev sahibi şöminenin yanında ölü bulundu. İçerideki üç misafirden her biri farklı bir köşedeydi ve Logico ipuçlarındaki çelişkisiz bağları tek tek kurmak zorundaydı.",
+            suspects: [
+                {
+                    id: "frost",
+                    name: "Doktor Frost",
+                    short: "Dr. Frost",
+                    icon: "❄️",
+                    desc: "Kutup araştırmacısı; dondurucu soğuklarda bile sakin kalabilen sert mizahlı bir bilim insanı.",
+                    meta: "Erkek • 1.81 • Sağlak • Buz Mavisi Gözlü"
+                },
+                {
+                    id: "hazel",
+                    name: "Bayan Hazel",
+                    short: "Hazel",
+                    icon: "🍂",
+                    desc: "Orman fotoğrafçısı; sessiz adımları ve keskin gözlem gücüyle bilinir.",
+                    meta: "Kadın • 1.66 • Solak • Ela Gözlü"
+                },
+                {
+                    id: "ember",
+                    name: "Bay Ember",
+                    short: "Ember",
+                    icon: "🔥",
+                    desc: "Eski bir metalürji ustası; ateş ve demirle arası hep çok iyi olmuştur.",
+                    meta: "Erkek • 1.77 • Solak • Kahverengi Gözlü"
+                }
+            ],
+            weapons: [
+                {
+                    id: "poker",
+                    name: "Demir Şömine Maşası",
+                    short: "Maşa",
+                    icon: "🥢",
+                    desc: "Közleri karıştırmak için kullanılan uzun ve sert demir çubuk.",
+                    meta: "Ne Hafif Ne Ağır"
+                },
+                {
+                    id: "axe",
+                    name: "Küçük Odun Baltası",
+                    short: "Balta",
+                    icon: "🪓",
+                    desc: "Çıra yarmakta kullanılan keskin ağızlı el baltası.",
+                    meta: "Ağır"
+                },
+                {
+                    id: "icePick",
+                    name: "Buz Kırma Kazması",
+                    short: "Kazma",
+                    icon: "⛏️",
+                    desc: "Sert buz tabakalarını yarmak için tasarlanmış sivri uçlu alet.",
+                    meta: "Ne Hafif Ne Ağır"
+                }
+            ],
+            places: [
+                {
+                    id: "hearth",
+                    name: "Şömine Salonu",
+                    short: "Şömine S.",
+                    icon: "🔥",
+                    desc: "Odun ateşinin çıtırdadığı, kalın halılarla kaplı ana salon.",
+                    meta: "İç Mekân"
+                },
+                {
+                    id: "woodshed",
+                    name: "Odunluk",
+                    short: "Odunluk",
+                    icon: "🪵",
+                    desc: "Kesilmiş kütüklerin ve kar küreklerinin durduğu yarı açık yan bölüm.",
+                    meta: "Yarı Açık / Dış"
+                },
+                {
+                    id: "attic",
+                    name: "Tavan Arası",
+                    short: "Tavan A.",
+                    icon: "🕸️",
+                    desc: "Eski sandıkların ve tozlu bavulların bulunduğu dar üst kat.",
+                    meta: "İç Mekân"
+                }
+            ],
+            clues: [
+                "Küçük odun baltası ana salonda değildi; tozlu üst katta da görülmedi.",
+                "Doktor Frost odunlukta değildi; buz kırma kazmasını da o kullanmadı.",
+                "Buz kırma kazması tozlu üst katta bulundu.",
+                "Solak olan ve orman fotoğrafçılığı yapan Bayan Hazel, ana salonda ateşin başında değildi.",
+                "Cinayet ana salonda işlendi."
+            ],
+            hint: "Buz kırma kazması tozlu üst kattaysa ve Dr. Frost onu kullanmadıysa, kimin nerede olduğunu iki adımda çıkarabilirsin.",
+            solution: {
+                suspect: "ember",
+                weapon: "poker",
+                place: "hearth"
+            },
+            closingStory: "Muhteşem çıkarım! Bay Ember, Şömine Salonu'nda Demir Şömine Maşası ile ev sahibini ortadan kaldırmıştı."
+        },
+        {
+            title: "10. Büyük Saat Kulesi'nin Sırrı",
+            difficulty: "Seviye 10 • Büyük Usta Finali",
+            story: "Saat kulesi gece yarısı çalmayı bıraktığında baş saatçi dişlilerin arasında hareketsiz bulundu. Bu son dosyada Logico, tüm kuralları ve ince ayrıntıları bir araya getirerek katili, silahı ve yeri hatasız eşleştirmeliydi.",
+            suspects: [
+                {
+                    id: "pendulum",
+                    name: "Usta Pendulum",
+                    short: "Pendulum",
+                    icon: "⏳",
+                    desc: "Zamanı saniyesi saniyesine ölçen, kuralcı ve ketum bir mekanikçi.",
+                    meta: "Erkek • 1.79 • Sağlak • Gri Gözlü"
+                },
+                {
+                    id: "bell",
+                    name: "Bayan Çan",
+                    short: "Çan",
+                    icon: "🔔",
+                    desc: "Akustik uzmanı; en hafif tınıyı bile fark edebilen hassas kulaklı bir kadın.",
+                    meta: "Kadın • 1.64 • Solak • Mavi Gözlü"
+                },
+                {
+                    id: "gear",
+                    name: "Bay Dişli",
+                    short: "Dişli",
+                    icon: "⚙️",
+                    desc: "Kule saatlerinin yağlama ve bakım işlerini yürüten, elleri daima yağlı teknisyen.",
+                    meta: "Erkek • 1.73 • Solak • Kahverengi Gözlü"
+                }
+            ],
+            weapons: [
+                {
+                    id: "wrench",
+                    name: "Ağır İngiliz Anahtarı",
+                    short: "Anahtar",
+                    icon: "🔧",
+                    desc: "Büyük somunları sökmek için kullanılan ağır, uzun saplı çelik anahtar.",
+                    meta: "Ağır"
+                },
+                {
+                    id: "tuningFork",
+                    name: "Çelik Diyapazon",
+                    short: "Diyapazon",
+                    icon: "🎵",
+                    desc: "Ses frekanslarını ayarlamak için kullanılan çatal biçimli metal çubuk.",
+                    meta: "Hafif"
+                },
+                {
+                    id: "oilCan",
+                    name: "Pirinç Yağdanlık",
+                    short: "Yağdanlık",
+                    icon: "🛢️",
+                    desc: "Dişlilere ince yağ damlatmak için kullanılan uzun uçlu kap.",
+                    meta: "Hafif"
+                }
+            ],
+            places: [
+                {
+                    id: "belfry",
+                    name: "Çan Kulesi",
+                    short: "Çan K.",
+                    icon: "🛎️",
+                    desc: "Devasa tunç çanların asılı olduğu, rüzgâra açık üst bölüm.",
+                    meta: "Yüksek / Açık"
+                },
+                {
+                    id: "gearRoom",
+                    name: "Dişli Odası",
+                    short: "Dişli O.",
+                    icon: "⏱️",
+                    desc: "Ağır sarkaçların ve dönen çarkların bulunduğu gürültülü iç oda.",
+                    meta: "İç Mekân"
+                },
+                {
+                    id: "balcony",
+                    name: "Saat Balkonu",
+                    short: "Balkon",
+                    icon: "🕰️",
+                    desc: "Kule kadranının hemen önündeki dar, taş korkuluklu dış çıkıntı.",
+                    meta: "Yüksek / Dış"
+                }
+            ],
+            clues: [
+                "Ağır İngiliz anahtarı rüzgâra açık çan bölümünde değildi; dış balkonda da bulunmadı.",
+                "Bayan Çan dönen çarkların bulunduğu iç odada değildi ve çelik diyapazonu kullanmadı.",
+                "Çelik diyapazon rüzgâra açık çan bölümünde bulundu.",
+                "Sağlak olan Usta Pendulum dış balkonda değildi ve pirinç yağdanlığı taşımadı.",
+                "Cinayet dönen çarkların bulunduğu iç odada işlendi."
+            ],
+            hint: "Çelik diyapazon rüzgâra açık çan bölümündeyse ve Bayan Çan iç odada değilse, Bayan Çan'ın yerini ve Usta Pendulum'un nerede olamayacağını çaprazla.",
+            solution: {
+                suspect: "pendulum",
+                weapon: "wrench",
+                place: "gearRoom"
+            },
+            closingStory: "Efsanevi bir final! Usta Pendulum, Dişli Odası'nda Ağır İngiliz Anahtarı ile saat kulesinin sırrını mühürlemişti."
         }
     ];
 
