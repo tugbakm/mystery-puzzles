@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111827">
+<title>Gizem Dosyaları | Mantık ve Gizem Oyunu</title>
+<style>
+:root {
+  --bg:#111827;
+  --panel:#1d293b;
+  --panel2:#26354a;
+  --gold:#e9b968;
+  --cream:#f5ead5;
+  --muted:#a9b4c5;
+  --green:#78c69b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--cream);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  min-height:100vh;
+}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 7%;border-bottom:1px solid #ffffff14;
+}
+.logo{font-size:20px;font-weight:900;letter-spacing:2px;color:var(--gold)}
+.logo span{color:white}
+.header-note{font-size:12px;color:var(--muted)}
+main{max-width:1050px;margin:auto;padding:38px 20px 70px}
+.screen{display:none}
+.screen.active{display:block}
+.hero{text-align:center;padding:65px 15px 45px}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:4px;font-weight:800}
+h1{font-size:clamp(38px,7vw,68px);line-height:1.05;margin:18px 0}
+.hero h1 span{color:var(--gold)}
+.subtitle{color:var(--muted);font-size:16px;line-height:1.8;max-width:540px;margin:20px auto 30px}
+.primary{
+  background:var(--gold);color:#1b2432;border:0;border-radius:9px;
+  padding:15px 27px;font-weight:900;transition:.2s;
+}
+.primary:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.secondary{
+  background:transparent;border:1px solid #65748b;color:var(--cream);
+  border-radius:9px;padding:12px 18px;
+}
+.section-title{font-size:27px;margin:12px 0}
+.muted{color:var(--muted);line-height:1.7}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:17px;margin-top:28px}
+.card{
+  background:var(--panel);border:1px solid #ffffff13;
+  border-radius:15px;overflow:hidden;
+}
+.card-art{
+  min-height:145px;display:grid;place-items:center;
+  font-size:66px;background:linear-gradient(135deg,#34445a,#182638);
+}
+.card-body{padding:20px}
+.card h3{margin:5px 0 9px;font-size:20px}
+.card p{color:var(--muted);font-size:13px;line-height:1.7;min-height:44px}
+.tag{font-size:10px;letter-spacing:1px;color:var(--gold);font-weight:800}
+.card button{width:100%;margin-top:10px}
+.game-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.back{color:var(--gold);background:none;border:0;padding:8px 0}
+.game-title{font-size:clamp(26px,5vw,39px);margin:14px 0}
+.game-layout{display:grid;grid-template-columns:1fr 300px;gap:22px;margin-top:24px}
+.panel{background:var(--panel);border:1px solid #ffffff12;border-radius:15px;padding:20px}
+.story{color:var(--muted);font-size:14px;line-height:1.8}
+.board-wrap{margin-top:20px;background:#172335;padding:12px;border-radius:12px}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.square{
+  min-width:0;aspect-ratio:1.15;background:#e8ddc8;color:#243047;
+  border:3px solid transparent;border-radius:8px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:7px;padding:5px;transition:.15s;
+}
+.square:nth-child(2),.square:nth-child(4),.square:nth-child(6){background:#d3c09f}
+.square.selected{border-color:var(--gold);box-shadow:0 0 0 2px #e9b96855}
+.square .person{font-size:clamp(12px,2.3vw,19px);font-weight:900;text-align:center;overflow-wrap:anywhere}
+.square .number{font-size:10px;opacity:.6}
+.square:empty::after{content:"+";font-size:24px;color:#9c8c70}
+.board-label{text-align:center;color:var(--muted);font-size:10px;letter-spacing:2px;margin:9px}
+.tray{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.person-btn{
+  border:1px solid #64748b;background:var(--panel2);color:white;
+  border-radius:8px;padding:10px 13px;font-size:13px;
+}
+.person-btn.active{border-color:var(--gold);background:#59482d}
+.person-btn.placed{opacity:.45}
+.clue{
+  padding:12px 0;border-bottom:1px solid #ffffff12;
+  font-size:13px;line-height:1.6;color:#e5e8ed;
+}
+.clue:last-child{border:0}
+.clue b{color:var(--gold);margin-right:7px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.actions button{flex:1}
+.feedback{display:none;margin-top:15px;padding:14px;border-radius:9px;font-size:13px;line-height:1.6}
+.feedback.show{display:block}
+.feedback.good{background:#1e4937;color:#baf1d1}
+.feedback.bad{background:#493426;color:#ffe0b3}
+.progress{height:6px;background:#ffffff18;border-radius:10px;margin-top:10px;overflow:hidden}
+.progress div{height:100%;width:0;background:var(--gold);transition:.2s}
+footer{text-align:center;color:#8290a5;font-size:12px;padding:25px}
+@media(max-width:750px){
+  main{padding:20px 14px 45px}
+  header{padding:17px 18px}
+  .game-layout{grid-template-columns:1fr}
+  .hero{padding:45px 5px 30px}
+  .square{aspect-ratio:1.05}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">GİZEM <span>DOSYALARI</span></div>
+  <div class="header-note">MANTIK · DİKKAT · GİZEM</div>
+</header>
+
+<main>
+  <section id="home" class="screen active">
+    <div class="hero">
+      <div class="eyebrow">ZİHNİNİN DERİNLİKLERİNE YOLCULUK</div>
+      <h1>Her ipucunun<br>bir <span>anlamı</span> var.</h1>
+      <p class="subtitle">
+        Gizemli olayları çöz, karakterlerin yerlerini bul ve
+        gerçekleri ortaya çıkar. Her vaka yeni bir meydan okuma.
+      </p>
+      <button class="primary" onclick="showScreen('chapters')">
+        VAKALARI KEŞFET →
+      </button>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-art">🔎</div>
+        <div class="card-body">
+          <h3>İpuçlarını çöz</h3>
+          <p>Her ayrıntı seni gerçeğe biraz daha yaklaştırır.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-art">🧩</div>
+        <div class="card-body">
+          <h3>Mantığını kullan</h3>
+          <p>Karakterleri doğru yerlere yerleştir.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-art">🏆</div>
+        <div class="card-body">
+          <h3>Vakaları tamamla</h3>
+          <p>Yeni bölümlerin kilidini aç ve ilerlemeni takip et.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="chapters" class="screen">
+    <div class="eyebrow">VAKA ARŞİVİ</div>
+    <h2 class="section-title">Hangi gizemi çözeceksin?</h2>
+    <p class="muted">İlk vakamız seni bekliyor. Diğer dosyalar yakında açılacak.</p>
+    <div class="cards">
+      <article class="card">
+        <div class="card-art">🖼️</div>
+        <div class="card-body">
+          <div class="tag">VAKA 001 · KOLAY</div>
+          <h3>Müzedeki Kayıp Tablo</h3>
+          <p>Altı ziyaretçi, altı farklı konum ve çözülmesi gereken bir gizem.</p>
+          <button class="primary" onclick="startGame()">DOSYAYI AÇ →</button>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-art">🏛️</div>
+        <div class="card-body">
+          <div class="tag">VAKA 002 · YAKINDA</div>
+          <h3>Köşkteki Gizli Mektup</h3>
+          <p>Eski bir köşkte saklanan mektubun sırrı.</p>
+          <button class="secondary" disabled>YAKINDA</button>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-art">🚂</div>
+        <div class="card-body">
+          <div class="tag">VAKA 003 · YAKINDA</div>
+          <h3>Gece Trenindeki Sır</h3>
+          <p>Bir tren yolculuğunda altı yolcunun gizemli hikâyesi.</p>
+          <button class="secondary" disabled>YAKINDA</button>
+        </div>
+      </article>
+    </div>
+    <p style="margin-top:25px"><button class="back" onclick="showScreen('home')">← Ana sayfa</button></p>
+  </section>
+
+  <section id="game" class="screen">
+    <div class="game-top">
+      <button class="back" onclick="showScreen('chapters')">← Vaka arşivi</button>
+      <div class="tag">VAKA 001 / 003</div>
+    </div>
+    <h2 class="game-title">🖼️ Müzedeki Kayıp Tablo</h2>
+    <p class="story">
+      Şehir müzesinde sergilenen çok değerli bir tablo kayboldu.
+      O gece müzede altı ziyaretçi bulunuyordu. Güvenlik kamerası,
+      tablonun önünde bir kişinin durduğunu gösteriyor. Ancak görüntü net değil.
+      Ziyaretçilerin yerlerini bul ve tablonun önündeki kişiyi ortaya çıkar!
+    </p>
+
+    <div class="game-layout">
+      <div class="panel">
+        <div class="tag">MÜZE YERLEŞİM PLANI</div>
+        <p class="muted" style="font-size:12px">
+          Bir karakter seç, sonra tahtadaki bir kareye dokun.
+          Yer değiştirmek için başka bir karakter veya kare seçebilirsin.
+        </p>
+        <div class="board-wrap">
+          <div class="board-label">ÜST SIRA</div>
+          <div id="board" class="board"></div>
+          <div class="board-label">ALT SIRA</div>
+        </div>
+        <div style="margin-top:20px;font-weight:800;font-size:14px">Ziyaretçiler</div>
+        <div id="tray" class="tray"></div>
+        <div style="font-size:11px;color:var(--muted)" id="count">0 / 6 karakter yerleştirildi</div>
+        <div class="progress"><div id="progress"></div></div>
+        <div class="actions">
+          <button class="secondary" onclick="resetGame()">Sıfırla</button>
+          <button class="primary" onclick="checkAnswer()">Cevapları kontrol et</button>
+        </div>
+        <div id="feedback" class="feedback"></div>
+      </div>
+
+      <aside class="panel">
+        <div class="tag">DEDEKTİF NOTLARI</div>
+        <h3 style="margin-top:10px">İpuçları</h3>
+        <div class="clue"><b>01</b> Elif ve Mert aynı sırada duruyor. Elif, Mert'in hemen solunda.</div>
+        <div class="clue"><b>02</b> Ada, Elif'in tam altında duruyor.</div>
+        <div class="clue"><b>03</b> Can, alt sıranın en sağında.</div>
+        <div class="clue"><b>04</b> Eren, Ada ile Can'ın arasında duruyor.</div>
+        <div class="clue"><b>05</b> Selin, boş kalan karede bulunuyor.</div>
+        <div style="margin-top:20px;padding:14px;background:var(--panel2);border-radius:10px">
+          <div class="tag">GÖREVİN</div>
+          <p style="font-size:13px;line-height:1.7;color:var(--muted)">
+            Bütün ziyaretçileri doğru karelere yerleştir.
+            Tablonun önünde duran kişiyi bul.
+          </p>
+        </div>
+        <button class="secondary" style="width:100%;margin-top:15px" onclick="showHint()">💡 Bir ipucu daha</button>
+        <div id="hint" class="feedback"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="success" class="screen">
+    <div class="hero">
+      <div style="font-size:75px">🏆</div>
+      <div class="eyebrow">VAKA BAŞARIYLA TAMAMLANDI</div>
+      <h1>Gizem <span>çözüldü!</span></h1>
+      <p class="subtitle">
+        Tebrikler dedektif! Bütün ziyaretçilerin yerlerini doğru buldun.
+        Tablonun önünde duran kişi Mert'ti.
+      </p>
+      <div style="font-size:36px;margin:20px">⭐⭐⭐</div>
+      <button class="primary" onclick="showScreen('chapters')">DİĞER VAKALARA DÖN</button>
+    </div>
+  </section>
+</main>
+
+<footer>GİZEM DOSYALARI · Her gizemin bir çözümü vardır.</footer>
+
+<script>
+const people = ["Elif","Mert","Selin","Ada","Eren","Can"];
+const solution = ["Elif","Mert","Selin","Ada","Eren","Can"];
+const clues = [
+  "Elif, Mert'in hemen solunda.",
+  "Ada, Elif'in tam altında.",
+  "Can, alt sıranın en sağında.",
+  "Eren, Ada ile Can'ın arasında.",
+  "Selin kalan karede."
+];
+
+let placements = ["","","","","",""];
+let selected = "Elif";
+let hintIndex = 0;
+
+function showScreen(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function startGame(){
+  resetGame();
+  showScreen("game");
+}
+
+function render(){
+  const board = document.getElementById("board");
+  board.innerHTML = "";
+
+  placements.forEach((person,i)=>{
+    const square = document.createElement("button");
+    square.className = "square";
+    square.type = "button";
+    square.setAttribute("aria-label",`Kare ${i+1}: ${person || "Boş"}`);
+    square.innerHTML = person
+      ? `<span class="person">${person}</span><span class="number">Kare ${i+1}</span>`
+      : `<span class="number">Kare ${i+1}</span>`;
+
+    if(person === selected) square.classList.add("selected");
+
+    square.onclick = ()=>place(i);
+    board.appendChild(square);
+  });
+
+  const tray = document.getElementById("tray");
+  tray.innerHTML = "";
+
+  people.forEach(person=>{
+    const btn = document.createElement("button");
+    btn.className = "person-btn";
+    btn.textContent = person;
+    btn.type = "button";
+
+    if(selected === person) btn.classList.add("active");
+    if(placements.includes(person)) btn.classList.add("placed");
+
+    btn.onclick = ()=>{
+      selected = person;
+      hideFeedback();
+      render();
+    };
+    tray.appendChild(btn);
+  });
+
+  const count = placements.filter(Boolean).length;
+  document.getElementById("count").textContent =
+    `${count} / 6 karakter yerleştirildi`;
+  document.getElementById("progress").style.width =
+    `${count/6*100}%`;
+}
+
+function place(index){
+  if(!selected) return;
+
+  const oldIndex = placements.indexOf(selected);
+  const target = placements[index];
+
+  if(oldIndex === index){
+    selected = "";
+    render();
+    return;
+  }
+
+  if(oldIndex !== -1){
+    placements[oldIndex] = target;
+  }
+
+  placements[index] = selected;
+  selected = target || people.find(p=>!placements.includes(p)) || "";
+  hideFeedback();
+  render();
+}
+
+function hideFeedback(){
+  const box = document.getElementById("feedback");
+  box.className = "feedback";
+  box.textContent = "";
+}
+
+function checkAnswer(){
+  const box = document.getElementById("feedback");
+
+  if(placements.some(p=>!p)){
+    box.className = "feedback show bad";
+    box.textContent = "Önce altı ziyaretçinin tamamını yerleştirmelisin.";
+    return;
+  }
+
+  const correct = placements.every((p,i)=>p===solution[i]);
+
+  if(correct){
+    box.className = "feedback show good";
+    box.textContent = "Harika! Bütün yerleşimler doğru. Tablonun önünde Mert vardı!";
+    setTimeout(()=>showScreen("success"),1400);
+  }else{
+    box.className = "feedback show bad";
+    box.textContent = "Henüz doğru değil. İpuçlarını yeniden incele ve yerleşimleri değiştir.";
+  }
+}
+
+function showHint(){
+  const box = document.getElementById("hint");
+  box.className = "feedback show";
+  box.textContent = hintIndex < clues.length
+    ? "İPUCU: " + clues[hintIndex++]
+    : "Bütün ipuçlarını zaten gördün. Şimdi onları birlikte değerlendir!";
+}
+
+function resetGame(){
+  placements = ["","","","","",""];
+  selected = "Elif";
+  hintIndex = 0;
+  document.getElementById("hint").className = "feedback";
+  hideFeedback();
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
