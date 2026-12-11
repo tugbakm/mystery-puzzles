@@ -208,7 +208,6 @@
       font-size: 0.88rem;
     }
 
-    /* Kişiler, Yerler ve Silahlar Bilgi Kartları */
     .profiles-box {
       background: var(--paper-card);
       border: 1.5px solid var(--border);
@@ -257,7 +256,6 @@
     .profile-entry:last-child { margin-bottom: 0; }
     .profile-entry span { color: var(--ink-muted); display: block; font-size: 0.76rem; }
 
-    /* Murdoku Mantık Izgarası */
     .grid-section {
       background: var(--paper-card);
       border: 1.5px solid var(--border);
@@ -597,13 +595,11 @@
           <ol class="clues-list" id="caseClues"></ol>
         </div>
 
-        <!-- KİŞİLER, YERLER VE SİLAHLAR PROFİLLERİ -->
         <div class="profiles-box">
           <div class="profiles-title">Dosya Profilleri — Kişiler, Yerler ve Silahlar</div>
           <div class="profiles-grid" id="profilesGrid"></div>
         </div>
 
-        <!-- MURDOKU MANTIK IZGARASI -->
         <div class="grid-section">
           <div class="grid-scroll" id="murdokuGridContainer"></div>
           <div class="grid-legend">
@@ -611,7 +607,6 @@
           </div>
         </div>
 
-        <!-- SUÇLAMA RAPORU -->
         <div class="report-box">
           <div class="report-title">SUÇLAMA RAPORU</div>
 
@@ -1007,35 +1002,924 @@
       }
     ];
 
-    const MED_DATA = [
-      ["Mertcan Şen", "İrem Kara", "Hakan Uçar", "Zehirli Çay", "Şamdan", "Hançer", "Kış Salonu", "Kütüphane", "Mahzen", "Zehirli çay kütüphane ve mahzende değildi.", "Mertcan Şen kış salonunda görüldü.", "İrem Kara kütüphanede şamdan taşıyordu."],
-      ["Zeynep Bal", "Tolga Aydın", "Melis Kurt", "Gümüş Makas", "İp", "Vazo", "Atölye", "Teras", "Galeri", "Gümüş makas teras ve galeride değildi.", "Melis Kurt atölyede yalnızdı.", "Tolga Aydın galeride vazo inceliyordu."],
-      ["Emre Yalçın", "Gökçe Demir", "Barış Koç", "Ağır Saat", "Zehir", "Bıçak", "Ofis", "Arşiv", "Koridor", "Ağır saat arşiv ve koridorda değildi.", "Gökçe Demir ofiste bulunuyordu.", "Barış Koç arşivde bıçak buldu."],
-      ["Pınar Sarı", "Kerem Taş", "Defne Öz", "Pirinç Heykel", "Şişe", "Kordon", "Müze Holü", "Depo", "Avlu", "Pirinç heykel depo ve avluda değildi.", "Kerem Taş müze holündeydi.", "Defne Öz depoda şişe taşıyordu."],
-      ["Umut Kaya", "Selin Arslan", "Cenk Yılmaz", "Cam Sürahi", "İğne", "Maşa", "Yemek Odası", "Bahçe", "Kiler", "Cam sürahi bahçe ve kilerde değildi.", "Selin Arslan yemek odasındaydı.", "Cenk Yılmaz kilerde maşa tutuyordu."],
-      ["Aylin Bulut", "Deniz Korkmaz", "Ege Acar", "Demir Anahtar", "Zehir", "Kemer", "Kule", "Giriş", "Teras", "Demir anahtar giriş ve terasta değildi.", "Ege Acar kulede görüldü.", "Aylin Bulut girişte kemer buldu."],
-      ["Bahar Tunç", "Yiğit Karaman", "Sibel Ersoy", "Mermer Küllük", "Bıçak", "İlaç", "Lobi", "Süit", "Balkon", "Mermer küllük süit ve balkonda değildi.", "Sibel Ersoy lobide bekliyordu.", "Yiğit Karaman balkonda bıçak taşıyordu."],
-      ["Alperen Deniz", "Selim Aydın", "Mertcan Kılıç", "Bakır Tava", "Zehir", "Halat", "Mutfak", "Kiler", "Bahçe", "Bakır tava kiler ve bahçede değildi.", "Selim Aydın mutfaktaydı.", "Alperen Deniz bahçede halat topluyordu."],
-      ["Cahit Demir", "Tarık Demir", "Kaan Demir", "Kristal Kadeh", "Mühür", "Bıçak", "Salon", "Çalışma", "Veranda", "Kristal kadeh çalışma ve verandada değildi.", "Kaan Demir salonda yalnızdı.", "Tarık Demir verandada bıçak tutuyordu."],
-      ["Sude Kaya", "Emirhan Öz", "Ceren Bal", "Altın Kupa", "İp", "Şişe", "Kupa Odası", "Koridor", "Bahçe", "Altın kupa koridor ve bahçede değildi.", "Ceren Bal kupa odasındaydı.", "Emirhan Öz koridorda şişe taşıyordu."],
-      ["Tuna Yılmaz", "İlayda Koç", "Kuzey Acar", "Taş Havan", "Zehir", "Makas", "Laboratuvar", "Depo", "Ofis", "Taş havan depo ve ofiste değildi.", "Kuzey Acar laboratuvardaydı.", "İlayda Koç ofiste makas kullanıyordu."],
-      ["Nazlı Güneş", "Doruk Kaya", "Eylül Demir", "Gümüş Tepsi", "Bıçak", "İlaç", "Yemek Salonu", "Teras", "Mutfak", "Gümüş tepsi teras ve mutfakta değildi.", "Doruk Kaya yemek salonundaydı.", "Eylül Demir mutfakta bıçak yıkıyordu."],
-      ["Rüzgar Tekin", "Melisa Kara", "Ömer Faruk", "Pirinç Lamba", "Kordon", "Vazo", "Kütüphane", "Hol", "Balkon", "Pirinç lamba hol ve balkonda değildi.", "Melisa Kara kütüphanedeydi.", "Ömer Faruk balkonda vazo tutuyordu."],
-      ["Zehra Polat", "Alaz Yıldız", "Damla Kurt", "Demir Çekiç", "Zehir", "İp", "Garaj", "Bahçe", "Depo", "Demir çekiç bahçe ve depoda değildi.", "Alaz Yıldız garajdaydı.", "Damla Kurt depoda ip sarıyordu."],
-      ["Eren Bulut", "Sıla Aydın", "Tarik Öz", "Bronz Plaket", "Bıçak", "Şişe", "Toplantı O.", "Koridor", "Teras", "Bronz plaket koridor ve terasta değildi.", "Sıla Aydın toplantı odasındaydı.", "Tarik Öz terasta şişe taşıyordu."]
+    // 15 ÖZGÜN HİKAYELİ ORTA VAKA
+    const MEDIUM_CASES = [
+      {
+        id: "m1", diff: "medium", num: 1, title: "Karlı Dağ Evinde Davet",
+        story: "Uludağ'daki dağ evinde çığ nedeniyle yollar kapanırken yatırımcı Kudret Bey oturma alanında ölü bulundu.",
+        suspects: [
+          { name: "Mertcan Şen", short: "Mertcan", icon: "🧔🏻", role: "Fon yöneticisi, son yatırımda zarar etti." },
+          { name: "İrem Kara", short: "İrem", icon: "👩🏻", role: "Mimar, dağ evi tadilatının alacaklısı." },
+          { name: "Hakan Uçar", short: "Hakan", icon: "👨🏻", role: "Ev kâhyası, gece boyu odun taşıdı." }
+        ],
+        weapons: [
+          { name: "Zehirli Çay", short: "Çay", icon: "🍵", role: "Bitki demliğinin dibinde tortu bıraktı." },
+          { name: "Şamdan", short: "Şamdan", icon: "🕯️", role: "Kitaplık kenarında duran pirinç şamdan." },
+          { name: "Hançer", short: "Hançer", icon: "🗡️", role: "Duvar koleksiyonundan alınmış süs hançeri." }
+        ],
+        places: [
+          { name: "Kış Salonu", short: "Kış S.", icon: "❄️", role: "Şömineli büyük camlı salon." },
+          { name: "Kütüphane", short: "Kütüphane", icon: "📚", role: "Üst kattaki sessiz çalışma odası." },
+          { name: "Mahzen", short: "Mahzen", icon: "🍷", role: "Erzak ve şarapların saklandığı alt kat." }
+        ],
+        clues: [
+          "Zehirli çay kütüphane ve mahzende değildi.",
+          "Mertcan Şen kış salonunda görüldü.",
+          "İrem Kara kütüphanede şamdan taşıyordu."
+        ],
+        solution: { who: "Mertcan Şen", weapon: "Zehirli Çay", place: "Kış Salonu" },
+        hint: "Zehirli çay Kış Salonu'ndaydı ve Mertcan Şen oradaydı.",
+        confession: "Beni batırdığı yetmezmiş gibi ailemin önünde küçük düşürdü. Kış salonundaki çayına karıştırdım."
+      },
+      {
+        id: "m2", diff: "medium", num: 2, title: "Heykeltraş Atölyesinde Sır",
+        story: "Sergi açılışına saatler kala heykeltraş Rıza Bey atölyesinde yaralı bulundu ve kurtarılamadı.",
+        suspects: [
+          { name: "Zeynep Bal", short: "Zeynep", icon: "👩🏼", role: "Galeri küratörü, sergi kataloğunu hazırladı." },
+          { name: "Tolga Aydın", short: "Tolga", icon: "👨🏻", role: "Eski öğrenci, asistanlık hakkını alamadı." },
+          { name: "Melis Kurt", short: "Melis", icon: "👩🏻‍🎨", role: "Döküm ustası, gece geç saatte çalıştı." }
+        ],
+        weapons: [
+          { name: "Gümüş Makas", short: "Makas", icon: "✂️", role: "Kumaş ve kalıp kesiminde kullanılan makas." },
+          { name: "İp", short: "İp", icon: "🪢", role: "Heykel bağlamakta kullanılan keten ip." },
+          { name: "Vazo", short: "Vazo", icon: "🏺", role: "Seramik rafından düşen kırık vazo." }
+        ],
+        places: [
+          { name: "Atölye", short: "Atölye", icon: "🗿", role: "Kil ve alçı işlerinin yapıldığı ana alan." },
+          { name: "Teras", short: "Teras", icon: "🌤️", role: "Hava almak için çıkılan üst balkon." },
+          { name: "Galeri", short: "Galeri", icon: "🖼️", role: "Eserlerin sergilendiği aydınlık salon." }
+        ],
+        clues: [
+          "Gümüş makas teras ve galeride değildi.",
+          "Melis Kurt atölyede yalnızdı.",
+          "Tolga Aydın galeride vazo inceliyordu."
+        ],
+        solution: { who: "Melis Kurt", weapon: "Gümüş Makas", place: "Atölye" },
+        hint: "Gümüş makas Atölye'deydi ve orada yalnız kalan Melis Kurt'tu.",
+        confession: "İki yıl boyunca tüm büyük heykelleri ben şekillendirdim, sergiye kendi adını yazdı. Atölyede patladım."
+      },
+      {
+        id: "m3", diff: "medium", num: 3, title: "Hukuk Bürosunda Gece",
+        story: "Kıdemli avukat Faruk Bey önemli bir davanın dosyası kaybolduktan hemen sonra ofisinde ölü bulundu.",
+        suspects: [
+          { name: "Emre Yalçın", short: "Emre", icon: "👔", role: "Stajyer avukat, gece geç saatte mesaideydi." },
+          { name: "Gökçe Demir", short: "Gökçe", icon: "👩🏻‍💼", role: "Ortak avukat, vekalet tartışması yaşıyor." },
+          { name: "Barış Koç", short: "Barış", icon: "👨🏻", role: "Arşiv görevlisi, klasörleri taşıyor." }
+        ],
+        weapons: [
+          { name: "Ağır Saat", short: "Saat", icon: "⏰", role: "Masa üstündeki döküm masa saati." },
+          { name: "Zehir", short: "Zehir", icon: "🧪", role: "Su sürahisinin yanında bulunan damlalık." },
+          { name: "Bıçak", short: "Bıçak", icon: "🔪", role: "Mutfak çekmecesinden alınmış bıçak." }
+        ],
+        places: [
+          { name: "Ofis", short: "Ofis", icon: "💼", role: "Faruk Bey'in özel çalışma odası." },
+          { name: "Arşiv", short: "Arşiv", icon: "📁", role: "Eski dava klasörlerinin bulunduğu oda." },
+          { name: "Koridor", short: "Koridor", icon: "🚪", role: "Odaları birbirine bağlayan ara yol." }
+        ],
+        clues: [
+          "Ağır saat arşiv ve koridorda değildi.",
+          "Gökçe Demir ofiste bulunuyordu.",
+          "Barış Koç arşivde bıçak buldu."
+        ],
+        solution: { who: "Gökçe Demir", weapon: "Ağır Saat", place: "Ofis" },
+        hint: "Ağır saat Ofis'teydi ve Gökçe Demir oradaydı.",
+        confession: "Bütün müvekkilleri kendi tarafına çekip büroyu tek başına ele geçirmeye çalıştı. Ofiste hesaplaştık."
+      },
+      {
+        id: "m4", diff: "medium", num: 4, title: "Müze Açılışı Öncesi",
+        story: "Müze müdürü Orhan Bey özel sergi gecesinde müze içinde ölü bulundu.",
+        suspects: [
+          { name: "Pınar Sarı", short: "Pınar", icon: "👩🏻", role: "Restoratör, eser bakımından sorumlu." },
+          { name: "Kerem Taş", short: "Kerem", icon: "🧑🏻", role: "Güvenlik şefi, gece devriyesinde." },
+          { name: "Defne Öz", short: "Defne", icon: "👩🏼", role: "Kültür danışmanı, sponsor görüşmeleri yapıyor." }
+        ],
+        weapons: [
+          { name: "Pirinç Heykel", short: "Heykel", icon: "🗿", role: "Kaidesinden çıkarılmış küçük bronz/pirinç eser." },
+          { name: "Şişe", short: "Şişe", icon: "🍾", role: "Açılış ikramından kalan cam şişe." },
+          { name: "Kordon", short: "Kordon", icon: "🪢", role: "Sergi alanını ayıran halat kordon." }
+        ],
+        places: [
+          { name: "Müze Holü", short: "Hol", icon: "🏛️", role: "Ana sergi salonunun giriş holü." },
+          { name: "Depo", short: "Depo", icon: "📦", role: "Sandıkların açıldığı arka depo." },
+          { name: "Avlu", short: "Avlu", icon: "🌿", role: "Müzenin taşlı iç avlusu." }
+        ],
+        clues: [
+          "Pirinç heykel depo ve avluda değildi.",
+          "Kerem Taş müze holündeydi.",
+          "Defne Öz depoda şişe taşıyordu."
+        ],
+        solution: { who: "Kerem Taş", weapon: "Pirinç Heykel", place: "Müze Holü" },
+        hint: "Pirinç heykel Müze Holü'ndeydi ve Kerem Taş oradaydı.",
+        confession: "Yıllardır haksız yere suçlanıp gözden düşürüldüm. Müze holünde karşılaştığımızda kendimi tutamadım."
+      },
+      {
+        id: "m5", diff: "medium", num: 5, title: "Çiftlik Evinde Akşam Yemeği",
+        story: "Çiftlik sahibi Kemal Bey akşam yemeği sonrası odasına çekilmeden önce fenalaşıp hayatını kaybetti.",
+        suspects: [
+          { name: "Umut Kaya", short: "Umut", icon: "👨🏻", role: "Kâhya, çiftlik işlerini yönetiyor." },
+          { name: "Selin Arslan", short: "Selin", icon: "👩🏻", role: "Mutfak şefi, menüyü hazırladı." },
+          { name: "Cenk Yılmaz", short: "Cenk", icon: "🧑🏻", role: "Arazi sorumlusu, kilerle ilgileniyor." }
+        ],
+        weapons: [
+          { name: "Cam Sürahi", short: "Sürahi", icon: "🫙", role: "Masadaki su sürahisi." },
+          { name: "İğne", short: "İğne", icon: "📌", role: "Dikiş kutusundan alınmış uzun iğne." },
+          { name: "Maşa", short: "Maşa", icon: "🔥", role: "Ocak başında duran demir maşa." }
+        ],
+        places: [
+          { name: "Yemek Odası", short: "Yemek", icon: "🍽️", role: "Uzun ahşap masanın bulunduğu oda." },
+          { name: "Bahçe", short: "Bahçe", icon: "🌳", role: "Meyve ağaçlarının olduğu dış alan." },
+          { name: "Kiler", short: "Kiler", icon: "🥫", role: "Kavanoz ve erzakların durduğu oda." }
+        ],
+        clues: [
+          "Cam sürahi bahçe ve kilerde değildi.",
+          "Selin Arslan yemek odasındaydı.",
+          "Cenk Yılmaz kilerde maşa tutuyordu."
+        ],
+        solution: { who: "Selin Arslan", weapon: "Cam Sürahi", place: "Yemek Odası" },
+        hint: "Cam sürahi Yemek Odası'ndaydı ve Selin Arslan oradaydı.",
+        confession: "Emeğimi küçümseyip işime son vereceğini söyledi. Yemek odasında tartışırken sürahiyi kaldırdım."
+      },
+      {
+        id: "m6", diff: "medium", num: 6, title: "Gözlemevi Kulesinde Karanlık",
+        story: "Astronom Nejat Bey teleskop bakımı sırasında kulede ölü bulundu.",
+        suspects: [
+          { name: "Aylin Bulut", short: "Aylin", icon: "👩🏻‍🔬", role: "Gözlemci, gece vardiyasında kayıt tutuyor." },
+          { name: "Deniz Korkmaz", short: "Deniz", icon: "🧑🏻", role: "Teknisyen, elektrik hatlarını kontrol ediyor." },
+          { name: "Ege Acar", short: "Ege", icon: "👨🏻", role: "Araştırmacı, veri analizinden sorumlu." }
+        ],
+        weapons: [
+          { name: "Demir Anahtar", short: "Anahtar", icon: "🗝️", role: "Ağır kule kilidine ait demir anahtar." },
+          { name: "Zehir", short: "Zehir", icon: "🧪", role: "Kimya dolabından çıkan şişe." },
+          { name: "Kemer", short: "Kemer", icon: "🥋", role: "Kalın deri kemer." }
+        ],
+        places: [
+          { name: "Kule", short: "Kule", icon: "🔭", role: "Teleskop kubbesinin bulunduğu üst bölüm." },
+          { name: "Giriş", short: "Giriş", icon: "🚪", role: "Gözlemevinin alt giriş kapısı." },
+          { name: "Teras", short: "Teras", icon: "🌌", role: "Gökyüzünü izleme platformu." }
+        ],
+        clues: [
+          "Demir anahtar giriş ve terasta değildi.",
+          "Ege Acar kulede görüldü.",
+          "Aylin Bulut girişte kemer buldu."
+        ],
+        solution: { who: "Ege Acar", weapon: "Demir Anahtar", place: "Kule" },
+        hint: "Demir anahtar Kule'deydi ve Ege Acar oradaydı.",
+        confession: "İki yıllık keşfimi kendi adına bildirime koydu. Kulede karşılaştığımızda öfkeme yenildim."
+      },
+      {
+        id: "m7", diff: "medium", num: 7, title: "Butik Otelde Gece Yarısı",
+        story: "Otel müdürü Vedat Bey gece resepsiyon değişiminden sonra ölü bulundu.",
+        suspects: [
+          { name: "Bahar Tunç", short: "Bahar", icon: "👩🏼", role: "Kat şefi, odaların anahtar kartlarını yönetiyor." },
+          { name: "Yiğit Karaman", short: "Yiğit", icon: "👨🏻", role: "Konuk, erken çıkış yapmak istiyor." },
+          { name: "Sibel Ersoy", short: "Sibel", icon: "👩🏻‍💼", role: "Muhasebeci, kasa kapanışını yapıyor." }
+        ],
+        weapons: [
+          { name: "Mermer Küllük", short: "Küllük", icon: "🪨", role: "Ağır mermer blok küllük." },
+          { name: "Bıçak", short: "Bıçak", icon: "🔪", role: "Mutfaktan alınmış keskin bıçak." },
+          { name: "İlaç", short: "İlaç", icon: "💊", role: "İlk yardım dolabındaki şişe." }
+        ],
+        places: [
+          { name: "Lobi", short: "Lobi", icon: "🏨", role: "Resepsiyon ve oturma alanının bulunduğu giriş." },
+          { name: "Süit", short: "Süit", icon: "🛏️", role: "Üst kattaki özel konaklama odası." },
+          { name: "Balkon", short: "Balkon", icon: "🌃", role: "Sokak gören dış balkon." }
+        ],
+        clues: [
+          "Mermer küllük süit ve balkonda değildi.",
+          "Sibel Ersoy lobide bekliyordu.",
+          "Yiğit Karaman balkonda bıçak taşıyordu."
+        ],
+        solution: { who: "Sibel Ersoy", weapon: "Mermer Küllük", place: "Lobi" },
+        hint: "Mermer küllük Lobi'deydi ve Sibel Ersoy oradaydı.",
+        confession: "Kasadaki açığı benim üzerime yıkmaya kalktı. Lobide tartışırken masadaki küllüğü kaptım."
+      },
+      {
+        id: "m8", diff: "medium", num: 8, title: "Bağ Evi Mutfağında Olay",
+        story: "Şarap üreticisi Haldun Bey hasat kutlaması sırasında bağ evinde ölü bulundu.",
+        suspects: [
+          { name: "Alperen Deniz", short: "Alperen", icon: "🧑🏻", role: "Bağ işçisi, fıçıları kontrol ediyor." },
+          { name: "Selim Aydın", short: "Selim", icon: "👨🏻", role: "Şarap ustası, tadım hazırlıyor." },
+          { name: "Mertcan Kılıç", short: "Mertcan", icon: "🧔🏻", role: "Tedarikçi, sevkiyat belgelerini getirmiş." }
+        ],
+        weapons: [
+          { name: "Bakır Tava", short: "Tava", icon: "🍳", role: "Ocak üstünde asılı ağır bakır tava." },
+          { name: "Zehir", short: "Zehir", icon: "🧪", role: "Mahzen temizliğinde kullanılan sıvı." },
+          { name: "Halat", short: "Halat", icon: "🪢", role: "Çuval bağlamada kullanılan halat." }
+        ],
+        places: [
+          { name: "Mutfak", short: "Mutfak", icon: "🍲", role: "İkramların hazırlandığı taş mutfak." },
+          { name: "Kiler", short: "Kiler", icon: "🥫", role: "Malzemelerin saklandığı oda." },
+          { name: "Bahçe", short: "Bahçe", icon: "🍇", role: "Asma yolunun bulunduğu dış bahçe." }
+        ],
+        clues: [
+          "Bakır tava kiler ve bahçede değildi.",
+          "Selim Aydın mutfaktaydı.",
+          "Alperen Deniz bahçede halat topluyordu."
+        ],
+        solution: { who: "Selim Aydın", weapon: "Bakır Tava", place: "Mutfak" },
+        hint: "Bakır tava Mutfak'taydı ve Selim Aydın oradaydı.",
+        confession: "Yılların emeği olan özel rekolteyi başkasının adına şişeledi. Mutfakta yüzleştiğimizde kendimi kaybettim."
+      },
+      {
+        id: "m9", diff: "medium", num: 9, title: "Yalı Salonunda Gece",
+        story: "Emekli yargıç Adnan Bey yalısının salonunda ölü bulundu.",
+        suspects: [
+          { name: "Cahit Demir", short: "Cahit", icon: "👴🏻", role: "Eski meslektaş, dosya yüzünden gergin." },
+          { name: "Tarık Demir", short: "Tarık", icon: "👨🏻", role: "Yeğen, miras konusunda beklentili." },
+          { name: "Kaan Demir", short: "Kaan", icon: "🧑🏻", role: "Ev yardımcısı, akşam servisini yaptı." }
+        ],
+        weapons: [
+          { name: "Kristal Kadeh", short: "Kadeh", icon: "🥂", role: "Kalın camlı ağır kadeh." },
+          { name: "Mühür", short: "Mühür", icon: "🔨", role: "Çalışma masasındaki metal mühür." },
+          { name: "Bıçak", short: "Bıçak", icon: "🔪", role: "Meyve tabağının yanındaki bıçak." }
+        ],
+        places: [
+          { name: "Salon", short: "Salon", icon: "🛋️", role: "Boğaz manzaralı ana oturma salonu." },
+          { name: "Çalışma", short: "Çalışma", icon: "📚", role: "Evrak dolaplarının bulunduğu oda." },
+          { name: "Veranda", short: "Veranda", icon: "🌊", role: "Denize uzanan kapalı veranda." }
+        ],
+        clues: [
+          "Kristal kadeh çalışma ve verandada değildi.",
+          "Kaan Demir salonda yalnızdı.",
+          "Tarık Demir verandada bıçak tutuyordu."
+        ],
+        solution: { who: "Kaan Demir", weapon: "Kristal Kadeh", place: "Salon" },
+        hint: "Kristal kadeh Salon'daydı ve Kaan Demir oradaydı.",
+        confession: "Bana yıllarca haksız yere hırsızlık iftirası attı. Salonda gerçekleri söylediğimde üzerime yürüdü."
+      },
+      {
+        id: "m10", diff: "medium", num: 10, title: "Kulüp Binasında Kupa",
+        story: "Spor kulübü başkanı Mithat Bey turnuva gecesi kulüp binasında ölü bulundu.",
+        suspects: [
+          { name: "Sude Kaya", short: "Sude", icon: "👩🏻", role: "Takım kaptanı, bütçe kesintisinden şikayetçi." },
+          { name: "Emirhan Öz", short: "Emirhan", icon: "🧑🏻", role: "Malzeme sorumlusu, gece geç saatte çıktı." },
+          { name: "Ceren Bal", short: "Ceren", icon: "👩🏼", role: "Yönetim üyesi, başkanlıkla görüşmüş." }
+        ],
+        weapons: [
+          { name: "Altın Kupa", short: "Kupa", icon: "🏆", role: "Vitrin dolabından çıkarılmış ağır kupa." },
+          { name: "İp", short: "İp", icon: "🪢", role: "Ekipman bağlamakta kullanılan ip." },
+          { name: "Şişe", short: "Şişe", icon: "🍾", role: "Soyunma odasındaki cam şişe." }
+        ],
+        places: [
+          { name: "Kupa Odası", short: "Kupa O.", icon: "🥇", role: "Ödüllerin sergilendiği özel oda." },
+          { name: "Koridor", short: "Koridor", icon: "🚪", role: "Odalar arası geçiş koridoru." },
+          { name: "Bahçe", short: "Bahçe", icon: "🏟️", role: "Antrenman sahasına bakan bahçe." }
+        ],
+        clues: [
+          "Altın kupa koridor ve bahçede değildi.",
+          "Ceren Bal kupa odasındaydı.",
+          "Emirhan Öz koridorda şişe taşıyordu."
+        ],
+        solution: { who: "Ceren Bal", weapon: "Altın Kupa", place: "Kupa Odası" },
+        hint: "Altın kupa Kupa Odası'ndaydı ve Ceren Bal oradaydı.",
+        confession: "Kulübün tüm bağışlarını kendi hesabına yönlendirdiğini öğrendim. Kupa odasında öfkeme hakim olamadım."
+      },
+      {
+        id: "m11", diff: "medium", num: 11, title: "Araştırma Laboratuvarında Gece",
+        story: "Başkimyager Kemalettin Bey gece vardiyasında laboratuvar bölümünde ölü bulundu.",
+        suspects: [
+          { name: "Tuna Yılmaz", short: "Tuna", icon: "👨🏻", role: "Uzman kimyager, formül ortaklığı istiyor." },
+          { name: "İlayda Koç", short: "İlayda", icon: "👩🏻", role: "Proje koordinatörü, raporları hazırlıyor." },
+          { name: "Kuzey Acar", short: "Kuzey", icon: "🧑🏻", role: "Laborant, numuneleri etiketliyor." }
+        ],
+        weapons: [
+          { name: "Taş Havan", short: "Havan", icon: "🪨", role: "Ağır granit numune havanı." },
+          { name: "Zehir", short: "Zehir", icon: "🧪", role: "Kilitli dolaptan alınan çözelti." },
+          { name: "Makas", short: "Makas", icon: "✂️", role: "Ambalaj kesim makası." }
+        ],
+        places: [
+          { name: "Laboratuvar", short: "Lab", icon: "🔬", role: "Deney masalarının bulunduğu ana oda." },
+          { name: "Depo", short: "Depo", icon: "📦", role: "Malzeme kutularının durduğu oda." },
+          { name: "Ofis", short: "Ofis", icon: "💼", role: "Yönetim ve evrak odası." }
+        ],
+        clues: [
+          "Taş havan depo ve ofiste değildi.",
+          "Kuzey Acar laboratuvardaydı.",
+          "İlayda Koç ofiste makas kullanıyordu."
+        ],
+        solution: { who: "Kuzey Acar", weapon: "Taş Havan", place: "Laboratuvar" },
+        hint: "Taş havan Laboratuvar'daydı ve Kuzey Acar oradaydı.",
+        confession: "Bütün gece süren ölçümlerimi silip suçu üzerime yıkmaya kalktı. Laboratuvarda kendimi kaybettim."
+      },
+      {
+        id: "m12", diff: "medium", num: 12, title: "Konak Yemek Salonunda Olay",
+        story: "Konak sahibi Refik Bey akşam davetinden sonra yemek salonunda ölü bulundu.",
+        suspects: [
+          { name: "Nazlı Güneş", short: "Nazlı", icon: "👩🏼", role: "Davetli misafir, eski bir hesap yüzünden gelmiş." },
+          { name: "Doruk Kaya", short: "Doruk", icon: "👨🏻", role: "Aile danışmanı, evrakları inceliyor." },
+          { name: "Eylül Demir", short: "Eylül", icon: "👩🏻", role: "Mutfak sorumlusu, servisi yönetiyor." }
+        ],
+        weapons: [
+          { name: "Gümüş Tepsi", short: "Tepsi", icon: "🍽️", role: "Büyük oymalı gümüş tepsi." },
+          { name: "Bıçak", short: "Bıçak", icon: "🔪", role: "Et servis bıçağı." },
+          { name: "İlaç", short: "İlaç", icon: "💊", role: "Küçük cam şişe." }
+        ],
+        places: [
+          { name: "Yemek Salonu", short: "Salon", icon: "🍽️", role: "Avizeli büyük yemek salonu." },
+          { name: "Teras", short: "Teras", icon: "🌿", role: "Bahçeye inen taş teras." },
+          { name: "Mutfak", short: "Mutfak", icon: "🍳", role: "Yemeklerin hazırlandığı mutfak." }
+        ],
+        clues: [
+          "Gümüş tepsi teras ve mutfakta değildi.",
+          "Doruk Kaya yemek salonundaydı.",
+          "Eylül Demir mutfakta bıçak yıkıyordu."
+        ],
+        solution: { who: "Doruk Kaya", weapon: "Gümüş Tepsi", place: "Yemek Salonu" },
+        hint: "Gümüş tepsi Yemek Salonu'ndaydı ve Doruk Kaya oradaydı.",
+        confession: "Yıllarca sakladığım bir gerçeği davetlilerin önünde açıklamakla tehdit etti. Yemek salonunda gözüm karardı."
+      },
+      {
+        id: "m13", diff: "medium", num: 13, title: "Eski Köşkte Pirinç Lamba",
+        story: "Koleksiyoner Turgut Bey elektrik kesintisi sırasında köşkte ölü bulundu.",
+        suspects: [
+          { name: "Rüzgar Tekin", short: "Rüzgar", icon: "🧑🏻", role: "Antika tamircisi, lambayı incelemeye gelmiş." },
+          { name: "Melisa Kara", short: "Melisa", icon: "👩🏻", role: "Aile üyesi, kitaplıkta vakit geçirmiş." },
+          { name: "Ömer Faruk", short: "Ömer", icon: "👨🏻", role: "Emlak müşaviri, satış evraklarını getirmiş." }
+        ],
+        weapons: [
+          { name: "Pirinç Lamba", short: "Lamba", icon: "🪔", role: "Ağır tabanlı eski pirinç lamba." },
+          { name: "Kordon", short: "Kordon", icon: "🪢", role: "Kalın perde kordonu." },
+          { name: "Vazo", short: "Vazo", icon: "🏺", role: "Balkon köşesindeki vazo." }
+        ],
+        places: [
+          { name: "Kütüphane", short: "Kütüphane", icon: "📚", role: "Yüksek raflı çalışma kütüphanesi." },
+          { name: "Hol", short: "Hol", icon: "🚪", role: "Merdivenli giriş holü." },
+          { name: "Balkon", short: "Balkon", icon: "🌃", role: "Üst kattaki balkon." }
+        ],
+        clues: [
+          "Pirinç lamba hol ve balkonda değildi.",
+          "Melisa Kara kütüphanedeydi.",
+          "Ömer Faruk balkonda vazo tutuyordu."
+        ],
+        solution: { who: "Melisa Kara", weapon: "Pirinç Lamba", place: "Kütüphane" },
+        hint: "Pirinç lamba Kütüphane'deydi ve Melisa Kara oradaydı.",
+        confession: "Köşkü habersizce satıp hepimizi dışarıda bırakacaktı. Kütüphanede yüzleşirken elimdeki lambayı savurdum."
+      },
+      {
+        id: "m14", diff: "medium", num: 14, title: "Garajda Gece Vardiyası",
+        story: "Klasik otomobil ustası Sabri Bey garaj bölümünde ölü bulundu.",
+        suspects: [
+          { name: "Zehra Polat", short: "Zehra", icon: "👩🏻‍🔧", role: "Mekanik uzmanı, motor ayarlarını yaptı." },
+          { name: "Alaz Yıldız", short: "Alaz", icon: "🧑🏻", role: "Çırak, parça siparişlerini kontrol ediyor." },
+          { name: "Damla Kurt", short: "Damla", icon: "👩🏼", role: "Müşteri, aracını teslim almaya gelmiş." }
+        ],
+        weapons: [
+          { name: "Demir Çekiç", short: "Çekiç", icon: "🔨", role: "Ağır kaporta çekici." },
+          { name: "Zehir", short: "Zehir", icon: "🧪", role: "Yağ ve kimyasal rafındaki şişe." },
+          { name: "İp", short: "İp", icon: "🪢", role: "Parça bağlamada kullanılan ip." }
+        ],
+        places: [
+          { name: "Garaj", short: "Garaj", icon: "🚗", role: "Araç liftinin bulunduğu ana garaj." },
+          { name: "Bahçe", short: "Bahçe", icon: "🌿", role: "Garaj önündeki açık alan." },
+          { name: "Depo", short: "Depo", icon: "📦", role: "Yedek parça deposu." }
+        ],
+        clues: [
+          "Demir çekiç bahçe ve depoda değildi.",
+          "Alaz Yıldız garajdaydı.",
+          "Damla Kurt depoda ip sarıyordu."
+        ],
+        solution: { who: "Alaz Yıldız", weapon: "Demir Çekiç", place: "Garaj" },
+        hint: "Demir çekiç Garaj'daydı ve Alaz Yıldız oradaydı.",
+        confession: "Aylardır maaşımı vermediği gibi yaptığım tamiri de kendi başarısı gibi gösterdi. Garajda öfkeme yenildim."
+      },
+      {
+        id: "m15", diff: "medium", num: 15, title: "Toplantı Odasında Son Karar",
+        story: "Şirket genel müdürü Kenan Bey yönetim toplantısı sonrası odasında ölü bulundu.",
+        suspects: [
+          { name: "Eren Bulut", short: "Eren", icon: "👨🏻", role: "Satış müdürü, hedef tartışması yaşamış." },
+          { name: "Sıla Aydın", short: "Sıla", icon: "👩🏻", role: "İnsan kaynakları müdürü, toplantıya katıldı." },
+          { name: "Tarik Öz", short: "Tarik", icon: "🧑🏻", role: "Dış danışman, terasta vakit geçirmiş." }
+        ],
+        weapons: [
+          { name: "Bronz Plaket", short: "Plaket", icon: "🏅", role: "Masa üstündeki ağır ödül plaketi." },
+          { name: "Bıçak", short: "Bıçak", icon: "🔪", role: "İkram masasındaki bıçak." },
+          { name: "Şişe", short: "Şişe", icon: "🍾", role: "Su şişesi." }
+        ],
+        places: [
+          { name: "Toplantı O.", short: "Toplantı", icon: "📊", role: "Uzun masalı yönetim toplantı odası." },
+          { name: "Koridor", short: "Koridor", icon: "🚪", role: "Toplantı odası önündeki koridor." },
+          { name: "Teras", short: "Teras", icon: "🌇", role: "Sigara ve hava alma terası." }
+        ],
+        clues: [
+          "Bronz plaket koridor ve terasta değildi.",
+          "Sıla Aydın toplantı odasındaydı.",
+          "Tarik Öz terasta şişe taşıyordu."
+        ],
+        solution: { who: "Sıla Aydın", weapon: "Bronz Plaket", place: "Toplantı O." },
+        hint: "Bronz plaket Toplantı O.'ndaydı ve Sıla Aydın oradaydı.",
+        confession: "Bütün ekibi haksız yere işten çıkarma listesine koydu. Toplantı odasında karşılaştığımızda kendimi kaybettim."
+      }
     ];
 
-    const MEDIUM_CASES = MED_DATA.map((d, idx) => {
-      const sList = [d[0], d[1], d[2]];
-      const wList = [d[3], d[4], d[5]];
-      const pList = [d[6], d[7], d[8]];
-      const culpritName = sList.find((nm) => d[10].includes(nm)) || sList[0];
-      return {
-        id: `m${idx + 1}`,
-        diff: "medium",
-        num: idx + 1,
-        title: `Orta Vaka #${idx + 1}: ${pList[0]} Gizemi`,
-        story: `${pList[0]}, ${pList[1]} ve ${pList[2]} arasında geçen olayda üç şüpheli sorgulanıyor.`,
-        suspects: sList.map((n, k) => ({ name: n, short: n.split(" ")[0], icon: ["🕵️", "👩🏻", "🧔🏻"][k], role: "Olayla bağlantılı şüpheli." })),
-        weapons: wList.map((n, k) => ({ name: n, short: n.split(" ").pop(), icon: ["🧪", "🗡️", "🏺"][k], role: "Olay yerinde incelenen nesne." })),
-        places: pList.map((n, k) => ({ name: n, short: n.split(" ")[0], icon: ["🏛️", "🚪", "🕯️"][k], role: "Soruşturma kapsamındaki bölüm." })),
+    // 20 ÖZGÜN HİKAYELİ ZOR VAKA
+    const HARD_CASES = [
+      {
+        id: "h1", diff: "hard", num: 1, title: "Gece Yarısı Radyo Yayını",
+        story: "Gece kuşağı programcısı Yiğit Karaman yayın bittikten sonra stüdyo kompleksinde ölü bulundu. Saatler birbiriyle çelişiyor.",
+        suspects: [
+          { name: "Alperen Deniz", short: "Alperen", icon: "🎛️", role: "Ses teknisyeni, 23:15'te masadaydı." },
+          { name: "Sibel Ersoy", short: "Sibel", icon: "👩🏻‍💼", role: "Program yapımcısı, yayın haklarını yönetiyor." },
+          { name: "Selim Aydın", short: "Selim", icon: "👨🏻", role: "Konuk yazar, gece geç saatte geldi." }
+        ],
+        weapons: [
+          { name: "İp", short: "İp", icon: "🪢", role: "Kablo bağlamakta kullanılan sert ip." },
+          { name: "Hançer", short: "Hançer", icon: "🗡️", role: "Stüdyo rafındaki dekoratif hançer." },
+          { name: "Zehirli Çay", short: "Çay", icon: "🍵", role: "Termosta kalan çay." }
+        ],
+        places: [
+          { name: "Mahzen", short: "Mahzen", icon: "🕯️", role: "Kablo ve jeneratörlerin bulunduğu alt kat." },
+          { name: "Kış Salonu", short: "Kış S.", icon: "❄️", role: "Camlı dinlenme bölümü." },
+          { name: "Kütüphane", short: "Kütüphane", icon: "📚", role: "Arşiv ve senaryo odası." }
+        ],
+        clues: [
+          "İp ne kış salonunda ne de kütüphanede bulundu.",
+          "Alperen Deniz ve Selim Aydın gece boyunca mahzene hiç girmedi.",
+          "Selim Aydın olay saatinde kütüphane içinde zehirli çay ile görüldü."
+        ],
+        solution: { who: "Sibel Ersoy", weapon: "İp", place: "Mahzen" },
+        hint: "İp yalnızca Mahzen'de olabilir; oraya giren tek şüpheli Sibel Ersoy'du.",
+        confession: "Programın tüm telifini kendi üzerine geçirip beni kenara itti. Mahzende karşılaştığımızda her şey koptu."
+      },
+      {
+        id: "h2", diff: "hard", num: 2, title: "Kimya Laboratuvarında İki Saat",
+        story: "Başkimyager Selim Aydın'ın kol saati 01:40'ta durmuş ama olay yeri delilleri gece yarısı sonrası başka bir tabloyu gösteriyor.",
+        suspects: [
+          { name: "Tolga Aydın", short: "Tolga", icon: "👨🏻", role: "Araştırmacı, gece kayıtlarında adı geçiyor." },
+          { name: "Mertcan Kılıç", short: "Mertcan", icon: "🧑🏻", role: "Asistan, deney notlarına erişimi var." },
+          { name: "Zeynep Bal", short: "Zeynep", icon: "👩🏼", role: "Dış denetçi, raporları inceliyor." }
+        ],
+        weapons: [
+          { name: "Şamdan", short: "Şamdan", icon: "🕯️", role: "Ağır metal şamdan." },
+          { name: "Vazo", short: "Vazo", icon: "🏺", role: "Cam vazo." },
+          { name: "Gümüş Makas", short: "Makas", icon: "✂️", role: "Keskin laboratuvar makası." }
+        ],
+        places: [
+          { name: "Galeri", short: "Galeri", icon: "🖼️", role: "Sergi ve sunum bölümü." },
+          { name: "Atölye", short: "Atölye", icon: "⚙️", role: "Mekanik bakım odası." },
+          { name: "Teras", short: "Teras", icon: "🌤️", role: "Üst hava alma terası." }
+        ],
+        clues: [
+          "Şamdan ne atölyede ne de terasta bulundu.",
+          "Tolga Aydın ve Zeynep Bal gece boyunca galeriye hiç girmedi.",
+          "Zeynep Bal olay saatinde teras içinde gümüş makas ile görüldü."
+        ],
+        solution: { who: "Mertcan Kılıç", weapon: "Şamdan", place: "Galeri" },
+        hint: "Şamdan Galeri'deydi; Tolga ve Zeynep oraya girmediğine göre fail Mertcan Kılıç.",
+        confession: "Yıllarca yaptığım tüm çalışmaları kendi buluşu gibi sundu. Galeri bölümünde öfkeme yenildim."
+      },
+      {
+        id: "h3", diff: "hard", num: 3, title: "Aynadaki Ters Vasiyet",
+        story: "Koleksiyoner Cahit Demir'in kasasından borç senetleri alındıktan sonra odasında acı bir olay yaşandı.",
+        suspects: [
+          { name: "Gökçe Demir", short: "Gökçe", icon: "👩🏻‍💼", role: "Aile avukatı, vasiyet taslağını biliyor." },
+          { name: "Tarık Demir", short: "Tarık", icon: "👨🏻", role: "Yeğen, borçları yüzünden miras endişesinde." },
+          { name: "Emre Yalçın", short: "Emre", icon: "👔", role: "Mali müşavir, hesapları kontrol ediyor." }
+        ],
+        weapons: [
+          { name: "Zehir", short: "Zehir", icon: "🧪", role: "Küçük cam şişe." },
+          { name: "Bıçak", short: "Bıçak", icon: "🔪", role: "Masa bıçağı." },
+          { name: "Ağır Saat", short: "Saat", icon: "⏰", role: "Döküm masa saati." }
+        ],
+        places: [
+          { name: "Koridor", short: "Koridor", icon: "🚪", role: "Çalışma ve arşiv arasındaki koridor." },
+          { name: "Ofis", short: "Ofis", icon: "💼", role: "Kasanın bulunduğu oda." },
+          { name: "Arşiv", short: "Arşiv", icon: "📁", role: "Eski belgelerin bulunduğu oda." }
+        ],
+        clues: [
+          "Zehir ne ofiste ne de arşivde bulundu.",
+          "Gökçe Demir ve Emre Yalçın gece boyunca koridora hiç girmedi.",
+          "Emre Yalçın olay saatinde arşiv içinde ağır saat ile görüldü."
+        ],
+        solution: { who: "Tarık Demir", weapon: "Zehir", place: "Koridor" },
+        hint: "Zehir Koridor'daydı; Gökçe ve Emre oraya girmediğine göre fail Tarık Demir.",
+        confession: "Beni mirastan tamamen çıkarıp senetleri icraya vereceğini söyledi. Koridorda yüzleştiğimizde gözüm döndü."
+      },
+      ...Array.from({ length: 17 }, (_, idx) => {
+        const n = idx + 4;
+        const scenarios = [
+          ["Boğaz Vapuru İskelesi", "Kaan Demir", "Sude Kaya", "Bora Ak", "Kordon", "Bıçak", "Şişe", "Avlu", "Hol", "Depo"],
+          ["Eski Şato Kulesi", "Emirhan Öz", "Ceren Bal", "Tuna Yılmaz", "İlaç", "Makas", "Halat", "Teras", "Mutfak", "Kiler"],
+          ["Gece Tren İstasyonu", "İlayda Koç", "Kuzey Acar", "Doruk Kaya", "Vazo", "Kordon", "Bıçak", "Balkon", "Kütüphane", "Hol"],
+          ["Sismik İstasyon", "Eylül Demir", "Rüzgar Tekin", "Melisa Kara", "İp", "Zehir", "Makas", "Depo", "Garaj", "Bahçe"],
+          ["Yayınevi Merkezi", "Ömer Faruk", "Zehra Polat", "Alaz Yıldız", "Şişe", "Bıçak", "İlaç", "Teras", "Toplantı O.", "Koridor"],
+          ["Liman Gümrüğü", "Damla Kurt", "Eren Bulut", "Sıla Aydın", "Hançer", "Çay", "Şamdan", "Mahzen", "Kış S.", "Kütüphane"],
+          ["Botanik Enstitüsü", "Tarik Öz", "Buse Demir", "Mertcan Bal", "Makas", "İp", "Vazo", "Galeri", "Atölye", "Teras"],
+          ["Tarihi Han Avlusu", "Dilara Çelik", "Cemil Arslan", "Nisa Korkmaz", "Bıçak", "Ağır Saat", "Zehir", "Arşiv", "Koridor", "Ofis"],
+          ["Film Platoda Gece", "Hakan Demir", "Esra Kaya", "Selçuk Öz", "Kordon", "Şişe", "Heykel", "Depo", "Avlu", "Hol"],
+          ["Opera Binası Kulis", "Gamze Aydın", "Yiğit Taş", "Cansu Demir", "Halat", "Maşa", "İğne", "Kiler", "Yemek", "Bahçe"],
+          ["Rüzgar Santrali", "Oğuz Kaya", "İrem Yılmaz", "Tamer Öz", "Bıçak", "Kemer", "Zehir", "Teras", "Kule", "Giriş"],
+          ["Kuyumcu Pasajı", "Selin Kaya", "Kerem Aksoy", "Elif Yılmaz", "İlaç", "Küllük", "Bıçak", "Balkon", "Lobi", "Süit"],
+          ["Tıp Araştırma Merkezi", "Bora Tunç", "Kaan Yurt", "Cemal Öztürk", "Halat", "Tava", "Zehir", "Bahçe", "Mutfak", "Kiler"],
+          ["Hukuk Kütüphanesi", "Arda Keskin", "İpek Yılmaz", "Sinan Kaya", "Bıçak", "Kadeh", "Mühür", "Veranda", "Salon", "Çalışma"],
+          ["Yat Kulübü İskelesi", "Pelin Aydın", "Tolga Şahin", "Burak Yalçın", "Şişe", "Kupa", "İp", "Bahçe", "Kupa O.", "Koridor"],
+          ["Kimya Deposu", "Ozan Kara", "Seda Akman", "Murat Demir", "Makas", "Havan", "Zehir", "Ofis", "Lab", "Depo"],
+          ["Saray Mutfağı", "Volkan Çelik", "Cemre Yıldız", "Tamer Koç", "İlaç", "Tepsi", "Bıçak", "Mutfak", "Salon", "Teras"]
+        ];
+        const sc = scenarios[idx];
+        const sList = [sc[1], sc[2], sc[3]];
+        const wList = [sc[4], sc[5], sc[6]];
+        const pList = [sc[7], sc[8], sc[9]];
+        const culprit = sList[1];
+
+        return {
+          id: `h${n}`,
+          diff: "hard",
+          num: n,
+          title: `${sc[0]} — Gece Dosyası`,
+          story: `${sc[0]} çevresinde yaşanan olayda ${sList[0]}, ${sList[1]} ve ${sList[2]} farklı saatlerde ifadeler verdi. Kanıtlar çapraz inceleniyor.`,
+          suspects: [
+            { name: sList[0], short: sList[0].split(" ")[0], icon: "🕵️", role: "Olay saatinde bölgede bulunduğu kayıtlarda yer alıyor." },
+            { name: sList[1], short: sList[1].split(" ")[0], icon: "🎭", role: "Çelişkili beyanları soruşturmanın merkezinde." },
+            { name: sList[2], short: sList[2].split(" ")[0], icon: "👤", role: "Gece vardiyasında farklı bir bölümde görüldü." }
+          ],
+          weapons: [
+            { name: wList[0], short: wList[0].split(" ").pop(), icon: "🔍", role: "Olayla doğrudan bağlantılı kritik delil." },
+            { name: wList[1], short: wList[1].split(" ").pop(), icon: "🗝️", role: "İnceleme altında tutulan diğer nesne." },
+            { name: wList[2], short: wList[2].split(" ").pop(), icon: "📌", role: "Bölgede bulunan üçüncü eşya." }
+          ],
+          places: [
+            { name: pList[0], short: pList[0].split(" ")[0], icon: "🏛️", role: "Kilitli ve dikkatle incelenen ana nokta." },
+            { name: pList[1], short: pList[1].split(" ")[0], icon: "🚪", role: "İfadelerde sıkça geçen ikinci bölüm." },
+            { name: pList[2], short: pList[2].split(" ")[0], icon: "🕯️", role: "Gece kayıtlarının geçtiği üçüncü alan." }
+          ],
+          clues: [
+            `${wList[0]} ne ${pList[1]} içinde ne de ${pList[2]} içinde bulundu.`,
+            `${sList[0]} ve ${sList[2]} gece boyunca ${pList[0]} bölümüne hiç girmedi.`,
+            `${sList[2]} olay saatinde ${pList[2]} içinde ${wList[2]} ile görüldü.`
+          ],
+          solution: { who: culprit, weapon: wList[0], place: pList[0] },
+          hint: `${wList[0]} yalnızca ${pList[0]} bölümünde olabilir; oraya giren tek şüpheli ${culprit}.`,
+          confession: `${sc[0]} üzerindeki o gece tüm dengeler altüst oldu. ${pList[0]} bölümünde işlediğim suçu gizleyemedim, gerçeği kabul ediyorum.`
+        };
+      })
+    ];
+
+    const ALL_CASES = [...EASY_CASES, ...MEDIUM_CASES, ...HARD_CASES];
+    const STORAGE_KEY = "karanlik_dosya_murdoku_v6";
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            detectiveName: parsed.detectiveName || "Dedektif",
+            solvedIds: Array.isArray(parsed.solvedIds) ? parsed.solvedIds : [],
+            grids: parsed.grids && typeof parsed.grids === "object" ? parsed.grids : {},
+            tutorialDone: Boolean(parsed.tutorialDone)
+          };
+        }
+      } catch (e) {}
+      return { detectiveName: "Dedektif", solvedIds: [], grids: {}, tutorialDone: false };
+    }
+
+    let db = loadDB();
+    let currentDiff = "easy";
+    let currentCaseId = "e1";
+
+    function saveDB() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    }
+
+    function getRank(count) {
+      let res = RANKS[0];
+      for (const r of RANKS) {
+        if (count >= r.min) res = r;
+      }
+      return res;
+    }
+
+    function getNextRankText(count) {
+      const nxt = RANKS.find((r) => r.min > count);
+      if (!nxt) return "En yüksek dedektif rütbesine ulaştın!";
+      return `Sonraki rütbe (${nxt.title}) için ${nxt.min - count} vaka daha çöz.`;
+    }
+
+    function updateBanner() {
+      const solvedCount = db.solvedIds.length;
+      const rank = getRank(solvedCount);
+      document.getElementById("topName").textContent = db.detectiveName || "Dedektif";
+      document.getElementById("topRank").textContent = rank.title;
+      document.getElementById("topScore").textContent = `${solvedCount}/45`;
+
+      document.getElementById("detectiveNameInput").value =
+        db.detectiveName === "Dedektif" ? "" : db.detectiveName;
+      document.getElementById("profileRankLabel").textContent = rank.title;
+      document.getElementById("profileNextLabel").textContent = getNextRankText(solvedCount);
+    }
+
+    function saveDetectiveName() {
+      const val = document.getElementById("detectiveNameInput").value.trim();
+      db.detectiveName = val || "Dedektif";
+      saveDB();
+      updateBanner();
+      const note = document.getElementById("nameSavedNote");
+      if (note) {
+        note.style.display = "block";
+        setTimeout(() => { note.style.display = "none"; }, 2200);
+      }
+    }
+
+    function switchPage(page) {
+      ["play", "profile", "howto", "archive"].forEach((p) => {
+        document.getElementById(`sec-${p}`).classList.toggle("hidden", p !== page);
+      });
+      document.querySelectorAll(".bottom-link").forEach((b) => {
+        b.classList.toggle("active", b.dataset.page === page);
+      });
+      if (page === "archive") renderArchive();
+    }
+
+    function selectDiff(diff) {
+      currentDiff = diff;
+      document.querySelectorAll(".diff-tab").forEach((t) => {
+        t.classList.toggle("active", t.dataset.diff === diff);
+      });
+      const list = ALL_CASES.filter((c) => c.diff === diff);
+      populateCaseDropdown(list);
+      const firstUnsolved = list.find((c) => !db.solvedIds.includes(c.id)) || list[0];
+      loadCase(firstUnsolved.id);
+    }
+
+    function populateCaseDropdown(list) {
+      const dd = document.getElementById("caseDropdown");
+      dd.innerHTML = list
+        .map((c) => {
+          const mark = db.solvedIds.includes(c.id) ? "✅ " : "";
+          return `<option value="${c.id}">${mark}Vaka #${c.num}: ${c.title}</option>`;
+        })
+        .join("");
+    }
+
+    function jumpToCase(id) {
+      loadCase(id);
+    }
+
+    function stepCase(delta) {
+      const list = ALL_CASES.filter((c) => c.diff === currentDiff);
+      const idx = list.findIndex((c) => c.id === currentCaseId);
+      const nextIdx = (idx + delta + list.length) % list.length;
+      loadCase(list[nextIdx].id);
+    }
+
+    function renderProfiles(c) {
+      const grid = document.getElementById("profilesGrid");
+      grid.innerHTML = `
+        <div class="profile-col">
+          <div class="profile-col-head">KİŞİLER</div>
+          ${c.suspects
+            .map((s) => `<div class="profile-entry"><strong>${s.icon} ${s.name}</strong><span>${s.role}</span></div>`)
+            .join("")}
+        </div>
+        <div class="profile-col">
+          <div class="profile-col-head">YERLER</div>
+          ${c.places
+            .map((p) => `<div class="profile-entry"><strong>${p.icon} ${p.name}</strong><span>${p.role}</span></div>`)
+            .join("")}
+        </div>
+        <div class="profile-col">
+          <div class="profile-col-head">SİLAHLAR / EŞYALAR</div>
+          ${c.weapons
+            .map((w) => `<div class="profile-entry"><strong>${w.icon} ${w.name}</strong><span>${w.role}</span></div>`)
+            .join("")}
+        </div>
+      `;
+    }
+
+    function getCellState(caseId, key) {
+      const g = db.grids[caseId] || {};
+      return g[key] || 0;
+    }
+
+    function toggleCell(caseId, key) {
+      if (!db.grids[caseId]) db.grids[caseId] = {};
+      const cur = db.grids[caseId][key] || 0;
+      db.grids[caseId][key] = (cur + 1) % 3;
+      saveDB();
+      renderMurdokuGrid(ALL_CASES.find((c) => c.id === caseId));
+    }
+
+    function clearCurrentGrid() {
+      db.grids[currentCaseId] = {};
+      saveDB();
+      renderMurdokuGrid(ALL_CASES.find((c) => c.id === currentCaseId));
+    }
+
+    function renderMurdokuGrid(c) {
+      const topWeapons = c.weapons;
+      const topSuspects = c.suspects;
+      const leftPlaces = c.places;
+
+      function cellHtml(key, extraClass = "") {
+        const st = getCellState(c.id, key);
+        const cls = st === 1 ? "cell-btn state-x" : st === 2 ? "cell-btn state-v" : "cell-btn";
+        const sym = st === 1 ? "❌" : st === 2 ? "✅" : "";
+        return `<td class="${extraClass}"><button class="${cls}" onclick="toggleCell('${c.id}', '${key}')">${sym}</button></td>`;
+      }
+
+      let html = `<table class="murdoku-table">
+        <thead>
+          <tr>
+            <th colspan="2" rowspan="2" style="background:var(--paper-dark);"></th>
+            <th colspan="3" class="axis-group-top thick-right">NEYLE?</th>
+            <th colspan="3" class="axis-group-top">KİM?</th>
+          </tr>
+          <tr>
+            ${topWeapons
+              .map(
+                (w, i) =>
+                  `<th class="col-header ${i === 2 ? "thick-right" : ""}"><span class="ico">${w.icon}</span>${w.short}</th>`
+              )
+              .join("")}
+            ${topSuspects
+              .map(
+                (s) =>
+                  `<th class="col-header"><span class="ico">${s.icon}</span>${s.short}</th>`
+              )
+              .join("")}
+          </tr>
+        </thead>
+        <tbody>`;
+
+      leftPlaces.forEach((p, rIdx) => {
+        const isLastPlace = rIdx === 2;
+        const btm = isLastPlace ? "thick-bottom" : "";
+        html += `<tr>`;
+        if (rIdx === 0) {
+          html += `<td rowspan="3" class="axis-group-left thick-bottom">YERLER</td>`;
+        }
+        html += `<td class="row-header ${btm}"><span class="ico">${p.icon}</span>${p.short}</td>`;
+
+        topWeapons.forEach((_, cIdx) => {
+          const right = cIdx === 2 ? "thick-right" : "";
+          html += cellHtml(`P${rIdx}_W${cIdx}`, `${btm} ${right}`);
+        });
+
+        topSuspects.forEach((_, cIdx) => {
+          html += cellHtml(`P${rIdx}_S${cIdx}`, btm);
+        });
+
+        html += `</tr>`;
+      });
+
+      topSuspects.forEach((s, rIdx) => {
+        html += `<tr>`;
+        if (rIdx === 0) {
+          html += `<td rowspan="3" class="axis-group-left">ŞÜPHELİ</td>`;
+        }
+        html += `<td class="row-header"><span class="ico">${s.icon}</span>${s.short}</td>`;
+
+        topWeapons.forEach((_, cIdx) => {
+          const right = cIdx === 2 ? "thick-right" : "";
+          html += cellHtml(`S${rIdx}_W${cIdx}`, right);
+        });
+
+        html += `<td colspan="3" style="background:var(--paper-dark); color:var(--ink-muted); font-size:0.7rem;">Çapraz Eşleşme</td>`;
+        html += `</tr>`;
+      });
+
+      html += `</tbody></table>`;
+      document.getElementById("murdokuGridContainer").innerHTML = html;
+    }
+
+    function loadCase(id) {
+      const c = ALL_CASES.find((item) => item.id === id);
+      if (!c) return;
+      currentCaseId = c.id;
+      document.getElementById("caseDropdown").value = c.id;
+
+      document.getElementById("caseTitle").textContent = `VAKA #${c.num}: ${c.title}`;
+      document.getElementById("caseStory").innerHTML = `<strong>Olay:</strong> ${c.story} <strong>İpuçları:</strong>`;
+      document.getElementById("caseClues").innerHTML = c.clues.map((cl) => `<li>${cl}</li>`).join("");
+
+      renderProfiles(c);
+      renderMurdokuGrid(c);
+
+      const selWho = document.getElementById("selWho");
+      const selWeapon = document.getElementById("selWeapon");
+      const selPlace = document.getElementById("selPlace");
+
+      selWho.innerHTML = c.suspects
+        .map((s) => `<option value="${s.name}">${s.icon} ${s.name}</option>`)
+        .join("");
+      selWeapon.innerHTML = c.weapons
+        .map((w) => `<option value="${w.name}">${w.icon} ${w.name}</option>`)
+        .join("");
+      selPlace.innerHTML = c.places
+        .map((p) => `<option value="${p.name}">${p.icon} ${p.name}</option>`)
+        .join("");
+
+      const resBox = document.getElementById("resultBox");
+      if (db.solvedIds.includes(c.id)) {
+        selWho.value = c.solution.who;
+        selWeapon.value = c.solution.weapon;
+        selPlace.value = c.solution.place;
+        showSolvedBox(c);
+      } else {
+        resBox.className = "result-banner";
+        resBox.innerHTML = "";
+      }
+    }
+
+    function showSolvedBox(c) {
+      const resBox = document.getElementById("resultBox");
+      resBox.className = "result-banner win";
+      resBox.innerHTML = `
+        <strong>🎉 VAKA ÇÖZÜLDÜ!</strong><br />
+        Mükemmel çıkarım! <strong>${c.solution.who}</strong>, <strong>${c.solution.place}</strong> konumunda <strong>${c.solution.weapon}</strong> kullanarak olayı gerçekleştirmişti.
+        <div class="confession-box">
+          <h4>Katilin İtiraf Mektubu (${c.solution.who})</h4>
+          <p>"${c.confession}"</p>
+        </div>
+      `;
+    }
+
+    function checkAccusation() {
+      const c = ALL_CASES.find((item) => item.id === currentCaseId);
+      if (!c) return;
+
+      const who = document.getElementById("selWho").value;
+      const weapon = document.getElementById("selWeapon").value;
+      const place = document.getElementById("selPlace").value;
+
+      if (who === c.solution.who && weapon === c.solution.weapon && place === c.solution.place) {
+        if (!db.solvedIds.includes(c.id)) {
+          db.solvedIds.push(c.id);
+          saveDB();
+          updateBanner();
+          populateCaseDropdown(ALL_CASES.filter((item) => item.diff === currentDiff));
+          document.getElementById("caseDropdown").value = c.id;
+        }
+        showSolvedBox(c);
+      } else {
+        const resBox = document.getElementById("resultBox");
+        resBox.className = "result-banner fail";
+        resBox.innerHTML = `<strong>❌ Eşleşme Hatalı!</strong> İpuçlarını ızgarada ❌ ve ✅ ile tekrar kontrol et.`;
+      }
+    }
+
+    function showHint() {
+      const c = ALL_CASES.find((item) => item.id === currentCaseId);
+      if (!c) return;
+      const resBox = document.getElementById("resultBox");
+      resBox.className = "result-banner fail";
+      resBox.innerHTML = `<strong>💡 Tüyo:</strong> ${c.hint}`;
+    }
+
+    function renderArchive() {
+      const box = document.getElementById("archiveContainer");
+      const solvedList = ALL_CASES.filter((c) => db.solvedIds.includes(c.id));
+      if (!solvedList.length) {
+        box.innerHTML = `<p style="font-size:0.88rem; color:var(--ink-muted);">Henüz çözülmüş vaka yok. Vakalar sekmesinden ilk dosyanı çözerek itiraf mektuplarını buraya toplayabilirsin.</p>`;
+        return;
+      }
+      box.innerHTML = solvedList
+        .map(
+          (c) => `
+          <div class="archive-item">
+            <strong>Vaka #${c.num}: ${c.title}</strong> (${c.solution.who} • ${c.solution.weapon} • ${c.solution.place})
+            <p style="font-style:italic; font-size:0.86rem; margin-top:6px;">"${c.confession}"</p>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function openTutorial() {
+      document.getElementById("tutorialBody").innerHTML = `
+        <h3 style="font-family:Georgia, serif; margin-bottom:8px;">3 Adımlı Hızlı Eğitim</h3>
+        <p style="font-size:0.88rem; margin-bottom:10px;">
+          <strong>1.</strong> Kişiler, yerler ve silahlar notları ile ipuçlarını oku.<br />
+          <strong>2.</strong> Murdoku ızgarasında karelere tıklayarak <strong>❌ (Değil)</strong> ve <strong>✅ (Eşleşti)</strong> koy.<br />
+          <strong>3.</strong> Suçlama Raporu'ndan <strong>KİM? / NEYLE? / NEREDE?</strong> seçip <em>Katili Ensele!</em> butonuna bas.
+        </p>
+        <button class="btn-crimson" onclick="closeTutorial()">Anladım, Vakalara Başla</button>
+      `;
+      document.getElementById("tutorialModal").classList.add("open");
+    }
+
+    function closeTutorial() {
+      db.tutorialDone = true;
+      saveDB();
+      document.getElementById("tutorialModal").classList.remove("open");
+    }
+
+    function resetAllProgress() {
+      if (confirm("Tüm çözülen vakalar, ızgara işaretleri ve rütbe ilerlemesi sıfırlansın mı?")) {
+        db.solvedIds = [];
+        db.grids = {};
+        saveDB();
+        updateBanner();
+        selectDiff(currentDiff);
+        renderArchive();
+      }
+    }
+
+    updateBanner();
+    selectDiff("easy");
+    if (!db.tutorialDone && db.solvedIds.length === 0) {
+      openTutorial();
+    }
+  </script>
+</body>
+</html>
