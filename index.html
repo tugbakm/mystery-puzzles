@@ -3,551 +3,478 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Murdoku - Dedektiflik Mantık Oyunu</title>
+    <title>MURDLE - Çıkarım Ustası Vaka Dosyaları</title>
     <style>
         :root {
-            --bg-color: #121212;
-            --card-bg: #1e1e1e;
-            --text-color: #e0e0e0;
-            --accent: #e74c3c;
-            --accent-hover: #c0392b;
-            --border: #333;
-            --cell-bg: #2a2a2a;
-            --cell-hover: #383838;
+            --paper-bg: #f4efe6;
+            --card-bg: #ebe4d5;
+            --ink: #1f1c18;
+            --muted-ink: #5a534a;
+            --accent: #8b1e1e;
+            --accent-hover: #691414;
+            --border: #2c2823;
+            --grid-line: #4a443c;
+            --cell-bg: #faf7f0;
+            --cell-hover: #ece5d5;
+            --ok-green: #1e6b38;
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background-color: #23201d;
+            color: var(--ink);
             margin: 0;
-            padding: 20px;
+            padding: 20px 12px;
             display: flex;
             flex-direction: column;
             align-items: center;
+        }
+
+        .dossier-page {
+            background-color: var(--paper-bg);
+            max-width: 1120px;
+            width: 100%;
+            border: 3px solid var(--border);
+            border-radius: 6px;
+            padding: 28px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
         }
 
         header {
             text-align: center;
-            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 18px;
+            margin-bottom: 22px;
+        }
+
+        .brand-subtitle {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--muted-ink);
+            margin-bottom: 4px;
         }
 
         h1 {
-            color: var(--accent);
-            letter-spacing: 3px;
             margin: 0;
-            font-size: 2.5rem;
+            font-size: 2.4rem;
+            letter-spacing: 4px;
+            color: var(--ink);
         }
 
-        .level-selector {
-            margin: 15px 0;
+        .case-nav {
+            margin-top: 16px;
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
             justify-content: center;
         }
 
-        button {
+        .case-nav button {
+            font-family: 'Segoe UI', sans-serif;
             background-color: var(--card-bg);
-            color: var(--text-color);
-            border: 1px solid var(--border);
-            padding: 10px 18px;
+            color: var(--ink);
+            border: 2px solid var(--border);
+            padding: 8px 16px;
+            font-weight: 700;
             cursor: pointer;
-            border-radius: 5px;
-            font-weight: bold;
-            transition: all 0.2s;
-        }
-
-        button:hover {
-            background-color: var(--cell-hover);
-        }
-
-        button.active {
-            background-color: var(--accent);
-            border-color: var(--accent);
-            color: white;
-        }
-
-        .game-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 30px;
-            max-width: 1000px;
-            width: 100%;
-            justify-content: center;
-        }
-
-        .story-panel {
-            flex: 1;
-            min-width: 320px;
-            background-color: var(--card-bg);
-            padding: 20px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-        }
-
-        .story-panel h2 {
-            margin-top: 0;
-            color: #f39c12;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 10px;
-        }
-
-        .story-text {
-            line-height: 1.6;
-            font-size: 0.95rem;
-            margin-bottom: 20px;
-            color: #cccccc;
-        }
-
-        .clues-list {
-            padding-left: 20px;
-            line-height: 1.7;
-        }
-
-        .clues-list li {
-            margin-bottom: 8px;
-        }
-
-        .board-panel {
-            flex: 1.2;
-            min-width: 350px;
-            background-color: var(--card-bg);
-            padding: 20px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .legend {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 15px;
-            font-size: 0.85rem;
-            background: #161616;
-            padding: 10px;
-            border-radius: 5px;
-            width: 100%;
-            justify-content: center;
-        }
-
-        .legend span {
-            background: #2c2c2c;
-            padding: 4px 8px;
             border-radius: 4px;
+            transition: 0.15s;
         }
 
-        .grid {
-            display: grid;
-            gap: 4px;
-            background-color: var(--border);
-            padding: 4px;
-            border-radius: 6px;
+        .case-nav button:hover {
+            background-color: #ded5c3;
+        }
+
+        .case-nav button.active {
+            background-color: var(--ink);
+            color: var(--paper-bg);
+        }
+
+        .case-header {
             margin-bottom: 20px;
         }
 
-        .cell {
-            width: 75px;
-            height: 75px;
-            background-color: var(--cell-bg);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            user-select: none;
-            position: relative;
-            border-radius: 4px;
-            transition: background 0.15s;
-        }
-
-        .cell:hover {
-            background-color: var(--cell-hover);
-        }
-
-        .cell.fixed {
-            cursor: default;
-            background-color: #222;
-        }
-
-        .room-label {
-            position: absolute;
-            top: 4px;
-            left: 5px;
-            font-size: 0.65rem;
-            color: #888;
+        .case-header h2 {
+            margin: 0 0 8px 0;
+            font-size: 1.65rem;
             text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
-        .cell-icon {
-            font-size: 1.6rem;
+        .case-story {
+            margin: 0;
+            line-height: 1.65;
+            font-size: 1.02rem;
+            color: #2b2620;
+        }
+
+        .section-title {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 800;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 5px;
+            margin: 22px 0 12px 0;
+        }
+
+        .cards-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+        }
+
+        .entity-card {
+            background-color: var(--card-bg);
+            border: 1.5px solid var(--border);
+            border-radius: 6px;
+            padding: 12px 14px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .entity-badge {
+            min-width: 68px;
+            text-align: center;
+            background-color: var(--cell-bg);
+            border: 1.5px solid var(--border);
+            border-radius: 5px;
+            padding: 8px 4px;
+        }
+
+        .entity-icon {
+            font-size: 1.75rem;
+            line-height: 1.1;
+        }
+
+        .entity-name {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-top: 5px;
+            line-height: 1.2;
+        }
+
+        .entity-info {
+            font-size: 0.88rem;
+            line-height: 1.45;
+        }
+
+        .entity-meta {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--muted-ink);
+            text-transform: uppercase;
+            margin-top: 6px;
+            letter-spacing: 0.4px;
+        }
+
+        .investigation-area {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 24px;
+            margin-top: 22px;
+            align-items: start;
+        }
+
+        @media (max-width: 880px) {
+            .investigation-area {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .clues-box {
+            background-color: var(--card-bg);
+            border: 1.5px solid var(--border);
+            border-radius: 6px;
+            padding: 16px 20px;
+        }
+
+        .clues-box ul {
+            margin: 10px 0 0 0;
+            padding-left: 20px;
+            line-height: 1.65;
+        }
+
+        .clues-box li {
+            margin-bottom: 9px;
+            cursor: pointer;
+        }
+
+        .clues-box li.checked-clue {
+            text-decoration: line-through;
+            color: var(--muted-ink);
+        }
+
+        .clue-note {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 0.75rem;
+            color: var(--muted-ink);
             margin-top: 8px;
         }
 
-        .cell-name {
-            font-size: 0.7rem;
-            font-weight: bold;
-            margin-top: 2px;
-        }
-
-        /* Oda Renk Kenarlıkları */
-        .room-0 { border-top: 3px solid #3498db; }
-        .room-1 { border-top: 3px solid #9b59b6; }
-        .room-2 { border-top: 3px solid #2ecc71; }
-        .room-3 { border-top: 3px solid #e67e22; }
-
-        .controls {
+        .grid-panel {
+            background-color: var(--card-bg);
+            border: 1.5px solid var(--border);
+            border-radius: 6px;
+            padding: 16px;
             display: flex;
-            gap: 15px;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .logic-grid-table {
+            border-collapse: collapse;
+            margin: 8px auto;
+            user-select: none;
+        }
+
+        .logic-grid-table th,
+        .logic-grid-table td {
+            border: 1px solid var(--grid-line);
+            width: 44px;
+            height: 44px;
+            text-align: center;
+            vertical-align: middle;
+            padding: 2px;
+        }
+
+        .group-header {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background-color: #dfd6c3;
+            height: 24px !important;
+        }
+
+        .axis-header {
+            background-color: #e8e0cf;
+            font-size: 1.25rem;
+            position: relative;
+        }
+
+        .axis-header small {
+            display: block;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 0.56rem;
+            font-weight: 700;
+            line-height: 1;
+            color: var(--ink);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 42px;
+        }
+
+        .grid-cell {
+            background-color: var(--cell-bg);
+            cursor: pointer;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 800;
+            transition: background 0.1s;
+        }
+
+        .grid-cell:hover {
+            background-color: var(--cell-hover);
+        }
+
+        .grid-cell.mark-x {
+            color: #9e2a2b;
+        }
+
+        .grid-cell.mark-check {
+            background-color: #d8eadc;
+            color: var(--ok-green);
+        }
+
+        .dead-cell {
+            background-color: transparent !important;
+            border: none !important;
+        }
+
+        /* Blok ayırıcı kalın çizgiler */
+        .thick-right {
+            border-right: 2.5px solid var(--border) !important;
+        }
+
+        .thick-bottom {
+            border-bottom: 2.5px solid var(--border) !important;
+        }
+
+        .thick-left {
+            border-left: 2.5px solid var(--border) !important;
+        }
+
+        .thick-top {
+            border-top: 2.5px solid var(--border) !important;
+        }
+
+        .accusation-box {
+            margin-top: 22px;
+            background-color: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            padding: 18px;
+        }
+
+        .accusation-fields {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+            margin-top: 10px;
+        }
+
+        .field-group label {
+            display: block;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .field-group select {
             width: 100%;
-            justify-content: center;
+            padding: 9px 10px;
+            font-family: 'Georgia', serif;
+            font-size: 0.95rem;
+            background-color: var(--cell-bg);
+            border: 1.5px solid var(--border);
+            border-radius: 4px;
+            color: var(--ink);
         }
 
-        .btn-check {
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .btn {
+            font-family: 'Segoe UI', sans-serif;
+            padding: 10px 18px;
+            font-weight: 700;
+            border-radius: 4px;
+            cursor: pointer;
+            border: 2px solid var(--border);
+            background-color: var(--cell-bg);
+            color: var(--ink);
+        }
+
+        .btn:hover {
+            background-color: #dfd6c3;
+        }
+
+        .btn-primary {
             background-color: var(--accent);
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            font-size: 1rem;
+            border-color: var(--accent);
+            color: #fff;
         }
 
-        .btn-check:hover {
+        .btn-primary:hover {
             background-color: var(--accent-hover);
         }
 
-        #message {
-            margin-top: 15px;
-            font-weight: bold;
-            text-align: center;
-            min-height: 24px;
+        .feedback-box {
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 5px;
+            display: none;
+            line-height: 1.55;
         }
 
-        .success { color: #2ecc71; }
-        .error { color: #e74c3c; }
+        .feedback-box.success {
+            display: block;
+            background-color: #dcece0;
+            border: 1.5px solid var(--ok-green);
+            color: #144926;
+        }
+
+        .feedback-box.error {
+            display: block;
+            background-color: #f3d8d8;
+            border: 1.5px solid var(--accent);
+            color: #6d1414;
+        }
+
+        .hint-box {
+            margin-top: 12px;
+            padding: 10px 14px;
+            background-color: #f9f3df;
+            border: 1.5px dashed var(--border);
+            border-radius: 5px;
+            display: none;
+            font-size: 0.92rem;
+        }
     </style>
 </head>
 <body>
 
+<div class="dossier-page">
     <header>
-        <h1>MURDOKU</h1>
-        <p>İpuçlarını takip et, herkesi doğru kareye yerleştir ve katili bul!</p>
-        <div class="level-selector" id="levelButtons"></div>
+        <div class="brand-subtitle">Çıkarım Ustası Logico'nun Vaka Dosyaları</div>
+        <h1>MURDLE</h1>
+        <div class="case-nav" id="caseNav"></div>
     </header>
 
-    <div class="game-container">
-        <div class="story-panel">
-            <h2 id="caseTitle">Vaka Başlığı</h2>
-            <p class="story-text" id="caseStory">Hikaye buraya gelecek...</p>
-            <h3>İpuçları & Kurallar:</h3>
-            <ul class="clues-list" id="caseClues"></ul>
+    <div class="case-header">
+        <h2 id="caseTitle"></h2>
+        <p class="case-story" id="caseStory"></p>
+    </div>
+
+    <div class="section-title">Şüpheliler</div>
+    <div class="cards-row" id="suspectsRow"></div>
+
+    <div class="section-title">Silahlar</div>
+    <div class="cards-row" id="weaponsRow"></div>
+
+    <div class="section-title">Yerler</div>
+    <div class="cards-row" id="placesRow"></div>
+
+    <div class="investigation-area">
+        <div class="clues-box">
+            <div class="section-title" style="margin-top:0;">İpuçları ve Kanıtlar</div>
+            <ul id="cluesList"></ul>
+            <div class="clue-note">İpucu: Kullandığın ipuçlarının üzerine tıklayarak üstünü çizebilirsin.</div>
         </div>
 
-        <div class="board-panel">
-            <div class="legend" id="suspectLegend"></div>
-            <div class="grid" id="gameGrid"></div>
-            <div class="controls">
-                <button onclick="resetBoard()">Tahtayı Temizle</button>
-                <button class="btn-check" onclick="checkSolution()">Çözümü Kontrol Et</button>
-            </div>
-            <div id="message"></div>
+        <div class="grid-panel">
+            <div class="section-title" style="margin-top:0; width:100%; text-align:center;">Çıkarım Izgarası</div>
+            <table class="logic-grid-table" id="logicGrid"></table>
+            <div class="clue-note">Karelere tıkla: Boş → ❌ (Değil) → ✅ (Eşleşti)</div>
         </div>
     </div>
 
-    <script>
-        const cases = [
-            {
-                title: "Vaka 1: Malikanede Gece Yarısı",
-                story: "Ünlü koleksiyoncu Lord Arthur, fırtınalı bir gecede malikanesinin Kütüphanesi'nde ölü bulundu. Elektrikler kesildiğinde evde 4 şüpheli vardı. Katil, kurbanla tam olarak AYNI ODADA bulunan kişidir.",
-                gridSize: 4,
-                rooms: [
-                    ["Kütüphane", "Kütüphane", "Mutfak", "Mutfak"],
-                    ["Kütüphane", "Kütüphane", "Mutfak", "Mutfak"],
-                    ["Salon", "Salon", "Bahçe", "Bahçe"],
-                    ["Salon", "Salon", "Bahçe", "Bahçe"]
-                ],
-                roomColors: { "Kütüphane": 0, "Mutfak": 1, "Salon": 2, "Bahçe": 3 },
-                characters: [
-                    { id: "victim", name: "Kurban", icon: "💀" },
-                    { id: "butler", name: "Uşak", icon: "🤵" },
-                    { id: "chef", name: "Aşçı", icon: "👨‍🍳" },
-                    { id: "lady", name: "Leydi", icon: "💃" },
-                    { id: "doctor", name: "Doktor", icon: "🩺" }
-                ],
-                fixed: [
-                    { r: 0, c: 0, charId: "victim" }
-                ],
-                clues: [
-                    "Her satırda ve her sütunda EN FAZLA 1 kişi bulunabilir.",
-                    "Kurban (💀), Kütüphane'nin sol üst köşesindedir (1. satır, 1. sütun).",
-                    "Leydi (💃), Kütüphane'nin sağ alt karesindedir (2. satır, 2. sütun) ve katildir.",
-                    "Aşçı (👨‍🍳), Mutfak bölümünün sağ üst köşesindedir (1. satır, 4. sütun).",
-                    "Uşak (🤵), Salon bölümünün sol alt köşesindedir (4. satır, 1. sütun).",
-                    "Doktor (🩺), Bahçe bölümünün alt satırında, 3. sütundadır (4. satır, 3. sütun)."
-                ],
-                solution: {
-                    "chef":   { r: 0, c: 3 },
-                    "lady":   { r: 1, c: 1 },
-                    "butler": { r: 3, c: 0 },
-                    "doctor": { r: 3, c: 2 }
-                }
-            },
-            {
-                title: "Vaka 2: Doğu Ekspresi'nde Zehir",
-                story: "Gece yarısı tren tünelden geçerken Kontes'in kompartımanında bir çığlık duyuldu. Kontes zehirlenmişti. Katil, zehri içeceğine karıştırmak için Kontes'in hemen YANINDAKİ (yatay veya dikey komşu) karede bulunuyordu.",
-                gridSize: 4,
-                rooms: [
-                    ["Vagon A", "Vagon A", "Restoran", "Restoran"],
-                    ["Vagon A", "Vagon A", "Restoran", "Restoran"],
-                    ["Vagon B", "Vagon B", "Bagaj", "Bagaj"],
-                    ["Vagon B", "Vagon B", "Bagaj", "Bagaj"]
-                ],
-                roomColors: { "Vagon A": 0, "Restoran": 1, "Vagon B": 2, "Bagaj": 3 },
-                characters: [
-                    { id: "victim", name: "Kontes", icon: "👑" },
-                    { id: "spy", name: "Ajan", icon: "🕵️" },
-                    { id: "prof", name: "Profesör", icon: "🧐" },
-                    { id: "guard", name: "Kondüktör", icon: "👮" },
-                    { id: "artist", name: "Ressam", icon: "🎨" }
-                ],
-                fixed: [
-                    { r: 1, c: 1, charId: "victim" }
-                ],
-                clues: [
-                    "Her satırda ve her sütunda EN FAZLA 1 kişi olabilir.",
-                    "Kontes (👑), Vagon A'da (2. satır, 2. sütun) oturuyordu.",
-                    "Profesör (🧐), Restoran'ın en üst sağ köşesindeydi (1. satır, 4. sütun).",
-                    "Kondüktör (👮), Bagaj bölümünün sol üst karesindeydi (3. satır, 3. sütun).",
-                    "Ajan (🕵️), ilk sütunda ve 3. satırdaydı (3. satır, 1. sütun).",
-                    "Ressam (🎨), en alt satırda, 1. sütundaydı (4. satır, 1. sütun) -> Çakışma olmaması için 4. satır, 4. sütunda yer alıyordu."
-                ],
-                solution: {
-                    "prof":   { r: 0, c: 3 },
-                    "spy":    { r: 2, c: 0 },
-                    "guard":  { r: 2, c: 2 },
-                    "artist": { r: 3, c: 3 }
-                }
-            },
-            {
-                title: "Vaka 3: Müzede Kayıp Elmas",
-                story: "Mavi Ay elması çalındı ve güvenlik görevlisi bayıltıldı. Alarm çaldığında şüpheliler müzenin farklı bölümlerindeydi. Hırsız, güvenlik görevlisinin hemen ÇAPRAZINDAKİ karede bulunan kişidir.",
-                gridSize: 4,
-                rooms: [
-                    ["Antik Çağ", "Antik Çağ", "Tablolar", "Tablolar"],
-                    ["Antik Çağ", "Antik Çağ", "Tablolar", "Tablolar"],
-                    ["Heykeller", "Heykeller", "Kasa Odası", "Kasa Odası"],
-                    ["Heykeller", "Heykeller", "Kasa Odası", "Kasa Odası"]
-                ],
-                roomColors: { "Antik Çağ": 0, "Tablolar": 1, "Heykeller": 2, "Kasa Odası": 3 },
-                characters: [
-                    { id: "victim", name: "Güvenlik", icon: "🛡️" },
-                    { id: "hacker", name: "Hacker", icon: "💻" },
-                    { id: "thief", name: "Akrobat", icon: "🥷" },
-                    { id: "curator", name: "Müdür", icon: "💼" }
-                ],
-                fixed: [
-                    { r: 2, c: 2, charId: "victim" }
-                ],
-                clues: [
-                    "Her satırda ve her sütunda EN FAZLA 1 kişi bulunur.",
-                    "Güvenlik (🛡️), Kasa Odası'nın sol üst köşesindedir (3. satır, 3. sütun).",
-                    "Müdür (💼), Tablolar bölümünün en sağ üst köşesindedir (1. satır, 4. sütun).",
-                    "Akrobat (🥷), Antik Çağ bölümünün sağ alt karesindedir (2. satır, 2. sütun) ve hırsızdır.",
-                    "Hacker (💻), Heykeller bölümünün en sol alt köşesindedir (4. satır, 1. sütun)."
-                ],
-                solution: {
-                    "curator": { r: 0, c: 3 },
-                    "thief":   { r: 1, c: 1 },
-                    "hacker":  { r: 3, c: 0 }
-                }
-            },
-            {
-                title: "Vaka 4: Gece Nöbetindeki Sır",
-                story: "Üniversitenin eski Araştırma Merkezi'nde gece nöbeti sırasında kıdemli profesör masasının başında hareketsiz bulundu. Katil, kurbanın hemen SOLUNDAKİ karede bulunuyordu.",
-                gridSize: 4,
-                rooms: [
-                    ["Laboratuvar", "Laboratuvar", "Arşiv", "Kütüphane"],
-                    ["Laboratuvar", "Giriş", "Arşiv", "Kütüphane"],
-                    ["Laboratuvar", "Giriş", "Arşiv", "Kütüphane"],
-                    ["Laboratuvar", "Giriş", "Giriş", "Giriş"]
-                ],
-                roomColors: { "Laboratuvar": 0, "Giriş": 1, "Arşiv": 2, "Kütüphane": 3 },
-                characters: [
-                    { id: "victim", name: "Profesör", icon: "💀" },
-                    { id: "assistant", name: "Asistan", icon: "🎓" },
-                    { id: "guard", name: "Bekçi", icon: "🔦" },
-                    { id: "technician", name: "Teknisyen", icon: "🔧" }
-                ],
-                fixed: [
-                    { r: 0, c: 3, charId: "victim" }
-                ],
-                clues: [
-                    "Her satırda ve her sütunda EN FAZLA 1 kişi bulunur.",
-                    "Profesör (💀), Kütüphane'nin en sağ üst köşesindedir (1. satır, 4. sütun).",
-                    "Asistan (🎓), Profesör'ün hemen SOLUNDAKİ karede yer alır (1. satır, 3. sütun) ve katildir.",
-                    "Bekçi (🔦), Giriş bölümündedir ve 2. satır, 2. sütundadır.",
-                    "Teknisyen (🔧), Laboratuvar'ın en sol alt köşesindedir (4. satır, 1. sütun)."
-                ],
-                solution: {
-                    "assistant":  { r: 0, c: 2 },
-                    "guard":      { r: 1, c: 1 },
-                    "technician": { r: 3, c: 0 }
-                }
-            }
-        ];
+    <div class="accusation-box">
+        <div class="section-title" style="margin-top:0;">Suçlama Raporu</div>
+        <div class="accusation-fields">
+            <div class="field-group">
+                <label for="selSuspect">KİM?</label>
+                <select id="selSuspect"></select>
+            </div>
+            <div class="field-group">
+                <label for="selWeapon">NEYLE?</label>
+                <select id="selWeapon"></select>
+            </div>
+            <div class="field-group">
+                <label for="selPlace">NEREDE?</label>
+                <select id="selPlace"></select>
+            </div>
+        </div>
 
-        let currentCaseIndex = 0;
-        let boardState = [];
-
-        function init() {
-            const btnContainer = document.getElementById("levelButtons");
-            cases.forEach((c, index) => {
-                const btn = document.createElement("button");
-                btn.innerText = `Vaka ${index + 1}`;
-                btn.onclick = () => loadCase(index);
-                if (index === 0) btn.classList.add("active");
-                btnContainer.appendChild(btn);
-            });
-            loadCase(0);
-        }
-
-        function loadCase(index) {
-            currentCaseIndex = index;
-            const currentCase = cases[index];
-
-            const buttons = document.querySelectorAll("#levelButtons button");
-            buttons.forEach((b, i) => b.classList.toggle("active", i === index));
-
-            document.getElementById("caseTitle").innerText = currentCase.title;
-            document.getElementById("caseStory").innerText = currentCase.story;
-
-            const cluesUl = document.getElementById("caseClues");
-            cluesUl.innerHTML = "";
-            currentCase.clues.forEach(clue => {
-                const li = document.createElement("li");
-                li.innerText = clue;
-                cluesUl.appendChild(li);
-            });
-
-            const legendDiv = document.getElementById("suspectLegend");
-            legendDiv.innerHTML = "<span>❌ Boş/Elenmiş</span>";
-            currentCase.characters.forEach(char => {
-                legendDiv.innerHTML += `<span>${char.icon} ${char.name}</span>`;
-            });
-
-            resetBoard();
-        }
-
-        function resetBoard() {
-            const currentCase = cases[currentCaseIndex];
-            const size = currentCase.gridSize;
-            document.getElementById("message").innerText = "";
-
-            boardState = Array(size).fill(null).map(() => Array(size).fill(-1));
-
-            currentCase.fixed.forEach(f => {
-                const charIdx = currentCase.characters.findIndex(c => c.id === f.charId);
-                boardState[f.r][f.c] = { fixed: true, charIdx: charIdx };
-            });
-
-            renderGrid();
-        }
-
-        function renderGrid() {
-            const currentCase = cases[currentCaseIndex];
-            const size = currentCase.gridSize;
-            const gridDiv = document.getElementById("gameGrid");
-            gridDiv.style.gridTemplateColumns = `repeat(${size}, 75px)`;
-            gridDiv.innerHTML = "";
-
-            const movableChars = currentCase.characters.filter(c =>
-                !currentCase.fixed.some(f => f.charId === c.id)
-            );
-
-            for (let r = 0; r < size; r++) {
-                for (let c = 0; c < size; c++) {
-                    const cell = document.createElement("div");
-                    const roomName = currentCase.rooms[r][c];
-                    const roomColorIdx = currentCase.roomColors[roomName];
-
-                    cell.className = `cell room-${roomColorIdx}`;
-
-                    const label = document.createElement("span");
-                    label.className = "room-label";
-                    label.innerText = roomName;
-                    cell.appendChild(label);
-
-                    const state = boardState[r][c];
-
-                    if (state && state.fixed) {
-                        cell.classList.add("fixed");
-                        const char = currentCase.characters[state.charIdx];
-                        cell.innerHTML += `<div class="cell-icon">${char.icon}</div><div class="cell-name">${char.name}</div>`;
-                    } else {
-                        if (state === 0) {
-                            cell.innerHTML += `<div class="cell-icon" style="color:#666; font-size:1.2rem;">❌</div>`;
-                        } else if (state > 0) {
-                            const char = movableChars[state - 1];
-                            cell.innerHTML += `<div class="cell-icon">${char.icon}</div><div class="cell-name">${char.name}</div>`;
-                        }
-
-                        cell.onclick = () => {
-                            let currentVal = boardState[r][c];
-                            if (currentVal === -1) boardState[r][c] = 0;
-                            else if (currentVal === 0) boardState[r][c] = 1;
-                            else if (currentVal < movableChars.length) boardState[r][c]++;
-                            else boardState[r][c] = -1;
-                            renderGrid();
-                        };
-                    }
-
-                    gridDiv.appendChild(cell);
-                }
-            }
-        }
-
-        function checkSolution() {
-            const currentCase = cases[currentCaseIndex];
-            const msgDiv = document.getElementById("message");
-            const movableChars = currentCase.characters.filter(c =>
-                !currentCase.fixed.some(f => f.charId === c.id)
-            );
-
-            let isCorrect = true;
-            let placedCount = 0;
-
-            for (let r = 0; r < currentCase.gridSize; r++) {
-                for (let c = 0; c < currentCase.gridSize; c++) {
-                    const state = boardState[r][c];
-                    if (state && !state.fixed && state > 0) {
-                        placedCount++;
-                        const placedChar = movableChars[state - 1];
-                        const expectedPos = currentCase.solution[placedChar.id];
-                        if (!expectedPos || expectedPos.r !== r || expectedPos.c !== c) {
-                            isCorrect = false;
-                        }
-                    }
-                }
-            }
-
-            if (placedCount !== movableChars.length) {
-                msgDiv.className = "error";
-                msgDiv.innerText = `Eksik şüpheli var! Tüm şüphelileri (${movableChars.length} kişi) tahtaya yerleştirmelisin.`;
-                return;
-            }
-
-            if (isCorrect) {
-                msgDiv.className = "success";
-                msgDiv.innerText = "🎉 Tebrikler Dedektif! Tüm şüphelileri doğru yerleştirdin ve katili yakaladın!";
-            } else {
-                msgDiv.className = "error";
-                msgDiv.innerText = "❌ Bazı şüpheliler yanlış odada veya yanlış karede. İpuçlarını tekrar kontrol et!";
-            }
-        }
-
-        init();
-    </script>
-</body>
-</html>
+        <div class="action-buttons">
+            <button type="button" class="btn btn-primary" onclick="checkAccusation()">Katili
