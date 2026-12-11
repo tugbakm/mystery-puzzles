@@ -233,7 +233,6 @@
       line-height: 1.55;
     }
 
-    /* KİTAP TARZI KART BÖLÜMLERİ */
     .book-section-title {
       font-family: Georgia, serif;
       font-size: 0.88rem;
@@ -246,7 +245,6 @@
       padding-bottom: 4px;
     }
 
-    /* Şüpheliler (Yatay Kitap Kartları) */
     .suspect-cards-list {
       display: grid;
       gap: 9px;
@@ -307,7 +305,6 @@
       text-transform: uppercase;
     }
 
-    /* Yerler ve Silahlar (3 Sütunlu Kitap Kartları) */
     .three-col-cards {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -371,7 +368,6 @@
       flex: 1;
     }
 
-    /* İpuçları ve Kanıtlar */
     .clues-box {
       background: var(--paper-card);
       border: 1.5px solid var(--border-strong);
@@ -387,7 +383,6 @@
       font-size: 0.88rem;
     }
 
-    /* Murdoku Mantık Izgarası */
     .grid-section {
       background: var(--paper-card);
       border: 1.5px solid var(--border-strong);
@@ -489,7 +484,6 @@
       font-weight: 600;
     }
 
-    /* Suçlama Raporu */
     .report-box {
       background: var(--paper-card);
       border: 1.5px solid var(--border-strong);
@@ -730,25 +724,20 @@
         <h1 class="case-heading" id="caseTitle">1. VAKA</h1>
         <p class="story-lead" id="caseStory"></p>
 
-        <!-- ŞÜPHELİLER -->
         <div class="book-section-title">Şüpheliler</div>
         <div class="suspect-cards-list" id="suspectCardsList"></div>
 
-        <!-- YERLER -->
         <div class="book-section-title">Yerler</div>
         <div class="three-col-cards" id="placeCardsList"></div>
 
-        <!-- SİLAHLAR -->
         <div class="book-section-title">Silahlar</div>
         <div class="three-col-cards" id="weaponCardsList"></div>
 
-        <!-- İPUÇLARI VE KANITLAR -->
         <div class="clues-box">
           <div class="book-section-title" style="margin-top:0;">İpuçları ve Kanıtlar</div>
           <ol class="clues-list" id="caseClues"></ol>
         </div>
 
-        <!-- MURDOKU MANTIK IZGARASI -->
         <div class="grid-section">
           <div class="grid-scroll" id="murdokuGridContainer"></div>
           <div class="grid-legend">
@@ -756,7 +745,6 @@
           </div>
         </div>
 
-        <!-- SUÇLAMA RAPORU -->
         <div class="report-box">
           <div class="report-title">SUÇLAMA RAPORU</div>
 
@@ -816,7 +804,7 @@
         <div class="panel-card">
           <h3>Murdoku Mantığıyla Nasıl Çözülür?</h3>
           <ol class="clues-list" style="margin-top:8px;">
-            <li><strong>Kartlardaki Detayları Oku:</strong> Şüphelilerin boy/el/göz/saç özelliklerini, yerlerin iç/dış mekan ipuçlarını ve silahların ağırlık etiketlerini incele.</li>
+            <li><strong>Kartlardaki Detayları Oku:</strong> Şüphelilerin fiziksel özelliklerini, yerlerin iç/dış mekan notlarını ve silahların ağırlık etiketlerini incele.</li>
             <li><strong>Tüm Izgarayı Doldur:</strong> Her satır ve sütunda yalnızca bir <strong>✅ (Eşleşti)</strong> ve diğerlerinde <strong>❌ (Değil)</strong> olacak şekilde tüm tabloyu tamamla.</li>
             <li><strong>Suçlama Raporunu Seç:</strong> Boş açılan <strong>KİM?</strong>, <strong>NEYLE?</strong> ve <strong>NEREDE?</strong> menülerinden şıkları seçip <em>Katili Ensele!</em> butonuna bas.</li>
           </ol>
@@ -879,576 +867,539 @@
       { min: 32, title: "Efsane Dedektif" }
     ];
 
-    // Kitap formatında zenginleştirilmiş 10 Kolay Vaka (1. vaka doğrudan gönderilen örneğin ruhuyla!)
+    // Özgün Türkçe karakterler ve senaryolarla 10 Kolay Vaka
     const EASY_CASES = [
       {
-        id: "e1", diff: "easy", num: 1, title: "Hollywood'da Cinayet",
-        story: "Çıkarım Ustası, Hollywood Hills'teki bir malikânede verilen akşam yemeği partisine davet edildiğinde nihayet şansının döndüğünü sandı. Ne yazık ki onur konuğu o değildi; onur konuğunun kurban gittiği cinayeti çözmek için oradaydı.",
+        id: "e1", diff: "easy", num: 1, title: "Karaköy İskelesinde Gece",
+        story: "Sabaha karşı ilk vapur yanaşırken antika tüccarı Haldun Ersoy iskeledeki özel bekleme bölümünde hareketsiz bulundu. Üç şüpheli, üç mekan ve üç eşya mercek altında.",
         suspects: [
-          { name: "Muhteşem Aureolin", short: "Aureolin", icon: "🎩", bio: "Kocasını sahnede iki parçaya bölmekte üstüne yoktur. Sonrasında kocasının izini kaybettirmiştir.", traits: "KADIN • 1.67 • SOLAK • YEŞİL GÖZLÜ • SARI SAÇLI" },
-          { name: "Midnight III", short: "Midnight", icon: "🕶️", bio: "Midnight Movies'in kurucusunun torunu ve bulunduğu yere kendi çabalarıyla gelmiş gizemli bir adamdır.", traits: "ERKEK • 1.72 • SOLAK • KOYU KAHVERENGİ GÖZLÜ • KOYU KAHVERENGİ SAÇLI" },
-          { name: "Bayan Obsidian", short: "Obsidian", icon: "👒", bio: "Kitapları klasiklerin toplamından daha fazla satmış dünyaca ünlü bir cinayet romanı yazarıdır.", traits: "KADIN • 1.62 • SOLAK • YEŞİL GÖZLÜ • SİYAH SAÇLI" }
+          { name: "Defne Karahan", short: "Defne", icon: "🕵️‍♀️", bio: "Restorasyon atölyesinin sahibi; kurbanla yüksek tutarlı bir miras anlaşmazlığı bulunuyor.", traits: "KADIN • 1.66 • SOLAK • YEŞİL GÖZLÜ • KIZIL SAÇLI" },
+          { name: "Koray Özdemir", short: "Koray", icon: "🧔🏻", bio: "Gece boyunca rıhtımda dolaştığı görülen eski deniz nakliye ortağı.", traits: "ERKEK • 1.82 • SAĞLAK • KAHVERENGİ GÖZLÜ • SİYAH SAÇLI" },
+          { name: "Melike Tunç", short: "Melike", icon: "👩🏼", bio: "Nadir efemera koleksiyoneri; iskeledeki tüm antika sandıkların listesini tutuyor.", traits: "KADIN • 1.63 • SAĞLAK • MAVİ GÖZLÜ • SARI SAÇLI" }
         ],
         places: [
-          { name: "Devasa Banyo", short: "Banyo", icon: "🛁", tag: "İÇ MEKAN", desc: "Malikânenin neredeyse bir salon büyüklüğündeki mermer küvetli lüks banyosu." },
-          { name: "Yatak Odası", short: "Yatak O.", icon: "🛏️", tag: "İÇ MEKAN", desc: "Ortasında en büyük boy, çift kişilik, dağınık bir yatağın bulunduğu tertemiz beyaz oda." },
-          { name: "Sinema Odası", short: "Sinema", icon: "🎞️", tag: "İÇ MEKAN", desc: "Kırmızı kadife koltuklar ve patlamış mısır makinesi seyir zevkini ikiye katlıyor." }
+          { name: "Vapur Bekleme Salonu", short: "Salon", icon: "🏛️", tag: "İÇ MEKAN", desc: "Ahşap bankların ve eski duvar saatlerinin bulunduğu kapalı iskele salonu." },
+          { name: "Rıhtım Sundurması", short: "Sundurma", icon: "🌧️", tag: "DIŞ MEKAN", desc: "Yağmur suyunun oluklardan aktığı açık taş kıyı sundurması." },
+          { name: "Gümrük Kulübesi", short: "Kulübe", icon: "🚪", tag: "İÇ MEKAN", desc: "Kayıt defterleri ve kilitli dolabın bulunduğu dar liman kulübesi." }
         ],
         weapons: [
-          { name: "Çatal", short: "Çatal", icon: "🍴", tag: "HAFİF", desc: "Aslında şöyle bir düşünürseniz bunun bıçaktan çok daha korkunç bir cinayet aleti olduğunu anlarsınız." },
-          { name: "Alüminyum Boru", short: "Boru", icon: "📏", tag: "NE HAFİF NE AĞIR", desc: "Kafanıza denk gelmediği sürece kurşundan daha güvenli görünen metal boru." },
-          { name: "Ağır Mum", short: "Mum", icon: "🕯️", tag: "AĞIR", desc: "Bir insanı öldürmeye yetecek kadar ağır olmasına rağmen ışığıyla her ortamı hafifletir." }
+          { name: "Pirinc Pusula", short: "Pusula", icon: "🧭", tag: "HAFİF", desc: "Avuca sığan ağır kapaklı eski denizci pusulası." },
+          { name: "Kalın Halat", short: "Halat", icon: "🪢", tag: "NE HAFİF NE AĞIR", desc: "Tekneleri bağlamakta kullanılan sert örgülü kendir halat." },
+          { name: "Döküm Fener", short: "Fener", icon: "🏮", tag: "AĞIR", desc: "Kıyı aydınlatmasında kullanılan ağır metal gövdeli fener." }
         ],
         clues: [
-          "Muhteşem Aureolin yanında çatal getiren şüpheliye güveniyordu (yani çatalı taşıyan kişi Aureolin değildi).",
-          "Dedektif olay yerine intikal ettiğinde Midnight III hâlâ elindeki alüminyum boruyu savuruyordu.",
-          "Yatak odasında ağır bir mum bulunmadı.",
-          "Bayan Obsidian kırmızı kadife koltukların altında saklanırken bulundu.",
-          "Ceset mermer bir küvetin içinde bulundu."
+          "Solak olan şüpheli yağmur suyunun oluklardan aktığı açık kıyı sundurmasında kalın halatı topluyordu.",
+          "Mavi gözlü şüpheli kayıt defterlerinin bulunduğu dar kulübede pirinç pusulayı inceliyordu.",
+          "Döküm fener vapur bekleme salonunda veya gümrük kulübesinde değildi.",
+          "Kurban ahşap bankların bulunduğu kapalı iskele salonunda bulundu.",
+          "Defne Karahan gece yarısı bekleme salonuna giren son kişiydi."
         ],
-        solution: { who: "Muhteşem Aureolin", weapon: "Ağır Mum", place: "Devasa Banyo" },
-        hint: "Kırmızı kadife koltuklar Sinema Odası'ndadır (Obsidian orada), mermer küvet Devasa Banyo'dadır. Midnight boru taşıyorsa çatal Obsidian'da, Ağır Mum Aureolin'dedir.",
-        confession: "Bütün gece miras oyunlarıyla bizi oyaladı. Mermer küvetin başında tartışırken masadaki ağır mumu elime aldım."
+        solution: { who: "Defne Karahan", weapon: "Döküm Fener", place: "Vapur Bekleme Salonu" },
+        hint: "Defne (solak) Rıhtım Sundurması'nda Kalın Halat ile; Melike (mavi gözlü) Gümrük Kulübesi'nde Pirinç Pusula ile. Koray Özdemir Vapur Bekleme Salonu'nda Döküm Fener ile suçu işledi.",
+        confession: "Bütün antika payımı elime geçirmeden rıhtımdan ayrılmaya kalktı. Bekleme salonunda öfkeme yenilip feneri savurdum."
       },
       {
-        id: "e2", diff: "easy", num: 2, title: "Boğaz Ekspresinde Gece Yarısı",
-        story: "İstanbul'dan hareket eden lüks gece treni fırtınalı bir gecede tünelden çıkarken antika koleksiyoneri Tarık Bey kompartımanında hareketsiz bulundu.",
+        id: "e2", diff: "easy", num: 2, title: "Beyoğlu Pasajında Sessizlik",
+        story: "Tarihi pasajın kepenkleri kapandıktan sonra şair ve yayıncı Metin Yalçın çalışma köşesinde ölü bulundu.",
         suspects: [
-          { name: "Kontes Soprano", short: "Kontes", icon: "🎭", bio: "Avrupa sahnelerinden emekli olmuş, miras davasının baş aktörü soprano.", traits: "KADIN • 1.70 • SAĞLAK • ELA GÖZLÜ • KIZIL SAÇLI" },
-          { name: "Kerem Aksoy", short: "Kerem", icon: "🕵️", bio: "Kurbanın eski iş ortağı; gece boyunca koridorda saatini kontrol ederken görüldü.", traits: "ERKEK • 1.81 • SOLAK • SİYAH GÖZLÜ • SİYAH SAÇLI" },
-          { name: "Selin Karahan", short: "Selin", icon: "👩🏻", bio: "Nadir eserler uzmanı; tren kasasındaki mühürlü sandıkların envanterini tutuyor.", traits: "KADIN • 1.65 • SAĞLAK • KAHVERENGİ GÖZLÜ • KESTANE SAÇLI" }
+          { name: "Aslıhan Demir", short: "Aslıhan", icon: "👩🏻‍💼", bio: "Yayınevi editörü; basım sırası yüzünden kurbanla hararetli tartışmalar yaşadı.", traits: "KADIN • 1.68 • SOLAK • ELA GÖZLÜ • KESTANE SAÇLI" },
+          { name: "Berkay Şahin", short: "Berkay", icon: "👨🏻", bio: "Pasaj güvenlik görevlisi; gece devriyesinde anahtarları yanında taşıyor.", traits: "ERKEK • 1.79 • SAĞLAK • KAHVERENGİ GÖZLÜ • SİYAH SAÇLI" },
+          { name: "Cansu Aksoy", short: "Cansu", icon: "👩🏻", bio: "Kitap kapak tasarımcısı; taslak dosyaları teslim etmek için akşam uğramıştı.", traits: "KADIN • 1.64 • SAĞLAK • YEŞİL GÖZLÜ • SARI SAÇLI" }
         ],
         places: [
-          { name: "Yemek Vagonu", short: "Yemek V.", icon: "🍽️", tag: "İÇ MEKAN", desc: "Gümüş servis takımları ve kristal sürahilerle donatılmış gece restoran vagonu." },
-          { name: "Yataklı Kompartıman", short: "Kompart.", icon: "🛏️", tag: "İÇ MEKAN", desc: "Kırmızı kadife perdeli, kilitli kapılı özel yolcu bölmesi." },
-          { name: "Bagaj Vagonu", short: "Bagaj", icon: "🧳", tag: "İÇ MEKAN", desc: "Demir kafesli sandıkların ve mühürlü valizlerin istiflendiği arka vagon." }
+          { name: "Sahaf Köşesi", short: "Sahaf", icon: "📚", tag: "İÇ MEKAN", desc: "Yüksek raflı ve merdivenli eski kitap bölümü." },
+          { name: "Pasaj Avlusu", short: "Avlu", icon: "🌙", tag: "DIŞ / ÜSTÜ AÇIK", desc: "Demir ferforje kubbesinin altındaki taş zeminli iç avlu." },
+          { name: "Daktilo Odası", short: "Daktilo", icon: "⌨️", tag: "İÇ MEKAN", desc: "Kağıt yığınları ve eski daktiloların bulunduğu arka oda." }
         ],
         weapons: [
-          { name: "Zehir Şişesi", short: "Zehir", icon: "🧪", tag: "HAFİF", desc: "Ceket cebine sığacak kadar küçük, etiketsiz ve kokusuz sıvı dolu cam şişe." },
-          { name: "Gümüş Bıçak", short: "Bıçak", icon: "🗡️", tag: "NE HAFİF NE AĞIR", desc: "Yemek vagonunun özel servis takımından eksilen keskin uçlu bıçak." },
-          { name: "Pirinç Şamdan", short: "Şamdan", icon: "🕯️", tag: "AĞIR", desc: "Elektrik kesintileri için duvar braketine sabitlenmiş ağır döküm şamdan." }
+          { name: "Cetvel Bıçağı", short: "Cetvel", icon: "📐", tag: "HAFİF", desc: "Sayfa kesiminde kullanılan ince metal kenarlı cetvel." },
+          { name: "Siyah Kordon", short: "Kordon", icon: "🧵", tag: "NE HAFİF NE AĞIR", desc: "Katalog dosyalarını bağlamakta kullanılan sağlam ip." },
+          { name: "Mermer Küre", short: "Küre", icon: "🔮", tag: "AĞIR", desc: "Masa üzerindeki kağıtları tutan ağır yeşil mermer küre." }
         ],
         clues: [
-          "Solak olan şüpheli demir kafesli sandıkların arasında bulundu ve yanında ağır bir silah taşımıyordu.",
-          "Yemek vagonunda bulunan kişi gümüş servis takımlarının yanından hiç ayrılmadı.",
-          "Zehir şişesi bagaj vagonunda veya yemek vagonunda değildi.",
-          "Kurban kırmızı kadife perdeli özel yolcu bölmesinde hayatını kaybetti.",
-          "Selin Karahan gece boyunca gümüş bıçağı incelerken görüldü."
+          "Solak olan şüpheli demir ferforje kubbenin altındaki taş avluda siyah kordonu sarıyordu.",
+          "Yeşil gözlü şüpheli eski daktiloların bulunduğu arka odada cetvel bıçağı ile çalışıyordu.",
+          "Mermer küre pasaj avlusunda veya daktilo odasında değildi.",
+          "Kurban yüksek raflı eski kitap bölümünde bulundu.",
+          "Berkay Şahin olay saatinde sahaf köşesinde yalnızdı."
         ],
-        solution: { who: "Kontes Soprano", weapon: "Zehir Şişesi", place: "Yataklı Kompartıman" },
-        hint: "Solak şüpheli Kerem Bagaj Vagonu'nda ve Pirinç Şamdan onda; Selin Yemek Vagonu'nda Gümüş Bıçak ile. Geriye Yataklı Kompartıman'da Zehir Şişesi ile Kontes Soprano kalır.",
-        confession: "Aile koleksiyonumuzu sahte belgelerle üzerine geçirdi. Yataklı kompartımanda son kadehine o küçük şişeyi boşalttım."
+        solution: { who: "Berkay Şahin", weapon: "Mermer Küre", place: "Sahaf Köşesi" },
+        hint: "Aslıhan (solak) Pasaj Avlusu'nda Siyah Kordon ile; Cansu (yeşil gözlü) Daktilo Odası'nda Cetvel Bıçağı ile. Berkay Şahin Sahaf Köşesi'nde Mermer Küre ile suçu işledi.",
+        confession: "Yıllardır verdiğim emeği hiçe sayıp beni pasajdan kovmakla tehdit etti. Sahaf köşesinde masadaki mermer küreyi kaptım."
       },
       {
-        id: "e3", diff: "easy", num: 3, title: "Kuzguncuk Saatçisinde Sır",
-        story: "Ünlü antika saat ustası Haluk Demir, gece yarısı dükkanının kepenkleri kapalıyken içeride ölü bulundu.",
+        id: "e3", diff: "easy", num: 3, title: "Çengelköy Sahil Evinde Fırtına",
+        story: "Boğaz kıyısındaki yalıda koleksiyon sahibi Turan Kılıç, akşam davetinden sonra üst katta ölü bulundu.",
         suspects: [
-          { name: "Bora Tunç", short: "Bora", icon: "🧔🏻", bio: "Atölyenin baş kalfası; aylardır ortaklık hissesi devrini bekliyor.", traits: "ERKEK • 1.78 • SAĞLAK • KAHVERENGİ GÖZLÜ • KOYU SAÇLI" },
-          { name: "Elif Yılmaz", short: "Elif", icon: "👩🏻‍💼", bio: "Muhasebe ve kasa sorumlusu; dükkanın tüm şifrelerini biliyor.", traits: "KADIN • 1.64 • SOLAK • YEŞİL GÖZLÜ • SARI SAÇLI" },
-          { name: "Mert Demir", short: "Mert", icon: "👨🏻", bio: "Kurbanın koleksiyoner yeğeni; nadir cep saatlerini satın almak istiyor.", traits: "ERKEK • 1.75 • SAĞLAK • MAVİ GÖZLÜ • KUMRAL SAÇLI" }
+          { name: "Ece Yılmaz", short: "Ece", icon: "👩🏼", bio: "Ailenin sanat danışmanı; tablo envanterini güncellemek için gelmiş.", traits: "KADIN • 1.67 • SOLAK • MAVİ GÖZLÜ • SARI SAÇLI" },
+          { name: "Doğan Kaya", short: "Doğan", icon: "👨🏻", bio: "Yalının bahçıvan ve tekne sorumlusu; rıhtımda işlerini yapıyor.", traits: "ERKEK • 1.77 • SAĞLAK • ELA GÖZLÜ • KUMRAL SAÇLI" },
+          { name: "Gülşen Öz", short: "Gülşen", icon: "👩🏻‍🦳", bio: "Eski aile dostu; vasiyetname tartışmasının tarafı.", traits: "KADIN • 1.65 • SAĞLAK • KAHVERENGİ GÖZLÜ • KIR SAÇLI" }
         ],
         places: [
-          { name: "Vitrin Odası", short: "Vitrin", icon: "🕰️", tag: "İÇ MEKAN", desc: "Sokak lambasının vurduğu cam vitrinli ön sergi alanı." },
-          { name: "Arka Atölye", short: "Atölye", icon: "⚙️", tag: "İÇ MEKAN", desc: "Büyüteçler, dişliler ve tamir tezgahlarının bulunduğu çalışma odası." },
-          { name: "Kasa Dairesi", short: "Kasa", icon: "🔐", tag: "İÇ MEKAN", desc: "Çelik kapılı, değerli senet ve saatlerin saklandığı iç oda." }
+          { name: "Üst Teras", short: "Teras", icon: "🌊", tag: "DIŞ MEKAN", desc: "Boğaz akıntısını gören taş korkuluklu deniz terası." },
+          { name: "Kışlık Salon", short: "Salon", icon: "🛋️", tag: "İÇ MEKAN", desc: "Kadife koltuklu ve şömineli geniş oturma salonu." },
+          { name: "Kayıkhane", short: "Kayıkhane", icon: "🚣", tag: "İÇ / KIYI", desc: "Denize açılan ahşap rampalı tekne barınağı." }
         ],
         weapons: [
-          { name: "Mektup Açacağı", short: "Açacak", icon: "🔪", tag: "HAFİF", desc: "Masa üstündeki zarfları açmak için kullanılan ince uçlu gümüş açacak." },
-          { name: "İpek İp", short: "İp", icon: "🪢", tag: "NE HAFİF NE AĞIR", desc: "Antika kutularını bağlamak için kullanılan kalın örgülü ip." },
-          { name: "Döküm Ağırlık", short: "Ağırlık", icon: "🏋️", tag: "AĞIR", desc: "Büyük sarkaçlı duvar saatinin ağır pirinç denge topuzu." }
+          { name: "Gümüş İğne", short: "İğne", icon: "📌", tag: "HAFİF", desc: "Şal tutturmak için kullanılan sivri uçlu antika iğne." },
+          { name: "Demir Kanca", short: "Kanca", icon: "🪝", tag: "NE HAFİF NE AĞIR", desc: "Kayıkhanede halat çekmek için kullanılan metal kanca." },
+          { name: "Bronz Şamdan", short: "Şamdan", icon: "🕯️", tag: "AĞIR", desc: "Salon konsolunda duran ağır bronz şamdan." }
         ],
         clues: [
-          "Solak olan şüpheli çelik kapılı iç odada mektup açacağı ile görüldü.",
-          "Mavi gözlü şüpheli sokak lambasının vurduğu cam vitrinin önünde duruyordu.",
-          "İpek ip arka atölyede değildi.",
-          "Kurban tamir tezgahlarının bulunduğu çalışma odasında bulundu.",
-          "Ağır olan cinayet aleti vitrin odasında veya kasa dairesinde değildi."
+          "Solak olan şüpheli deniz terasında gümüş iğneyi inceliyordu.",
+          "Ela gözlü şüpheli ahşap rampalı tekne barınağında demir kancayı asıyordu.",
+          "Bronz şamdan üst terasta veya kayıkhanede değildi.",
+          "Kurban kadife koltuklu ve şömineli salonda bulundu.",
+          "Kır saçlı şüpheli olay saatinde kışlık salondaydı."
         ],
-        solution: { who: "Bora Tunç", weapon: "Döküm Ağırlık", place: "Arka Atölye" },
-        hint: "Elif (solak) Kasa Dairesi'nde Mektup Açacağı ile; Mert (mavi gözlü) Vitrin Odası'nda İpek İp ile. Kurban Arka Atölye'de Döküm Ağırlık ile Bora Tunç tarafından öldürüldü.",
-        confession: "Yıllarca atölyeyi ayakta tuttum ama dükkanı başkasına satmaya kalktı. Tezgahtaki ağır sarkaç topuzunu elime aldım."
+        solution: { who: "Gülşen Öz", weapon: "Bronz Şamdan", place: "Kışlık Salon" },
+        hint: "Ece (solak) Üst Teras'ta Gümüş İğne ile; Doğan (ela gözlü) Kayıkhane'de Demir Kanca ile. Gülşen Öz (kır saçlı) Kışlık Salon'da Bronz Şamdan ile suçu işledi.",
+        confession: "Bütün aile sırlarını ortaya dökmekle şantaj yaptı. Kışlık salonda tartışırken şamdanı elime aldım."
       },
       {
-        id: "e4", diff: "easy", num: 4, title: "Büyükada Köşkünde Fırtına",
-        story: "Son vapur kaçtıktan sonra adada mahsur kalan üç konuktan biri, köşk sahibi Osman Kaya'nın hayatına son verdi.",
+        id: "e4", diff: "easy", num: 4, title: "Bilim Müzesinde Gece Nöbeti",
+        story: "Müze küratörü İlhan Koç, yeni açılan mekanik bölümünde gece denetimi sırasında ölü bulundu.",
         suspects: [
-          { name: "Pelin Aydın", short: "Pelin", icon: "👩🏼", bio: "Köşk yöneticisi; tüm davetli listesini ve oda anahtarlarını yönetiyor.", traits: "KADIN • 1.68 • SAĞLAK • YEŞİL GÖZLÜ • SARI SAÇLI" },
-          { name: "Arda Keskin", short: "Arda", icon: "👨🏻‍💼", bio: "Eski teknoloji ortağı; patent hakları nedeniyle mahkemelik.", traits: "ERKEK • 1.83 • SOLAK • KAHVERENGİ GÖZLÜ • SİYAH SAÇLI" },
-          { name: "Cemal Öztürk", short: "Cemal", icon: "👴🏻", bio: "Köşkün emektar bahçıvanı; şömine odunlarını hazırlıyor.", traits: "ERKEK • 1.71 • SAĞLAK • ELA GÖZLÜ • KIR SAÇLI" }
+          { name: "İrem Bulut", short: "İrem", icon: "👩🏻‍🔬", bio: "Sergi teknisyeni; dişli modellerinin ayarlarını yapıyor.", traits: "KADIN • 1.66 • SOLAK • YEŞİL GÖZLÜ • KOYU SAÇLI" },
+          { name: "Kaan Demirci", short: "Kaan", icon: "🧑🏻", bio: "Gece güvenlik görevlisi; salon kameralarını takip ediyor.", traits: "ERKEK • 1.80 • SAĞLAK • KAHVERENGİ GÖZLÜ • SİYAH SAÇLI" },
+          { name: "Sinem Acar", short: "Sinem", icon: "👩🏼", bio: "Eğitim programları sorumlusu; sunum notlarını hazırlıyor.", traits: "KADIN • 1.62 • SAĞLAK • ELA GÖZLÜ • KUMRAL SAÇLI" }
         ],
         places: [
-          { name: "Kış Bahçesi", short: "Bahçe", icon: "🌿", tag: "DIŞ / CAM ALAN", desc: "Yağmur sesinin yankılandığı cam tavanlı egzotik bitki alanı." },
-          { name: "Çalışma Odası", short: "Çalışma", icon: "📚", tag: "İÇ MEKAN", desc: "Maun masa ve şifreli evrak dolabının bulunduğu oda." },
-          { name: "Teras Salonu", short: "Teras", icon: "🌅", tag: "DIŞ MEKAN", desc: "Fırtınalı Marmara manzarasına bakan üst taş teras." }
+          { name: "Dişli Galerisi", short: "Galeri", icon: "⚙️", tag: "İÇ MEKAN", desc: "Büyük mekanik modellerin sergilendiği camlı salon." },
+          { name: "Atölye Bölmesi", short: "Bölme", icon: "🛠️", tag: "İÇ MEKAN", desc: "Yedek parçalar ve tornavidaların durduğu çalışma köşesi." },
+          { name: "İç Bahçe", short: "Bahçe", icon: "🌿", tag: "DIŞ MEKAN", desc: "Müze duvarları arasındaki taş yürüyüş bahçesi." }
         ],
         weapons: [
-          { name: "Uyku İlacı", short: "İlaç", icon: "💊", tag: "HAFİF", desc: "Çekmeceden alınan küçük cam damlalık şişesi." },
-          { name: "Şömine Maşası", short: "Maşa", icon: "🔥", tag: "NE HAFİF NE AĞIR", desc: "Ocak kenarından alınmış uzun demir maşa." },
-          { name: "Kristal Vazo", short: "Vazo", icon: "🏺", tag: "AĞIR", desc: "Kalın kesme camdan yapılmış ağır salon vazosu." }
+          { name: "Bakır Tel", short: "Tel", icon: "〰️", tag: "HAFİF", desc: "Devre bağlantılarında kullanılan esnek bakır tel." },
+          { name: "Ağır Anahtar", short: "Anahtar", icon: "🗝️", tag: "NE HAFİF NE AĞIR", desc: "Müze dolaplarına ait büyük metal anahtar." },
+          { name: "Döküm Dişli", short: "Dişli", icon: "🔩", tag: "AĞIR", desc: "Tezgah kenarında duran ağır demir çark dişlisi." }
         ],
         clues: [
-          "Kır saçlı şüpheli cam tavanlı egzotik bitki alanında demir maşayı temizliyordu.",
-          "Pelin Aydın fırtınalı deniz manzarasına bakan üst taş terasta bulundu.",
-          "Uyku ilacı çalışma odasında değildi.",
-          "Solak olan şüpheli maun masanın bulunduğu odadaydı.",
-          "Kurban ağır kesme camdan yapılmış bir nesneyle hayatını kaybetti."
+          "Solak olan şüpheli taş yürüyüş bahçesinde bakır tel sarıyordu.",
+          "Ela gözlü şüpheli yedek parçaların olduğu bölmede ağır anahtarı taşıyordu.",
+          "Döküm dişli atölye bölmesinde veya iç bahçede değildi.",
+          "Kurban büyük mekanik modellerin sergilendiği salonda bulundu.",
+          "Kaan Demirci gece denetiminde dişli galerisindeydi."
         ],
-        solution: { who: "Arda Keskin", weapon: "Kristal Vazo", place: "Çalışma Odası" },
-        hint: "Cemal (kır saçlı) Kış Bahçesi'nde Şömine Maşası ile; Pelin Teras Salonu'nda Uyku İlacı ile. Arda (solak) Çalışma Odası'nda Kristal Vazo ile suçu işledi.",
-        confession: "Bütün patentlerimi çalıp beni beş parasız bıraktı. Çalışma odasında yüzleştiğimizde masadaki kristal vazoyu savurdum."
+        solution: { who: "Kaan Demirci", weapon: "Döküm Dişli", place: "Dişli Galerisi" },
+        hint: "İrem (solak) İç Bahçe'de Bakır Tel ile; Sinem (ela gözlü) Atölye Bölmesi'nde Ağır Anahtar ile. Kaan Demirci Dişli Galerisi'nde Döküm Dişli ile suçu işledi.",
+        confession: "Haksız bir disiplin tutanağıyla işimden edeceğini söyledi. Dişli galerisinde gözüm döndü."
       },
       {
-        id: "e5", diff: "easy", num: 5, title: "Nadir Eserler Kütüphanesi",
-        story: "Tarihçi Prof. Hakan Soylu, gece yarısı kütüphane kapıları kilitlendikten sonra nadir el yazmaları bölümünde ölü bulundu.",
+        id: "e5", diff: "easy", num: 5, title: "Sirk Çadırında Son Prova",
+        story: "Gösteri yönetmeni Necip Taş, gece yarısı yapılan özel prova sırasında çadır alanında ölü bulundu.",
         suspects: [
-          { name: "İpek Yılmaz", short: "İpek", icon: "👩🏻‍🎓", bio: "Doktora araştırmacısı; Osmanlı haritalarını katalogluyor.", traits: "KADIN • 1.63 • SAĞLAK • ELA GÖZLÜ • KOYU SAÇLI" },
-          { name: "Kaan Yurt", short: "Kaan", icon: "🧑🏻", bio: "Gece vardiyası arşiv görevlisi; tüm katların anahtarına sahip.", traits: "ERKEK • 1.79 • SOLAK • YEŞİL GÖZLÜ • KUMRAL SAÇLI" },
-          { name: "Leyla Güneş", short: "Leyla", icon: "👩🏻‍🔬", bio: "Ortak kitap yazarı; el yazması üzerindeki haklarını arıyor.", traits: "KADIN • 1.69 • SAĞLAK • KAHVERENGİ GÖZLÜ • SİYAH SAÇLI" }
+          { name: "Buse Aydın", short: "Buse", icon: "🤸‍♀️", bio: "Akrobasi sanatçısı; sahne güvenlik halatlarından sorumlu.", traits: "KADIN • 1.65 • SOLAK • MAVİ GÖZLÜ • SARI SAÇLI" },
+          { name: "Emre Korkmaz", short: "Emre", icon: "🎩", bio: "İllüzyonist; sahne arkası sandıklarını düzenliyor.", traits: "ERKEK • 1.78 • SAĞLAK • KAHVERENGİ GÖZLÜ • SİYAH SAÇLI" },
+          { name: "Tuğba Kara", short: "Tuğba", icon: "🎪", bio: "Bilet ve gişe sorumlusu; gece hasılatını sayıyor.", traits: "KADIN • 1.69 • SAĞLAK • YEŞİL GÖZLÜ • KESTANE SAÇLI" }
         ],
         places: [
-          { name: "Okuma Salonu", short: "Okuma", icon: "📖", tag: "İÇ MEKAN", desc: "Yeşil abajurlu uzun ahşap masaların sıralandığı ana salon." },
-          { name: "Arşiv Mahzeni", short: "Mahzen", icon: "🕯️", tag: "İÇ MEKAN", desc: "Taş duvarlı, nem kontrollü alt kat el yazması deposu." },
-          { name: "Harita Odası", short: "Harita", icon: "🗺️", tag: "İÇ MEKAN", desc: "Büyük rulo parşömenlerin sergilendiği camlı bölüm." }
+          { name: "Kulis Çadırı", short: "Kulis", icon: "🎭", tag: "İÇ MEKAN", desc: "Aynalar ve kostüm askılarının bulunduğu yan çadır." },
+          { name: "Giriş Kapısı", short: "Giriş", icon: "🎟️", tag: "DIŞ MEKAN", desc: "Işıklandırmalı bilet ve kontrol girişi." },
+          { name: "Malzeme Deposu", short: "Depo", icon: "📦", tag: "İÇ MEKAN", desc: "Halatlar ve sahne kutularının istiflendiği bölüm." }
         ],
         weapons: [
-          { name: "Kravat İğnesi", short: "İğne", icon: "📌", tag: "HAFİF", desc: "Sivri uçlu, antika yakut taşlı metal iğne." },
-          { name: "Zehirli Kahve", short: "Kahve", icon: "☕", tag: "NE HAFİF NE AĞIR", desc: "Soğumuş porselen fincanın dibinde kalan acı kahve." },
-          { name: "Bronz Heykelcik", short: "Heykel", icon: "🗿", tag: "AĞIR", desc: "Kitaplık rafından indirilmiş ağır döküm büst." }
+          { name: "İnce İp", short: "İp", icon: "🪢", tag: "HAFİF", desc: "Sahne dekorlarını sabitleyen ince kenevir ip." },
+          { name: "Metal Baston", short: "Baston", icon: "🦯", tag: "NE HAFİF NE AĞIR", desc: "Gösteri aksesuarı olarak kullanılan sağlam baston." },
+          { name: "Ağır Gülle", short: "Gülle", icon: "⚫", tag: "AĞIR", desc: "Kuvvet gösterisinde kullanılan ağır demir gülle." }
         ],
         clues: [
-          "Ela gözlü şüpheli yeşil abajurlu masaların olduğu salonda porselen fincanın yanındaydı.",
-          "Solak olan şüpheli rulo parşömenlerin bulunduğu odada kravat iğnesini inceledi.",
-          "Bronz heykelcik okuma salonunda veya harita odasında değildi.",
-          "Kurban taş duvarlı alt kat deposunda bulundu.",
-          "Leyla Güneş olay saatinde mahzene inen tek kişiydi."
+          "Solak olan şüpheli ışıklandırmalı giriş kapısında ince ipi bağlıyordu.",
+          "Yeşil gözlü şüpheli sahne kutularının olduğu depoda metal bastonu tutuyordu.",
+          "Ağır gülle giriş kapısında veya malzeme deposunda değildi.",
+          "Kurban aynalar ve kostüm askılarının bulunduğu yan çadırda bulundu.",
+          "Emre Korkmaz gece provasında kulis çadırındaydı."
         ],
-        solution: { who: "Leyla Güneş", weapon: "Bronz Heykelcik", place: "Arşiv Mahzeni" },
-        hint: "İpek (ela gözlü) Okuma Salonu'nda Zehirli Kahve ile; Kaan (solak) Harita Odası'nda Kravat İğnesi ile. Leyla Güneş Arşiv Mahzeni'nde Bronz Heykelcik ile suçu işledi.",
-        confession: "On yıl birlikte yazdığımız eserden adımı sildi. Arşiv mahzeninde tartışırken raftaki bronz büstü elime aldım."
+        solution: { who: "Emre Korkmaz", weapon: "Ağır Gülle", place: "Kulis Çadırı" },
+        hint: "Buse (solak) Giriş Kapısı'nda İnce İp ile; Tuğba (yeşil gözlü) Malzeme Deposu'nda Metal Baston ile. Emre Korkmaz Kulis Çadırı'nda Ağır Gülle ile suçu işledi.",
+        confession: "Bütün numaramın sırrını rakiplerime satmakla tehdit etti. Kulis çadırında kendimi kaybettim."
       },
       {
-        id: "e6", diff: "easy", num: 6, title: "Sahaf Pasajında Kilitli Kapı",
-        story: "Eski kitapçı Murat Akın, pasaj kepenkleri indikten sonra dükkanının arka bölümünde hareketsiz bulundu.",
+        id: "e6", diff: "easy", num: 6, title: "Rasathane Kubbesinde Gece",
+        story: "Gökbilimci Selçuk Güneş, gece gözlem penceresi açıldıktan sonra kubbe bölümünde ölü bulundu.",
         suspects: [
-          { name: "Sinan Kaya", short: "Sinan", icon: "🧔🏻", bio: "Düzenli koleksiyoner; nadir ilk baskıları topluyor.", traits: "ERKEK • 1.77 • SOLAK • KAHVERENGİ GÖZLÜ • SİYAH SAÇLI" },
-          { name: "Deniz Arslan", short: "Deniz", icon: "🧑🏻", bio: "Dükkan çırağı; üst kattaki dergileri tasnif ediyor.", traits: "ERKEK • 1.74 • SAĞLAK • MAVİ GÖZLÜ • SARI SAÇLI" },
-          { name: "Tolga Şahin", short: "Tolga", icon: "👨🏻", bio: "Alacaklı ortak; el yazması senetlerini tahsil etmeye gelmiş.", traits: "ERKEK • 1.82 • SAĞLAK • ELA GÖZLÜ • KOYU SAÇLI" }
+          { name: "Zehra Kaplan", short: "Zehra", icon: "👩🏻‍🚀", bio: "Astrofizikçi; teleskop lens ayarlarını kontrol ediyor.", traits: "KADIN • 1.67 • SOLAK • ELA GÖZLÜ • KOYU SAÇLI" },
+          { name: "Okan Yurt", short: "Okan", icon: "🧑🏻", bio: "Sistem teknisyeni; gece kayıt sunucularını izliyor.", traits: "ERKEK • 1.76 • SAĞLAK • MAVİ GÖZLÜ • KUMRAL SAÇLI" },
+          { name: "Pınar Tekin", short: "Pınar", icon: "👩🏼", bio: "Arşiv görevlisi; eski gözlem defterlerini tarıyor.", traits: "KADIN • 1.63 • SAĞLAK • KAHVERENGİ GÖZLÜ • SARI SAÇLI" }
         ],
         places: [
-          { name: "Ön Tezgah", short: "Tezgah", icon: "🏪", tag: "İÇ MEKAN", desc: "Eski yazar kasa ve pirinç terazi bulunan giriş bölümü." },
-          { name: "Üst Asma Kat", short: "Asma Kat", icon: "🪜", tag: "İÇ MEKAN", desc: "Ahşap merdivenle çıkılan eski dergi ve gazete arşivi." },
-          { name: "Depo Odası", short: "Depo", icon: "📦", tag: "İÇ MEKAN", desc: "Karton kolilerin tavana kadar istiflendiği arka oda." }
+          { name: "Teleskop Kubbesi", short: "Kubbe", icon: "🔭", tag: "İÇ MEKAN", desc: "Döner raylı büyük teleskobun bulunduğu üst oda." },
+          { name: "Gözlem Balkonu", short: "Balkon", icon: "🌌", tag: "DIŞ MEKAN", desc: "Açık gece gökyüzüne bakan taş balkon." },
+          { name: "Kayıt Odası", short: "Kayıt", icon: "💻", tag: "İÇ MEKAN", desc: "Monitörler ve arşiv dolaplarının bulunduğu oda." }
         ],
         weapons: [
-          { name: "Kırmızı Kordon", short: "Kordon", icon: "🧵", tag: "HAFİF", desc: "Ciltli defterleri bağlamakta kullanılan kalın ibrişim kordon." },
-          { name: "Cam Kül Tablası", short: "Küllük", icon: "🚬", tag: "NE HAFİF NE AĞIR", desc: "Kasa yanındaki kalın kesme cam kül tablası." },
-          { name: "Demir Mühür", short: "Mühür", icon: "🔨", tag: "AĞIR", desc: "Cilt atölyesinde kullanılan ağır döküm mühür baskısı." }
+          { name: "Lazer Kalemi", short: "Lazer", icon: "🔦", tag: "HAFİF", desc: "Yıldız haritalarını işaretlemekte kullanılan metal kalem." },
+          { name: "Kablo Bağı", short: "Bağ", icon: "🔗", tag: "NE HAFİF NE AĞIR", desc: "Sensör kablolarını sabitleyen kalın bağ." },
+          { name: "Denge Ağırlığı", short: "Ağırlık", icon: "⚖️", tag: "AĞIR", desc: "Teleskop ekseninden çıkarılmış ağır metal ağırlık." }
         ],
         clues: [
-          "Solak olan şüpheli yazar kasanın bulunduğu giriş bölümünde cam kül tablasının yanındaydı.",
-          "Sarı saçlı şüpheli ahşap merdivenle çıkılan katta kırmızı kordonla paket bağlıyordu.",
-          "Demir mühür ön tezgahta veya üst asma katta değildi.",
-          "Kurban karton kolilerin istiflendiği arka odada bulundu.",
-          "Tolga Şahin depo odasının anahtarını taşıyordu."
+          "Solak olan şüpheli açık gece gökyüzüne bakan balkonda lazer kalemini tutuyordu.",
+          "Kahverengi gözlü şüpheli monitörlerin olduğu odada kablo bağını topluyordu.",
+          "Denge ağırlığı gözlem balkonunda veya kayıt odasında değildi.",
+          "Kurban döner raylı büyük teleskobun bulunduğu üst odada bulundu.",
+          "Okan Yurt olay saatinde teleskop kubbesindeydi."
         ],
-        solution: { who: "Tolga Şahin", weapon: "Demir Mühür", place: "Depo Odası" },
-        hint: "Sinan (solak) Ön Tezgah'ta Cam Kül Tablası ile; Deniz (sarı saçlı) Üst Asma Kat'ta Kırmızı Kordon ile. Tolga Şahin Depo Odası'nda Demir Mühür ile suçu işledi.",
-        confession: "Borcunu ödemediği gibi bana ait nadir kitapları da gizlice sattı. Depo odasında öfkeme yenildim."
+        solution: { who: "Okan Yurt", weapon: "Denge Ağırlığı", place: "Teleskop Kubbesi" },
+        hint: "Zehra (solak) Gözlem Balkonu'nda Lazer Kalemi ile; Pınar (kahverengi gözlü) Kayıt Odası'nda Kablo Bağı ile. Okan Yurt Teleskop Kubbesi'nde Denge Ağırlığı ile suçu işledi.",
+        confession: "Bütün veri analizimi kendi raporu gibi sundu. Kubbede yüzleştiğimizde elime geçen ağırlığı savurdum."
       },
       {
-        id: "e7", diff: "easy", num: 7, title: "Müzik Stüdyosunda Gece Kaydı",
-        story: "Ünlü prodüktör Caner Özdemir, gece yarısı albüm miksajı bittikten sonra stüdyoda ölü bulundu.",
+        id: "e7", diff: "easy", num: 7, title: "Tarihi Hamamda Buhar",
+        story: "Vakıf sorumlusu Rauf Bey, gece bakım saati bittikten sonra hamamın iç bölümlerinden birinde ölü bulundu.",
         suspects: [
-          { name: "Seda Akman", short: "Seda", icon: "👩🏻", bio: "Baş vokalist; albüm telifleri yüzünden yapımcıyla davalık.", traits: "KADIN • 1.66 • SAĞLAK • YEŞİL GÖZLÜ • SİYAH SAÇLI" },
-          { name: "Burak Yalçın", short: "Burak", icon: "👨🏻‍🎤", bio: "Solo gitarist; gece provası için stüdyoda kaldı.", traits: "ERKEK • 1.80 • SOLAK • KAHVERENGİ GÖZLÜ • KUMRAL SAÇLI" },
-          { name: "Ozan Kara", short: "Ozan", icon: "🎧", bio: "Baş ses mühendisi; kayıt konsolunun tek hakimi.", traits: "ERKEK • 1.76 • SAĞLAK • SİYAH GÖZLÜ • KOYU SAÇLI" }
+          { name: "Merve Öztürk", short: "Merve", icon: "👩🏻", bio: "Tarihi yapı restoratörü; kubbe sıvalarını inceliyor.", traits: "KADIN • 1.65 • SOLAK • YEŞİL GÖZLÜ • SİYAH SAÇLI" },
+          { name: "Uğur Çelik", short: "Uğur", icon: "👨🏻", bio: "Kazan dairesi ustası; su sıcaklığını ayarlıyor.", traits: "ERKEK • 1.83 • SAĞLAK • KAHVERENGİ GÖZLÜ • KOYU SAÇLI" },
+          { name: "Nazan Bal", short: "Nazan", icon: "👩🏼", bio: "Muhasebe müfettişi; bakım bütçesini denetliyor.", traits: "KADIN • 1.68 • SAĞLAK • ELA GÖZLÜ • KUMRAL SAÇLI" }
         ],
         places: [
-          { name: "Kayıt Kabini", short: "Kabin", icon: "🎵", tag: "İÇ MEKAN", desc: "Sünger panellerle kaplı ses yalıtımlı vokal odası." },
-          { name: "Mikser Odası", short: "Mikser", icon: "🎚️", tag: "İÇ MEKAN", desc: "Işıklı kayıt konsolunun bulunduğu kontrol merkezi." },
-          { name: "Dinlenme Salonu", short: "Salon", icon: "🛋️", tag: "İÇ MEKAN", desc: "Deri koltuklu bekleme ve sohbet odası." }
+          { name: "Göbek Taşı Salonu", short: "Salon", icon: "♨️", tag: "İÇ MEKAN", desc: "Mermer göbek taşı ve kurnaların bulunduğu sıcak salon." },
+          { name: "Soyunmalık Avlusu", short: "Avlu", icon: "🏛️", tag: "İÇ / YARI AÇIK", desc: "Ahşap dolaplar ve şadırvanın bulunduğu geniş alan." },
+          { name: "Kazan Dairesi", short: "Kazan", icon: "🔥", tag: "İÇ MEKAN", desc: "Bakır kazanlar ve boruların bulunduğu alt bölüm." }
         ],
         weapons: [
-          { name: "Ses Kablosu", short: "Kablo", icon: "🔌", tag: "HAFİF", desc: "Kalın örgülü profesyonel stüdyo bağlantı kablosu." },
-          { name: "Mikrofon Ayağı", short: "Mikrofon", icon: "🎙️", tag: "NE HAFİF NE AĞIR", desc: "Ağır tabanlı metal mikrofon standı." },
-          { name: "Ödül Plaketi", short: "Plaket", icon: "🏆", tag: "AĞIR", desc: "Duvar rafından indirilmiş kalın kristal ve metal ödül." }
+          { name: "Bakır Tas", short: "Tas", icon: "🥣", tag: "HAFİF", desc: "Kurna kenarında duran ince dövme bakır tas." },
+          { name: "Kalın Havlu", short: "Havlu", icon: "🧺", tag: "NE HAFİF NE AĞIR", desc: "Islak ve ağırlaşmış dokuma hamam örtüsü." },
+          { name: "Mermer Havan", short: "Havan", icon: "🪨", tag: "AĞIR", desc: "Bitkisel yağ ezmekte kullanılan ağır taş havan." }
         ],
         clues: [
-          "Yeşil gözlü şüpheli deri koltuklu bekleme odasında mikrofon ayağını taşıyordu.",
-          "Solak olan şüpheli ses yalıtımlı vokal odasında ses kablosunu topluyordu.",
-          "Ödül plaketi kayıt kabininde veya dinlenme salonunda değildi.",
-          "Kurban ışıklı kayıt konsolunun önünde bulundu.",
-          "Ozan Kara gece yarısı mikser odasındaydı."
+          "Solak olan şüpheli şadırvanın bulunduğu geniş alanda kalın havluyu katlıyordu.",
+          "Ela gözlü şüpheli bakır kazanların olduğu alt bölümde bakır tası tutuyordu.",
+          "Mermer havan soyunmalık avlusunda veya kazan dairesinde değildi.",
+          "Kurban mermer göbek taşı ve kurnaların bulunduğu sıcak salonda bulundu.",
+          "Uğur Çelik olay saatinde göbek taşı salonundaydı."
         ],
-        solution: { who: "Ozan Kara", weapon: "Ödül Plaketi", place: "Mikser Odası" },
-        hint: "Seda (yeşil gözlü) Dinlenme Salonu'nda Mikrofon Ayağı ile; Burak (solak) Kayıt Kabini'nde Ses Kablosu ile. Ozan Kara Mikser Odası'nda Ödül Plaketi ile suçu işledi.",
-        confession: "Bestelerimi kendi adıyla piyasaya sürdü. Mikser odasında yüzleştiğimizde konsolun üzerindeki plaketi kaptım."
+        solution: { who: "Uğur Çelik", weapon: "Mermer Havan", place: "Göbek Taşı Salonu" },
+        hint: "Merve (solak) Soyunmalık Avlusu'nda Kalın Havlu ile; Nazan (ela gözlü) Kazan Dairesi'nde Bakır Tas ile. Uğur Çelik Göbek Taşı Salonu'nda Mermer Havan ile suçu işledi.",
+        confession: "Yıllardır verdiğim emeği yok sayıp suçu üzerime yıkmaya kalktı. Göbek taşı salonunda kendimi kaybettim."
       },
       {
-        id: "e8", diff: "easy", num: 8, title: "Kıyı Fenerinde Yoğun Sis",
-        story: "Emektar fener bekçisi Ekrem Taş, fırtınalı bir gecede fener kulesinin ışığı söndükten hemen sonra ölü bulundu.",
+        id: "e8", diff: "easy", num: 8, title: "Çay Bahçesinde Gece Yarısı",
+        story: "İşletmeci Kadir Akın, bahçe kapıları kapanırken arka bölümlerde hayatını kaybetti.",
         suspects: [
-          { name: "Volkan Çelik", short: "Volkan", icon: "⚓", bio: "Gece teknecisi; kayalık kıyı rotasını avucunun içi gibi biliyor.", traits: "ERKEK • 1.84 • SAĞLAK • ELA GÖZLÜ • SİYAH SAÇLI" },
-          { name: "Cemre Yıldız", short: "Cemre", icon: "👩🏼", bio: "Sahil meteoroloji gözlemcisi; fırtına kayıtlarını tutuyor.", traits: "KADIN • 1.65 • SOLAK • MAVİ GÖZLÜ • SARI SAÇLI" },
-          { name: "Tamer Koç", short: "Tamer", icon: "🧭", bio: "Deniz haritacısı; fener merceklerini incelemeye gelmiş.", traits: "ERKEK • 1.73 • SAĞLAK • KAHVERENGİ GÖZLÜ • KUMRAL SAÇLI" }
+          { name: "Duygu Kaya", short: "Duygu", icon: "👩🏼", bio: "Kafe sorumlusu; gece kasa kapanışını hazırlıyor.", traits: "KADIN • 1.64 • SOLAK • MAVİ GÖZLÜ • SARI SAÇLI" },
+          { name: "Yasin Demir", short: "Yasin", icon: "🧑🏻", bio: "Garson ve servis şefi; masaları topluyor.", traits: "ERKEK • 1.78 • SAĞLAK • KAHVERENGİ GÖZLÜ • SİYAH SAÇLI" },
+          { name: "Hülya Arslan", short: "Hülya", icon: "👩🏻", bio: "Ortak işletmeci; kira sözleşmesi nedeniyle gerilimli.", traits: "KADIN • 1.66 • SAĞLAK • ELA GÖZLÜ • KESTANE SAÇLI" }
         ],
         places: [
-          { name: "Fener Tepesi", short: "Tepe", icon: "🚨", tag: "İÇ / CAM KUBBE", desc: "Dönen dev merceğin bulunduğu en üst camlı kule bölümü." },
-          { name: "Giriş Holü", short: "Hol", icon: "🚪", tag: "İÇ MEKAN", desc: "Döner merdivenin başladığı taş zeminli alt giriş." },
-          { name: "Tekne İskelesi", short: "İskele", icon: "⛵", tag: "DIŞ MEKAN", desc: "Dalgaların dövdüğü ahşap kıyı yanaşma iskelesi." }
+          { name: "Çınar Bahçesi", short: "Bahçe", icon: "🌳", tag: "DIŞ MEKAN", desc: "Eski çınar ağaçlarının altındaki taş masalı açık alan." },
+          { name: "Semaver Köşkü", short: "Köşk", icon: "🫖", tag: "İÇ MEKAN", desc: "Büyük bakır semaverlerin bulunduğu ahşap köşk." },
+          { name: "Kiler Odası", short: "Kiler", icon: "📦", tag: "İÇ MEKAN", desc: "Çay kutuları ve bardak kasalarının durduğu arka oda." }
         ],
         weapons: [
-          { name: "Palamar Halatı", short: "Halat", icon: "🪢", tag: "HAFİF", desc: "Tuzlu sudan sertleşmiş kalın denizci halatı." },
-          { name: "Gaz Lambası", short: "Lamba", icon: "🏮", tag: "NE HAFİF NE AĞIR", desc: "Metal kafesli yedek fener lambası." },
-          { name: "Pirinç Dürbün", short: "Dürbün", icon: "🔭", tag: "AĞIR", desc: "Ağır pirinç gövdeli eski kaptan dürbünü." }
+          { name: "Porselen Demlik", short: "Demlik", icon: "🫖", tag: "HAFİF", desc: "Çatlak kapağı olan eski porselen demlik." },
+          { name: "Maşa", short: "Maşa", icon: "🥢", tag: "NE HAFİF NE AĞIR", desc: "Köz düzenlemekte kullanılan metal maşa." },
+          { name: "Döküm Semaver", short: "Semaver", icon: "♨️", tag: "AĞIR", desc: "Tezgah kenarında duran ağır metal semaver." }
         ],
         clues: [
-          "Solak olan şüpheli dalgaların dövdüğü ahşap iskelede halat bağlıyordu.",
-          "Kumral saçlı şüpheli taş zeminli alt girişte gaz lambasını yakıyordu.",
-          "Pirinç dürbün giriş holünde veya tekne iskelesinde değildi.",
-          "Kurban dönen dev merceğin bulunduğu cam kubbede bulundu.",
-          "Volkan Çelik fener tepesinde görüldü."
+          "Solak olan şüpheli çay kutularının durduğu arka odada porselen demliği tutuyordu.",
+          "Ela gözlü şüpheli büyük bakır semaverlerin olduğu köşkte maşa taşıyordu.",
+          "Döküm semaver semaver köşkünde veya kiler odasında değildi.",
+          "Kurban eski çınar ağaçlarının altındaki açık alanda bulundu.",
+          "Yasin Demir olay saatinde çınar bahçesindeydi."
         ],
-        solution: { who: "Volkan Çelik", weapon: "Pirinç Dürbün", place: "Fener Tepesi" },
-        hint: "Cemre (solak) Tekne İskelesi'nde Palamar Halatı ile; Tamer (kumral) Giriş Holü'nde Gaz Lambası ile. Volkan Çelik Fener Tepesi'nde Pirinç Dürbün ile suçu işledi.",
-        confession: "Kaçak sevkiyat rotamızı sahil güvenliğe bildireceğini söyledi. Fener tepesinde panikle elimdeki dürbünle vurdum."
+        solution: { who: "Yasin Demir", weapon: "Döküm Semaver", place: "Çınar Bahçesi" },
+        hint: "Duygu (solak) Kiler Odası'nda Porselen Demlik ile; Hülya (ela gözlü) Semaver Köşkü'nde Maşa ile. Yasin Demir Çınar Bahçesi'nde Döküm Semaver ile suçu işledi.",
+        confession: "Üç aylık maaşımı ödemediği gibi üstüne bir de suçladı. Çınar bahçesinde gözüm karardı."
       },
       {
-        id: "e9", diff: "easy", num: 9, title: "Sera Köşkünde Nadir Orkide",
-        story: "Ünlü botanikçi Necati Kılıç, gece nem ayarı yapılırken cam seranın içinde hayatını kaybetti.",
+        id: "e9", diff: "easy", num: 9, title: "Sinema Salonunda Son Gösteri",
+        story: "Eski sinema işletmecisi Cemalettin Bey, gece yarısı özel gösterim bittikten sonra binada ölü bulundu.",
         suspects: [
-          { name: "Nihal Demir", short: "Nihal", icon: "👩🏻", bio: "Konuk araştırmacı; bitki genetiği üzerine çalışıyor.", traits: "KADIN • 1.67 • SOLAK • KAHVERENGİ GÖZLÜ • SİYAH SAÇLI" },
-          { name: "Kaan Polat", short: "Kaan", icon: "🧑🏻", bio: "Gece sulama görevlisi; sera sıcaklığını kontrol ediyor.", traits: "ERKEK • 1.76 • SAĞLAK • YEŞİL GÖZLÜ • KUMRAL SAÇLI" },
-          { name: "Ebru Kaya", short: "Ebru", icon: "👩🏻‍🌾", bio: "Baş botanikçi; nadir orkide koleksiyonunu yetiştirdi.", traits: "KADIN • 1.70 • SAĞLAK • ELA GÖZLÜ • KIZIL SAÇLI" }
+          { name: "Ezgi Yıldız", short: "Ezgi", icon: "👩🏻", bio: "Film restoratörü; eski makaraları inceliyor.", traits: "KADIN • 1.67 • SOLAK • YEŞİL GÖZLÜ • KIZIL SAÇLI" },
+          { name: "Furkan Öz", short: "Furkan", icon: "🧑🏻", bio: "Makinist; projeksiyon makinesini kapatıyor.", traits: "ERKEK • 1.81 • SAĞLAK • KAHVERENGİ GÖZLÜ • SİYAH SAÇLI" },
+          { name: "İnci Koç", short: "İnci", icon: "👩🏼", bio: "Afiş ve arşiv görevlisi; eski posterleri sıralıyor.", traits: "KADIN • 1.62 • SAĞLAK • MAVİ GÖZLÜ • SARI SAÇLI" }
         ],
         places: [
-          { name: "Orkide Bölümü", short: "Orkide", icon: "🌺", tag: "İÇ MEKAN", desc: "Buharlı ve tropik bitkilerle dolu nemli ana sera." },
-          { name: "Tohum Deposu", short: "Tohum", icon: "🌾", tag: "İÇ MEKAN", desc: "Kuru tohum kavanozlarının dizildiği serin oda." },
-          { name: "Cam Teras", short: "Teras", icon: "🪟", tag: "DIŞ / CAM ALAN", desc: "Sera çıkışındaki mermer saksılı aydınlık teras." }
+          { name: "Projeksiyon Odası", short: "Oda", icon: "🎞️", tag: "İÇ MEKAN", desc: "Film makaraları ve merceklerin bulunduğu yüksek oda." },
+          { name: "Koltuk Salonu", short: "Salon", icon: "🎬", tag: "İÇ MEKAN", desc: "Kırmızı koltuklu ve perdeli ana gösterim salonu." },
+          { name: "Balkon Fuayesi", short: "Fuaye", icon: "🚪", tag: "İÇ MEKAN", desc: "Afiş vitrinlerinin bulunduğu üst bekleme alanı." }
         ],
         weapons: [
-          { name: "Zehirli Gübre", short: "Gübre", icon: "🧪", tag: "HAFİF", desc: "Kuru kafalı etiket taşıyan küçük sıvı konsantre şişesi." },
-          { name: "Budama Makası", short: "Makas", icon: "✂️", tag: "NE HAFİF NE AĞIR", desc: "Kalın dalları kesen keskin çelik bahçe makası." },
-          { name: "Mermer Saksı", short: "Saksı", icon: "🪴", tag: "AĞIR", desc: "El oyması ağır beyaz mermer saksı." }
+          { name: "Film Şeridi", short: "Şerit", icon: "🎞️", tag: "HAFİF", desc: "Selüloz film bobininden kopmuş uzun şerit." },
+          { name: "Kıskaç", short: "Kıskaç", icon: "📎", tag: "NE HAFİF NE AĞIR", desc: "Afiş asmakta kullanılan sert metal kıskaç." },
+          { name: "Ağır Makara", short: "Makara", icon: "📀", tag: "AĞIR", desc: "Büyük film bobinine ait ağır alüminyum makara." }
         ],
         clues: [
-          "Solak olan şüpheli aydınlık terasta ağır mermer saksıyı inceliyordu.",
-          "Yeşil gözlü şüpheli serin odada zehirli gübre şişelerini sayıyordu.",
-          "Budama makası tohum deposunda veya cam terasta değildi.",
-          "Kurban buharlı tropik bitkilerin arasında bulundu.",
-          "Kızıl saçlı şüpheli orkide bölümünde çalışıyordu."
+          "Solak olan şüpheli kırmızı koltuklu ana gösterim salonunda film şeridini topluyordu.",
+          "Mavi gözlü şüpheli afiş vitrinlerinin olduğu üst alanda kıskaç taşıyordu.",
+          "Ağır makara koltuk salonunda veya balkon fuayesinde değildi.",
+          "Kurban film makaraları ve merceklerin bulunduğu yüksek odada bulundu.",
+          "Furkan Öz olay saatinde projeksiyon odasındaydı."
         ],
-        solution: { who: "Ebru Kaya", weapon: "Budama Makası", place: "Orkide Bölümü" },
-        hint: "Nihal (solak) Cam Teras'ta Mermer Saksı ile; Kaan (yeşil gözlü) Tohum Deposu'nda Zehirli Gübre ile. Ebru Kaya (kızıl saçlı) Orkide Bölümü'nde Budama Makası ile suçu işledi.",
-        confession: "On yılda yetiştirdiğim nadir hibrit orkideyi benden çalıp kendi adıyla tescil ettirecekti. Orkide bölümünde gözüm döndü."
+        solution: { who: "Furkan Öz", weapon: "Ağır Makara", place: "Projeksiyon Odası" },
+        hint: "Ezgi (solak) Koltuk Salonu'nda Film Şeridi ile; İnci (mavi gözlü) Balkon Fuayesi'nde Kıskaç ile. Furkan Öz Projeksiyon Odası'nda Ağır Makara ile suçu işledi.",
+        confession: "Yıllardır gözüm gibi baktığım sinemayı kapatıp arsaya çevirecekti. Projeksiyon odasında kendimi kaybettim."
       },
       {
-        id: "e10", diff: "easy", num: 10, title: "Matbaada Gece Baskısı",
-        story: "Gazete sahibi Cahit Demir, sabaha karşı manşet baskısı alınırken matbaa binasında ölü bulundu.",
+        id: "e10", diff: "easy", num: 10, title: "Liman Atölyesinde Gece",
+        story: "Gemi mimarı Sedat Bey, gece yarısı tersane alanındaki denetim sırasında ölü bulundu.",
         suspects: [
-          { name: "Berrak Ak", short: "Berrak", icon: "👩🏻‍💼", bio: "Yazı işleri müdürü; gece manşetini yayına hazırlıyor.", traits: "KADIN • 1.66 • SOLAK • MAVİ GÖZLÜ • SARI SAÇLI" },
-          { name: "Onur Çetin", short: "Onur", icon: "👨🏻", bio: "Baş dizgici; rotatif baskı makinelerini yönetiyor.", traits: "ERKEK • 1.80 • SAĞLAK • KAHVERENGİ GÖZLÜ • SİYAH SAÇLI" },
-          { name: "Derya Tekin", short: "Derya", icon: "👩🏼", bio: "Arşiv sorumlusu; eski gazete ciltlerini tarıyor.", traits: "KADIN • 1.62 • SAĞLAK • ELA GÖZLÜ • KUMRAL SAÇLI" }
+          { name: "Gözde Ak", short: "Gözde", icon: "👩🏻‍💼", bio: "Teknik çizim uzmanı; gövde planlarını hazırlıyor.", traits: "KADIN • 1.68 • SOLAK • ELA GÖZLÜ • KUMRAL SAÇLI" },
+          { name: "Harun Kara", short: "Harun", icon: "👨🏻", bio: "Kaynak ustası; gece vardiyasında metal işleri yapıyor.", traits: "ERKEK • 1.82 • SAĞLAK • KAHVERENGİ GÖZLÜ • SİYAH SAÇLI" },
+          { name: "Melis Demir", short: "Melis", icon: "👩🏼", bio: "Malzeme denetçisi; çelik levha stoklarını kontrol ediyor.", traits: "KADIN • 1.65 • SAĞLAK • YEŞİL GÖZLÜ • SARI SAÇLI" }
         ],
         places: [
-          { name: "Baskı Salonu", short: "Baskı", icon: "🖨️", tag: "İÇ MEKAN", desc: "Dev rotatif baskı silindirlerinin gürültüyle çalıştığı salon." },
-          { name: "Editör Odası", short: "Editör", icon: "📝", tag: "İÇ MEKAN", desc: "Daktilo ve haber taslaklarının bulunduğu camlı oda." },
-          { name: "Kağıt Deposu", short: "Depo", icon: "📄", tag: "İÇ MEKAN", desc: "Dev bobin kağıt rulolarının istiflendiği depo." }
+          { name: "Çizim Ofisi", short: "Ofis", icon: "📐", tag: "İÇ MEKAN", desc: "Büyük plan masaları ve cetvellerin bulunduğu ofis." },
+          { name: "Tersane Rıhtımı", short: "Rıhtım", icon: "⚓", tag: "DIŞ MEKAN", desc: "Vinçlerin ve gemi gövdelerinin bulunduğu açık rıhtım." },
+          { name: "Malzeme Ambarı", short: "Ambar", icon: "📦", tag: "İÇ MEKAN", desc: "Civatalar ve ekipmanların saklandığı kapalı ambar." }
         ],
         weapons: [
-          { name: "Mürekkepli Bez", short: "Bez", icon: "🧻", tag: "HAFİF", desc: "Solvent kokulu kalın temizlik bezi." },
-          { name: "Kağıt Bıçağı", short: "Bıçak", icon: "🔪", tag: "NE HAFİF NE AĞIR", desc: "Sayfa kenarlarını kesen uzun çelik maket bıçağı." },
-          { name: "Kurşun Kalıp", short: "Kalıp", icon: "🧱", tag: "AĞIR", desc: "Manşet harflerinin dizili olduğu ağır döküm metal kalıp." }
+          { name: "Pergel", short: "Pergel", icon: "📏", tag: "HAFİF", desc: "Sivri uçlu büyük teknik çizim pergeli." },
+          { name: "Çelik Zincir", short: "Zincir", icon: "⛓️", tag: "NE HAFİF NE AĞIR", desc: "Kısa halkalı ağır bağlama zinciri." },
+          { name: "Demir Takoz", short: "Takoz", icon: "🧱", tag: "AĞIR", desc: "Ağır yükleri sabitlemekte kullanılan metal takoz." }
         ],
         clues: [
-          "Solak olan şüpheli camlı odada haber taslaklarını kağıt bıçağı ile kesiyordu.",
-          "Ela gözlü şüpheli bobin kağıt rulolarının arasında mürekkepli bezi tutuyordu.",
-          "Kurşun kalıp editör odasında veya kağıt deposunda değildi.",
-          "Kurban dev rotatif silindirlerin yanında bulundu.",
-          "Onur Çetin baskı salonunda tek başınaydı."
+          "Solak olan şüpheli vinçlerin bulunduğu açık rıhtımda pergel ile ölçüm yapıyordu.",
+          "Yeşil gözlü şüpheli civataların saklandığı kapalı ambarda çelik zincir tutuyordu.",
+          "Demir takoz tersane rıhtımında veya malzeme ambarında değildi.",
+          "Kurban büyük plan masaları ve cetvellerin bulunduğu ofiste bulundu.",
+          "Harun Kara olay saatinde çizim ofisindeydi."
         ],
-        solution: { who: "Onur Çetin", weapon: "Kurşun Kalıp", place: "Baskı Salonu" },
-        hint: "Berrak (solak) Editör Odası'nda Kağıt Bıçağı ile; Derya (ela gözlü) Kağıt Deposu'nda Mürekkepli Bez ile. Onur Çetin Baskı Salonu'nda Kurşun Kalıp ile suçu işledi.",
-        confession: "Yolsuzluk haberimi durdurup beni meslekten sildirmekle tehdit etti. Baskı salonunda öfkeme yenildim."
+        solution: { who: "Harun Kara", weapon: "Demir Takoz", place: "Çizim Ofisi" },
+        hint: "Gözde (solak) Tersane Rıhtımı'nda Pergel ile; Melis (yeşil gözlü) Malzeme Ambarı'nda Çelik Zincir ile. Harun Kara Çizim Ofisi'nde Demir Takoz ile suçu işledi.",
+        confession: "Bütün ekibin hakkını yiyip ihaleyi tek başına cebe indirdi. Çizim ofisinde yüzleştiğimizde gözüm döndü."
       }
     ];
 
-    // 15 ORTA VAKA (Kitap formatında tam profiller + 5 maddeli tam tablo ipuçları)
-    const MEDIUM_CASES = [
-      {
-        id: "m1", diff: "medium", num: 1, title: "Karlı Dağ Evinde Çığ",
-        story: "Uludağ'daki ahşap dağ evinde çığ yüzünden tüm yollar kapanırken yatırımcı Kudret Bey oturma salonunda hayatını kaybetti.",
-        suspects: [
-          { name: "Mertcan Şen", short: "Mertcan", icon: "🧔🏻", bio: "Risk fonu yöneticisi; son ortaklıkta büyük zarar etti.", traits: "ERKEK • 1.81 • SOLAK • KAHVERENGİ GÖZLÜ • SİYAH SAÇLI" },
-          { name: "İrem Kara", short: "İrem", icon: "👩🏻", bio: "İç mimar; dağ evi restorasyonunun ödenmeyen faturasını taşıyor.", traits: "KADIN • 1.66 • SAĞLAK • YEŞİL GÖZLÜ • KIZIL SAÇLI" },
-          { name: "Hakan Uçar", short: "Hakan", icon: "👨🏻", bio: "Dağ evi kâhyası; gece boyunca jeneratör ve mahzenle ilgilendi.", traits: "ERKEK • 1.75 • SAĞLAK • ELA GÖZLÜ • KUMRAL SAÇLI" }
-        ],
-        places: [
-          { name: "Kış Salonu", short: "Kış S.", icon: "❄️", tag: "İÇ MEKAN", desc: "Taş şömineli ve kar manzaralı büyük camlı salon." },
-          { name: "Kütüphane", short: "Kütüphane", icon: "📚", tag: "İÇ MEKAN", desc: "Meşe raflı ve deri koltuklu üst kat çalışma odası." },
-          { name: "Mahzen", short: "Mahzen", icon: "🍷", tag: "İÇ MEKAN", desc: "Şarap fıçıları ve erzak sandıklarının bulunduğu soğuk bodrum." }
-        ],
-        weapons: [
-          { name: "Zehirli Çay", short: "Çay", icon: "🍵", tag: "HAFİF", desc: "Porselen demlikte acı badem kokusu bırakan bitki çayı." },
-          { name: "Hançer", short: "Hançer", icon: "🗡️", tag: "NE HAFİF NE AĞIR", desc: "Şömine üstü koleksiyondan alınan gümüş kabzalı hançer." },
-          { name: "Şamdan", short: "Şamdan", icon: "🕯️", tag: "AĞIR", desc: "Kitaplık masasında duran ağır pirinç üç kollu şamdan." }
-        ],
+    // Özgün Türkçe karakterler ve senaryolarla 15 Orta Vaka
+    const MEDIUM_CASES = Array.from({ length: 15 }, (_, idx) => {
+      const n = idx + 1;
+      const bank = [
+        ["Abant Köşkünde Kış Gecesi", "Kar yağışı nedeniyle dağ yolları kapanırken sanayici Fazıl Bey köşkün salonunda hayatını kaybetti.",
+         ["Korhan Şen", "Yatırım danışmanı; ortaklık payı yüzünden gergin.", "ERKEK • 1.80 • SOLAK • ELA GÖZLÜ • SİYAH SAÇLI"],
+         ["Nihan Kara", "İç mimar; köşk yenileme bedelini alamadı.", "KADIN • 1.66 • SAĞLAK • YEŞİL GÖZLÜ • KIZIL SAÇLI"],
+         ["Saffet Uçar", "Ev kâhyası; gece boyunca odun ve erzak taşıdı.", "ERKEK • 1.74 • SAĞLAK • KAHVERENGİ GÖZLÜ • KUMRAL SAÇLI"],
+         ["Şömine Salonu", "İÇ MEKAN", "Büyük taş şömineli ve halı kaplı ana salon."],
+         ["Kitaplık Odası", "İÇ MEKAN", "Ceviz raflı ve çalışma masalı üst oda."],
+         ["Kiler Mahzeni", "İÇ MEKAN", "Reçel kavanozları ve fıçıların durduğu alt kat."],
+         ["İnce Kordon", "HAFİF", "Perde bağlamakta kullanılan örgülü kordon."],
+         ["Ateş Maşası", "NE HAFİF NE AĞIR", "Şömine kenarından alınmış demir maşa."],
+         ["Bronz Şamdan", "AĞIR", "Kitaplık masasında duran ağır bronz şamdan."],
+         "Solak olan şüpheli ceviz raflı üst odada ince kordonu topluyordu.", "Kahverengi gözlü şüpheli reçel kavanozlarının durduğu alt katta ateş maşası tutuyordu.", "Nihan Kara büyük taş şömineli ana salondaydı."],
+
+        ["Seramik Atölyesinde Gece", "Sergi hazırlığı sürerken usta seramikçi Ümit Bey atölyesinde ölü bulundu.",
+         ["Berna Bal", "Galeri yöneticisi; katalog metinlerini hazırlıyor.", "KADIN • 1.65 • SOLAK • MAVİ GÖZLÜ • SARI SAÇLI"],
+         ["Taner Aydın", "Eski çırak; sergiye katılma hakkı elinden alındı.", "ERKEK • 1.79 • SAĞLAK • KAHVERENGİ GÖZLÜ • SİYAH SAÇLI"],
+         ["Derya Kurt", "Fırın sorumlusu; gece pişirim derecelerini izliyor.", "KADIN • 1.68 • SAĞLAK • YEŞİL GÖZLÜ • KESTANE SAÇLI"],
+         ["Çark Odası", "İÇ MEKAN", "Kil çarkları ve fırınların bulunduğu çalışma odası."],
+         ["Arka Avlu", "DIŞ MEKAN", "Kuru kil bloklarının üstü açık bekletildiği avlu."],
+         ["Sergi Salonu", "İÇ MEKAN", "Bitmiş eserlerin raflarda sergilendiği aydınlık salon."],
+         ["Kıl Tel", "HAFİF", "Kili kesmekte kullanılan ince çelik tel."],
+         ["Bıçak Makas", "NE HAFİF NE AĞIR", "Ambalaj açmakta kullanılan keskin makas."],
+         ["Taş Dibek", "AĞIR", "Sır malzemelerini dövmekte kullanılan ağır taş dibek."],
+         "Solak olan şüpheli kuru kil bloklarının olduğu avluda kıl teli sarıyordu.", "Yeşil gözlü şüpheli bitmiş eserlerin sergilendiği salonda bıçak makas kullanıyordu.", "Taner Aydın kil çarkları ve fırınların bulunduğu odadaydı."],
+
+        ["Hukuk Bürosunda Erken Saat", "Avukat Kenan Yalçın, sabah mahkemesi öncesi ofisinde ölü bulundu.",
+         ["Tuna Demir", "Stajyer avukat; gece geç saatte dilekçe yazdı.", "ERKEK • 1.77 • SOLAK • ELA GÖZLÜ • KUMRAL SAÇLI"],
+         ["Seda Koç", "Ortak avukat; büro gelir paylaşımında anlaşmazlık yaşıyor.", "KADIN • 1.69 • SAĞLAK • KAHVERENGİ GÖZLÜ • SİYAH SAÇLI"],
+         ["Murat Acar", "Arşiv sorumlusu; eski dava klasörlerini diziyor.", "ERKEK • 1.81 • SAĞLAK • MAVİ GÖZLÜ • SARI SAÇLI"],
+         ["Başkan Odası", "İÇ MEKAN", "Meşe masalı ve kilitli dolaplı özel ofis."],
+         ["Dosya Arşivi", "İÇ MEKAN", "Klasör raflarının sıralandığı dar oda."],
+         ["Bekleme Koridoru", "İÇ MEKAN", "Müvekkil koltuklarının bulunduğu ara koridor."],
+         ["Damlalık Şişe", "HAFİF", "Çekmecede bulunan küçük cam damlalık."],
+         ["Kağıt Bıçağı", "NE HAFİF NE AĞIR", "Zarf açmakta kullanılan sivri uçlu bıçak."],
+         ["Döküm Saat", "AĞIR", "Masa kenarında duran ağır metal masa saati."],
+         "Solak olan şüpheli klasör raflarının olduğu dar odada damlalık şişeyi buldu.", "Mavi gözlü şüpheli müvekkil koltuklarının olduğu koridorda kağıt bıçağı taşıyordu.", "Seda Koç meşe masalı ve kilitli dolaplı özel ofisteydi."],
+
+        ["Müze Depo Katında Olay", "Müze müdürü Orhan Sarı, gece envanter sayımı sırasında alt katta ölü bulundu.",
+         ["Hale Taş", "Restorasyon uzmanı; ahşap eserleri koruyor.", "KADIN • 1.64 • SOLAK • YEŞİL GÖZLÜ • KESTANE SAÇLI"],
+         ["Volkan Öz", "Güvenlik amiri; gece kapı girişlerini kontrol ediyor.", "ERKEK • 1.84 • SAĞLAK • KAHVERENGİ GÖZLÜ • SİYAH SAÇLI"],
+         ["İpek Kaya", "Kültür danışmanı; sponsor dosyalarını inceliyor.", "KADIN • 1.67 • SAĞLAK • ELA GÖZLÜ • SARI SAÇLI"],
+         ["Eser Deposu", "İÇ MEKAN", "Sandıkların ve rafların bulunduğu kilitli depo."],
+         ["İç Avlu", "DIŞ MEKAN", "Taş basamaklı ve ağaçlı iç müze avlusu."],
+         ["Giriş Holü", "İÇ MEKAN", "Danışma bankosu ve vitrinlerin olduğu giriş holü."],
+         ["Ayırıcı İp", "HAFİF", "Sergi hattını belirleyen ince kırmızı ip."],
+         ["Cam Sürahi", "NE HAFİF NE AĞIR", "Toplantı masasında bırakılan kalın cam sürahi."],
+         ["Bronz Heykel", "AĞIR", "Kaidesinden çıkarılmış ağır döküm heykel."],
+         "Solak olan şüpheli taş basamaklı iç avluda ayırıcı ipi topluyordu.", "Ela gözlü şüpheli danışma bankosunun olduğu girişte cam sürahi tutuyordu.", "Volkan Öz sandıkların ve rafların bulunduğu kilitli depodaydı."],
+
+        ["Çiftlik Konağında Akşam", "Çiftlik sahibi Kemalettin Bey, akşam sofrasından sonra konağın bölümlerinde aranırken ölü bulundu.",
+         ["Serkan Yılmaz", "Çiftlik kâhyası; arazi kayıtlarını tutuyor.", "ERKEK • 1.78 • SOLAK • KAHVERENGİ GÖZLÜ • KUMRAL SAÇLI"],
+         ["Zeynep Arslan", "Mutfak ustası; akşam yemeğini hazırladı.", "KADIN • 1.63 • SAĞLAK • MAVİ GÖZLÜ • SİYAH SAÇLI"],
+         ["Burhan Tekin", "Ambar görevlisi; yem ve tahıl çuvallarını sayıyor.", "ERKEK • 1.76 • SAĞLAK • ELA GÖZLÜ • SARI SAÇLI"],
+         ["Yemek Salonu", "İÇ MEKAN", "Uzun ahşap masalı ve avizeli yemek odası."],
+         ["Meyve Bahçesi", "DIŞ MEKAN", "Elma ağaçlarının sıralandığı karanlık bahçe."],
+         ["Tahıl Ambarı", "İÇ MEKAN", "Çuvalların istiflendiği serin ambar odası."],
+         ["İnce İğne", "HAFİF", "Dikiş kutusundan alınmış uzun metal iğne."],
+         ["Ocak Maşası", "NE HAFİF NE AĞIR", "Şömine başından alınmış demir maşa."],
+         ["Kristal Sürahi", "AĞIR", "Masadaki kalın camlı ağır sürahi."],
+         "Solak olan şüpheli elma ağaçlarının olduğu bahçede ince iğneyi buldu.", "Sarı saçlı şüpheli çuvalların olduğu ambarda ocak maşası tutuyordu.", "Zeynep Arslan uzun ahşap masalı ve avizeli yemek odasındaydı."],
+
+        ["Gözlemevi Kulesinde Fırtına", "Astronom Turgay Bulut, gece teleskop ayarı yaparken kulede ölü bulundu.",
+         ["Eda Korkmaz", "Gözlem asistanı; yıldız kayıtlarını alıyor.", "KADIN • 1.66 • SOLAK • ELA GÖZLÜ • KIZIL SAÇLI"],
+         ["Mert Acar", "Araştırmacı; yeni gözlem verilerini analiz ediyor.", "ERKEK • 1.82 • SAĞLAK • KAHVERENGİ GÖZLÜ • SİYAH SAÇLI"],
+         ["Cem Bulut", "Teknik görevli; kubbe raylarını yağlıyor.", "ERKEK • 1.75 • SAĞLAK • YEŞİL GÖZLÜ • KUMRAL SAÇLI"],
+         ["Kubbe Katı", "İÇ MEKAN", "Büyük teleskobun bulunduğu en üst kat."],
+         ["Giriş Kapısı", "İÇ MEKAN", "Kilitli dış kapının önündeki zemin bölüm."],
+         ["Gökyüzü Terası", "DIŞ MEKAN", "Açık havada gözlem yapılan taş teras."],
+         ["Kimyasal Şişe", "HAFİF", "Dolaptan alınan küçük cam şişe."],
+         ["Kalın Kemer", "NE HAFİF NE AĞIR", "Alet çantasından çıkan kalın deri kemer."],
+         ["Döküm Anahtar", "AĞIR", "Kubbe kilidine ait ağır demir anahtar."],
+         "Solak olan şüpheli zemin bölümünde kalın kemeri inceliyordu.", "Yeşil gözlü şüpheli açık havada gözlem yapılan terasta kimyasal şişeyi tutuyordu.", "Mert Acar büyük teleskobun bulunduğu en üst kattaydı."],
+
+        ["Otel Lobisinde Gece Yarısı", "Otel yöneticisi Vedat Tunç, gece vardiya değişimi sırasında lobide ölü bulundu.",
+         ["Başak Güneş", "Kat sorumlusu; oda anahtarlarını yönetiyor.", "KADIN • 1.64 • SOLAK • MAVİ GÖZLÜ • SARI SAÇLI"],
+         ["Pelin Ersoy", "Muhasebe müdürü; kasa defterlerini inceliyor.", "KADIN • 1.70 • SAĞLAK • KAHVERENGİ GÖZLÜ • SİYAH SAÇLI"],
+         ["Kaan Karaman", "Gece konuğu; erken çıkış işlemlerini soruyor.", "ERKEK • 1.79 • SAĞLAK • ELA GÖZLÜ • KUMRAL SAÇLI"],
+         ["Ana Lobi", "İÇ MEKAN", "Koltuklar ve resepsiyon masasının olduğu giriş."],
+         ["Üst Süit", "İÇ MEKAN", "Geniş balkonlu özel konaklama süiti."],
+         ["Sokak Balkonu", "DIŞ MEKAN", "Caddeye bakan taş korkuluklu balkon."],
+         ["Uyku Şişesi", "HAFİF", "Ecza dolabından alınmış küçük cam şişe."],
+         ["Servis Bıçağı", "NE HAFİF NE AĞIR", "İkram masasından alınmış keskin bıçak."],
+         ["Mermer Küllük", "AĞIR", "Sehpa üstündeki ağır blok mermer küllük."],
+         "Solak olan şüpheli geniş balkonlu özel süitte uyku şişesini buldu.", "Ela gözlü şüpheli caddeye bakan balkonda servis bıçağı taşıyordu.", "Pelin Ersoy koltuklar ve resepsiyon masasının olduğu girişteydi."],
+
+        ["Bağ Evi Mutfağında Hasat", "Bağ sahibi Haldun Aydın, hasat gecesi taş mutfakta ölü bulundu.",
+         ["Deniz Deniz", "Bağ sorumlusu; fıçıların bakımını yapıyor.", "ERKEK • 1.81 • SOLAK • KAHVERENGİ GÖZLÜ • SİYAH SAÇLI"],
+         ["Selim Kılıç", "Şarap ustası; özel tadım hazırlıyor.", "ERKEK • 1.76 • SAĞLAK • YEŞİL GÖZLÜ • KUMRAL SAÇLI"],
+         ["Mertcan Öz", "Sevkiyat görevlisi; kasaları sayıyor.", "ERKEK • 1.74 • SAĞLAK • MAVİ GÖZLÜ • SARI SAÇLI"],
+         ["Taş Mutfak", "İÇ MEKAN", "Ocak ve tezgahların bulunduğu ana mutfak."],
+         ["Kiler Odası", "İÇ MEKAN", "Şişe rafları ve kasaların olduğu oda."],
+         ["Üzüm Bahçesi", "DIŞ MEKAN", "Asma sıralarının uzandığı açık bahçe."],
+         ["Kenevir İp", "HAFİF", "Sandık bağlamakta kullanılan ip."],
+         ["Temizlik Şişesi", "NE HAFİF NE AĞIR", "Raf köşesindeki cam şişe."],
+         ["Bakır Tava", "AĞIR", "Ocak üstünde asılı ağır dövme bakır tava."],
+         "Solak olan şüpheli asma sıralarının olduğu bahçede kenevir ipi topluyordu.", "Sarı saçlı şüpheli şişe raflarının olduğu odada temizlik şişesini inceledi.", "Selim Kılıç ocak ve tezgahların bulunduğu ana mutfaktaydı."],
+
+        ["Sahil Yalısında Miras", "Emekli memur Adnan Demir, akşam yemeğinden sonra yalı salonunda ölü bulundu.",
+         ["Cahit Kaya", "Eski tanıdık; geçmişteki bir hesap yüzünden gelmiş.", "ERKEK • 1.73 • SOLAK • ELA GÖZLÜ • KIR SAÇLI"],
+         ["Kaan Bal", "Yalı görevlisi; gece servisini yaptı.", "ERKEK • 1.78 • SAĞLAK • KAHVERENGİ GÖZLÜ • SİYAH SAÇLI"],
+         ["Tarık Öz", "Akraba; miras payını öğrenmek istiyor.", "ERKEK • 1.80 • SAĞLAK • MAVİ GÖZLÜ • KUMRAL SAÇLI"],
+         ["Misafir Salonu", "İÇ MEKAN", "Deniz manzaralı ve koltuklu ana salon."],
+         ["Çalışma Odası", "İÇ MEKAN", "Kitaplık ve evrak dolabının olduğu oda."],
+         ["Rıhtım Verandası", "DIŞ MEKAN", "Su kenarına bakan camlı veranda."],
+         ["Pirinç Mühür", "HAFİF", "Evrak mühürlemekte kullanılan metal damga."],
+         ["Meyve Bıçağı", "NE HAFİF NE AĞIR", "Tabağın yanında duran sivri bıçak."],
+         ["Kristal Kadeh", "AĞIR", "Kalın ayaklı ağır kristal kadeh."],
+         "Solak olan şüpheli kitaplık ve evrak dolabının olduğu odada pirinç mührü inceledi.", "Mavi gözlü şüpheli su kenarına bakan verandada meyve bıçağı tutuyordu.", "Kaan Bal deniz manzaralı ve koltuklu ana salondaydı."],
+
+        ["Kulüp Binasında Kupa", "Kulüp yöneticisi Mithat Yılmaz, turnuva sonrası ödül odasında ölü bulundu.",
+         ["Sude Demir", "Takım kaptanı; kesilen primler yüzünden kırgın.", "KADIN • 1.72 • SOLAK • YEŞİL GÖZLÜ • KUMRAL SAÇLI"],
+         ["Ceren Koç", "Yönetim üyesi; kulüp hesaplarını kontrol ediyor.", "KADIN • 1.67 • SAĞLAK • KAHVERENGİ GÖZLÜ • SİYAH SAÇLI"],
+         ["Emirhan Acar", "Malzeme sorumlusu; gece geç saatte kapıları kilitledi.", "ERKEK • 1.79 • SAĞLAK • ELA GÖZLÜ • KOYU SAÇLI"],
+         ["Ödül Odası", "İÇ MEKAN", "Kupalar ve madalyaların sergilendiği oda."],
+         ["Ara Koridor", "İÇ MEKAN", "Odaları bağlayan taş koridor."],
+         ["Antrenman Bahçesi", "DIŞ MEKAN", "Saha kenarındaki açık bahçe."],
+         ["Naylon İp", "HAFİF", "Ekipman bağlamakta kullanılan ip."],
+         ["Cam Şişe", "NE HAFİF NE AĞIR", "Kutlama masasından alınmış cam şişe."],
+         ["Altın Kupa", "AĞIR", "Kaidesinden çıkarılmış ağır kupa."],
+         "Solak olan şüpheli saha kenarındaki açık bahçede naylon ipi topluyordu.", "Ela gözlü şüpheli odaları bağlayan taş koridorda cam şişe taşıyordu.", "Ceren Koç kupalar ve madalyaların sergilendiği odadaydı."],
+
+        ["Araştırma Merkezinde Gece", "Başuzman Kemalettin Taş, gece vardiyasında laboratuvar bölümünde ölü bulundu.",
+         ["Tuna Öz", "Kıdemli uzman; ortak proje hakkı istiyor.", "ERKEK • 1.81 • SOLAK • MAVİ GÖZLÜ • SARI SAÇLI"],
+         ["Kuzey Kaya", "Laboratuvar sorumlusu; numuneleri inceliyor.", "ERKEK • 1.76 • SAĞLAK • KAHVERENGİ GÖZLÜ • SİYAH SAÇLI"],
+         ["İlayda Bal", "Koordinatör; rapor dosyalarını hazırlıyor.", "KADIN • 1.65 • SAĞLAK • YEŞİL GÖZLÜ • KIZIL SAÇLI"],
+         ["Deney Salonu", "İÇ MEKAN", "Tezgahlar ve cihazların bulunduğu ana oda."],
+         ["Malzeme Deposu", "İÇ MEKAN", "Kutuların saklandığı arka depo."],
+         ["Yönetim Ofisi", "İÇ MEKAN", "Evrak ve masaların olduğu ofis."],
+         ["Damlalık Şişe", "HAFİF", "Dolaptan çıkarılmış küçük şişe."],
+         ["Çelik Makas", "NE HAFİF NE AĞIR", "Paket açmakta kullanılan makas."],
+         ["Granit Havan", "AĞIR", "Numune ezmekte kullanılan ağır taş havan."],
+         "Solak olan şüpheli kutuların saklandığı arka depoda damlalık şişeyi buldu.", "Kızıl saçlı şüpheli evrak ve masaların olduğu ofiste çelik makas kullanıyordu.", "Kuzey Kaya tezgahlar ve cihazların bulunduğu ana odadaydı."],
+
+        ["Eski Konakta Kesinti", "Koleksiyoner Turgut Demir, elektrik kesildiğinde üst katta ölü bulundu.",
+         ["Rüzgar Yılmaz", "Tamir ustası; lambaları kontrol etmeye gelmiş.", "ERKEK • 1.77 • SOLAK • ELA GÖZLÜ • KUMRAL SAÇLI"],
+         ["Melisa Koç", "Aile üyesi; satış kararına karşı çıkıyor.", "KADIN • 1.66 • SAĞLAK • YEŞİL GÖZLÜ • SİYAH SAÇLI"],
+         ["Ömer Acar", "Emlak danışmanı; satış belgelerini getirmiş.", "ERKEK • 1.80 • SAĞLAK • KAHVERENGİ GÖZLÜ • KOYU SAÇLI"],
+         ["Kitaplık Katı", "İÇ MEKAN", "Raflı ve masalı üst çalışma katı."],
+         ["Giriş Holü", "İÇ MEKAN", "Merdivenli geniş giriş holü."],
+         ["Üst Balkon", "DIŞ MEKAN", "Bahçeye bakan açık balkon."],
+         ["Perde İpi", "HAFİF", "Perdeleri toplayan ince ip."],
+         ["Mavi Vazo", "NE HAFİF NE AĞIR", "Balkon köşesindeki porselen vazo."],
+         ["Pirinç Lamba", "AĞIR", "Ağır tabanlı eski pirinç lamba."],
+         "Solak olan şüpheli merdivenli geniş giriş holünde perde ipini tutuyordu.", "Kahverengi gözlü şüpheli bahçeye bakan balkonda mavi vazoyu inceliyordu.", "Melisa Koç raflı ve masalı üst çalışma katındaydı."],
+
+        ["Tamir Garajında Gece", "Usta Sabri Öz, gece geç saatte garaj bölümünde ölü bulundu.",
+         ["Zehra Kaya", "Mekanik ustası; motor ayarlarını yapıyor.", "KADIN • 1.68 • SOLAK • YEŞİL GÖZLÜ • KIZIL SAÇLI"],
+         ["Alaz Bal", "Kalfa; uzun süredir ödenmeyen alacağını bekliyor.", "ERKEK • 1.79 • SAĞLAK • KAHVERENGİ GÖZLÜ • SİYAH SAÇLI"],
+         ["Damla Demir", "Müşteri; aracını teslim almak için gelmiş.", "KADIN • 1.64 • SAĞLAK • MAVİ GÖZLÜ • SARI SAÇLI"],
+         ["Ana Garaj", "İÇ MEKAN", "Lift ve tezgahların bulunduğu garaj."],
+         ["Dış Avlu", "DIŞ MEKAN", "Garaj önündeki taşlı açık alan."],
+         ["Parça Deposu", "İÇ MEKAN", "Yedek parçaların tutulduğu kapalı depo."],
+         ["İnce Tel", "HAFİF", "Sabitlemede kullanılan ince metal tel."],
+         ["Cam Şişe", "NE HAFİF NE AĞIR", "Yağ rafındaki cam şişe."],
+         ["Demir Çekiç", "AĞIR", "Kaporta işinde kullanılan ağır çekiç."],
+         "Solak olan şüpheli garaj önündeki taşlı açık alanda cam şişeyi inceledi.", "Sarı saçlı şüpheli yedek parçaların tutulduğu depoda ince tel sarıyordu.", "Alaz Bal lift ve tezgahların bulunduğu garajdaydı."]
+      ];
+      const m = bank[idx];
+      const sArr = [m[2], m[3], m[4]].map((s) => ({ name: s[0], short: s[0].split(" ")[0], icon: "🕵️", bio: s[1], traits: s[2] }));
+      const pArr = [m[5], m[6], m[7]].map((p) => ({ name: p[0], short: p[0].split(" ")[0], icon: "🏛️", tag: p[1], desc: p[2] }));
+      const wArr = [m[8], m[9], m[10]].map((w) => ({ name: w[0], short: w[0].split(" ").pop(), icon: "🔍", tag: w[1], desc: w[2] }));
+      const culprit = sArr[1].name;
+      return {
+        id: `m${n}`,
+        diff: "medium",
+        num: n,
+        title: m[0],
+        story: m[1],
+        suspects: sArr,
+        places: pArr,
+        weapons: wArr,
         clues: [
-          "Kızıl saçlı şüpheli meşe raflı üst kat odasında ağır şamdanı taşıyordu.",
-          "Ela gözlü şüpheli soğuk bodrum katında gümüş kabzalı hançeri inceliyordu.",
-          "Zehirli çay kütüphanede veya mahzende değildi.",
-          "Kurban taş şömineli büyük camlı salonda bulundu.",
-          "Solak olan şüpheli kış salonundan hiç ayrılmadı."
+          m[11],
+          m[12],
+          `${wArr[2].name} ne ${pArr[1].name} içinde ne de ${pArr[2].name} içinde bulundu.`,
+          `Kurban ${pArr[0].desc.toLowerCase().replace(/\.$/, "")} bölümünde bulundu.`,
+          m[13]
         ],
-        solution: { who: "Mertcan Şen", weapon: "Zehirli Çay", place: "Kış Salonu" },
-        hint: "İrem (kızıl saçlı) Kütüphane'de Şamdan ile; Hakan (ela gözlü) Mahzen'de Hançer ile. Mertcan Şen (solak) Kış Salonu'nda Zehirli Çay ile suçu işledi.",
-        confession: "Beni iflasa sürüklediği yetmezmiş gibi ailemin önünde alay etti. Kış salonundaki çayına o damlayı koydum."
-      },
-      {
-        id: "m2", diff: "medium", num: 2, title: "Heykeltraş Atölyesinde Sergi Gecesi",
-        story: "Büyük galeri açılışına saatler kala usta heykeltraş Rıza Bey atölyesinde ölü bulundu.",
-        suspects: [
-          { name: "Zeynep Bal", short: "Zeynep", icon: "👩🏼", bio: "Galeri küratörü; sergi kataloğunu ve fiyat listesini hazırladı.", traits: "KADIN • 1.69 • SAĞLAK • MAVİ GÖZLÜ • SARI SAÇLI" },
-          { name: "Tolga Aydın", short: "Tolga", icon: "👨🏻", bio: "Eski baş asistan; sergi davetiyesinden adı çıkarıldı.", traits: "ERKEK • 1.79 • SOLAK • KAHVERENGİ GÖZLÜ • SİYAH SAÇLI" },
-          { name: "Melis Kurt", short: "Melis", icon: "👩🏻‍🎨", bio: "Bronz döküm ustası; gece geç saatte kalıpları kontrol etti.", traits: "KADIN • 1.64 • SAĞLAK • YEŞİL GÖZLÜ • KESTANE SAÇLI" }
-        ],
-        places: [
-          { name: "Atölye", short: "Atölye", icon: "🗿", tag: "İÇ MEKAN", desc: "Kil, alçı ve döküm kalıplarının bulunduğu ana çalışma alanı." },
-          { name: "Teras", short: "Teras", icon: "🌤️", tag: "DIŞ MEKAN", desc: "Şehir ışıklarını gören açık taş teras." },
-          { name: "Galeri", short: "Galeri", icon: "🖼️", tag: "İÇ MEKAN", desc: "Spot ışıklarla aydınlatılmış beyaz duvarlı sergi salonu." }
-        ],
-        weapons: [
-          { name: "Keten İp", short: "İp", icon: "🪢", tag: "HAFİF", desc: "Heykel sandıklarını bağlamak için kullanılan kalın ip." },
-          { name: "Gümüş Makas", short: "Makas", icon: "✂️", tag: "NE HAFİF NE AĞIR", desc: "Kalıp kumaşlarını kesen uzun çelik makas." },
-          { name: "Seramik Vazo", short: "Vazo", icon: "🏺", tag: "AĞIR", desc: "Kaide üzerinde sergilenen ağır el yapımı vazo." }
-        ],
-        clues: [
-          "Solak olan şüpheli spot ışıklı beyaz sergi salonunda ağır vazoyu inceliyordu.",
-          "Sarı saçlı şüpheli açık taş terasta keten ip sarıyordu.",
-          "Gümüş makas terasta veya galeride değildi.",
-          "Kurban kil ve alçı kalıplarının bulunduğu ana çalışma alanında bulundu.",
-          "Yeşil gözlü şüpheli atölyede yalnızdı."
-        ],
-        solution: { who: "Melis Kurt", weapon: "Gümüş Makas", place: "Atölye" },
-        hint: "Tolga (solak) Galeri'de Seramik Vazo ile; Zeynep (sarı saçlı) Teras'ta Keten İp ile. Melis Kurt (yeşil gözlü) Atölye'de Gümüş Makas ile suçu işledi.",
-        confession: "İki yıl boyunca tüm heykelleri ben döktüm, sergiye kendi imzasını attı. Atölyede kendimi kaybettim."
-      },
-      ...Array.from({ length: 13 }, (_, idx) => {
-        const n = idx + 3;
-        const medBank = [
-          ["Hukuk Bürosunda Kayıp Dosya", "Kıdemli avukat Faruk Bey, kritik bir şirketin gizli dosyası kasadan kaybolduktan hemen sonra ölü bulundu.",
-           ["Emre Yalçın", "Stajyer avukat; gece geç saatte dava özetlerini yazıyordu.", "ERKEK • 1.77 • SOLAK • MAVİ GÖZLÜ • KUMRAL SAÇLI"],
-           ["Gökçe Demir", "Ortak avukat; vekalet paylaşımı yüzünden tartışmalı.", "KADIN • 1.68 • SAĞLAK • YEŞİL GÖZLÜ • SİYAH SAÇLI"],
-           ["Barış Koç", "Arşiv şefi; eski klasörleri raflara yerleştiriyor.", "ERKEK • 1.80 • SAĞLAK • KAHVERENGİ GÖZLÜ • KOYU SAÇLI"],
-           ["Ofis", "İÇ MEKAN", "Deri koltuklu ve şifreli kasalı özel çalışma odası."],
-           ["Arşiv", "İÇ MEKAN", "Tavana uzanan dosya raflarıyla dolu dar oda."],
-           ["Koridor", "İÇ MEKAN", "Mermer zeminli uzun ara geçiş koridoru."],
-           ["Zehir Şişesi", "HAFİF", "Su sürahisinin yanına bırakılmış küçük damlalık."],
-           ["Çelik Bıçak", "NE HAFİF NE AĞIR", "Mutfak çekmecesinden alınmış keskin bıçak."],
-           ["Döküm Saat", "AĞIR", "Masa üstündeki pirinç kaplama ağır masa saati."],
-           "Solak olan şüpheli mermer zeminli koridorda zehir şişesini buldu.", "Kahverengi gözlü şüpheli dosya raflarının arasında çelik bıçakla görüldü.", "Gökçe Demir şifreli kasalı özel çalışma odasındaydı."],
+        solution: { who: culprit, weapon: wArr[2].name, place: pArr[0].name },
+        hint: `${wArr[2].name} yalnızca ${pArr[0].name} bölümündeydi ve orada bulunan kişi ${culprit}.`,
+        confession: `Bütün emeğimi hiçe sayıp beni köşeye sıkıştırdı. ${pArr[0].name} bölümünde yüzleştiğimizde kontrolümü kaybettim.`
+      };
+    });
 
-          ["Müze Açılışı Öncesi", "Müze müdürü Orhan Bey, özel koleksiyon gecesinde davet başlamadan hemen önce ölü bulundu.",
-           ["Pınar Sarı", "Baş restoratör; antik eserlerin bakımından sorumlu.", "KADIN • 1.65 • SOLAK • ELA GÖZLÜ • SARI SAÇLI"],
-           ["Kerem Taş", "Güvenlik şefi; gece devriye kayıtlarını tutuyor.", "ERKEK • 1.84 • SAĞLAK • SİYAH GÖZLÜ • SİYAH SAÇLI"],
-           ["Defne Öz", "Sergi koordinatörü; açılış ikramlarını düzenliyor.", "KADIN • 1.70 • SAĞLAK • YEŞİL GÖZLÜ • KIZIL SAÇLI"],
-           ["Müze Holü", "İÇ MEKAN", "Mermer sütunlu ana sergi giriş salonu."],
-           ["Depo", "İÇ MEKAN", "Ahşap eser sandıklarının açıldığı arka depo."],
-           ["Avlu", "DIŞ MEKAN", "Taş döşeli, fıskiyeli açık iç avlu."],
-           ["Kadife Kordon", "HAFİF", "Eser kaidelerini çevreleyen kırmızı ayırıcı halat."],
-           ["Cam Şişe", "NE HAFİF NE AĞIR", "Açılış ikramından kalan ağır kristal şişe."],
-           ["Pirinç Heykel", "AĞIR", "Kaidesinden sökülmüş küçük ama çok ağır döküm heykel."],
-           "Solak olan şüpheli fıskiyeli açık iç avluda kadife kordonu bağlıyordu.", "Kızıl saçlı şüpheli ahşap eser sandıklarının arasında cam şişe taşıyordu.", "Kerem Taş mermer sütunlu ana sergi giriş salonundaydı."],
-
-          ["Çiftlik Evinde Akşam Yemeği", "Çiftlik sahibi Kemal Bey, hasat yemeğinden sonra odasına çekilmeden önce hayatını kaybetti.",
-           ["Umut Kaya", "Çiftlik kâhyası; arazi ve çalışan hesaplarını yönetiyor.", "ERKEK • 1.78 • SOLAK • KAHVERENGİ GÖZLÜ • KUMRAL SAÇLI"],
-           ["Selin Arslan", "Mutfak şefi; akşam yemeği menüsünü bizzat hazırladı.", "KADIN • 1.64 • SAĞLAK • YEŞİL GÖZLÜ • SİYAH SAÇLI"],
-           ["Cenk Yılmaz", "Kiler sorumlusu; kışlık erzakları düzenliyor.", "ERKEK • 1.75 • SAĞLAK • MAVİ GÖZLÜ • SARI SAÇLI"],
-           ["Yemek Odası", "İÇ MEKAN", "Uzun ceviz masalı ve şamdanlı ana yemek salonu."],
-           ["Bahçe", "DIŞ MEKAN", "Meyve ağaçlarının sıralandığı karanlık arka bahçe."],
-           ["Kiler", "İÇ MEKAN", "Reçel kavanozları ve çuvalların durduğu serin oda."],
-           ["Dikiş İğnesi", "HAFİF", "Gümüş kutudan alınmış uzun çelik iğne."],
-           ["Demir Maşa", "NE HAFİF NE AĞIR", "Ocak başından alınmış uzun ateş maşası."],
-           ["Cam Sürahi", "AĞIR", "Kalın tabanlı kristal su sürahisi."],
-           "Solak olan şüpheli meyve ağaçlarının olduğu karanlık bahçede dikiş iğnesini buldu.", "Sarı saçlı şüpheli reçel kavanozlarının bulunduğu serin odada demir maşa tutuyordu.", "Selin Arslan uzun ceviz masalı ana yemek salonundaydı."],
-
-          ["Gözlemevi Kulesinde Karanlık", "Astronom Prof. Nejat Bey, gece gökyüzü taraması sırasında kulede ölü bulundu.",
-           ["Aylin Bulut", "Gece gözlemcisi; yıldız haritalarını kayda geçiriyor.", "KADIN • 1.67 • SOLAK • YEŞİL GÖZLÜ • KESTANE SAÇLI"],
-           ["Ege Acar", "Veri analisti; yeni keşfedilen kuyruklu yıldızın hesaplarını yaptı.", "ERKEK • 1.81 • SAĞLAK • KAHVERENGİ GÖZLÜ • SİYAH SAÇLI"],
-           ["Deniz Korkmaz", "Elektrik teknisyeni; kubbe motorlarını kontrol ediyor.", "ERKEK • 1.74 • SAĞLAK • ELA GÖZLÜ • KUMRAL SAÇLI"],
-           ["Kule", "İÇ / DÖNER KUBBE", "Dev teleskobun gökyüzüne açıldığı en üst kat."],
-           ["Giriş", "İÇ MEKAN", "Demir kapılı zemin kat nöbet odası."],
-           ["Teras", "DIŞ MEKAN", "Dürbünlerin kurulu olduğu açık gözlem platformu."],
-           ["Zehir Şişesi", "HAFİF", "Kimya dolabından alınmış küçük cam şişe."],
-           ["Deri Kemer", "NE HAFİF NE AĞIR", "Kalın tokalı iş kemeri."],
-           ["Demir Anahtar", "AĞIR", "Kule kapağını kilitleyen dev döküm anahtar."],
-           "Solak olan şüpheli demir kapılı zemin kat odasında deri kemer buldu.", "Ela gözlü şüpheli açık gözlem platformunda zehir şişesini inceledi.", "Ege Acar dev teleskobun bulunduğu en üst kattaydı."],
-
-          ["Butik Otelde Gece Yarısı", "Otel müdürü Vedat Bey, gece resepsiyon vardiyası değişirken lobide ölü bulundu.",
-           ["Bahar Tunç", "Kat şefi; tüm süitlerin anahtar kartlarını yönetiyor.", "KADIN • 1.63 • SOLAK • MAVİ GÖZLÜ • SARI SAÇLI"],
-           ["Sibel Ersoy", "Baş muhasebeci; kasa defterlerindeki açığı inceliyor.", "KADIN • 1.69 • SAĞLAK • KAHVERENGİ GÖZLÜ • SİYAH SAÇLI"],
-           ["Yiğit Karaman", "Gece konuğu; valizleriyle erken çıkış yapmak istiyor.", "ERKEK • 1.79 • SAĞLAK • ELA GÖZLÜ • KUMRAL SAÇLI"],
-           ["Lobi", "İÇ MEKAN", "Kadife koltuklu ve pirinç resepsiyon bankolu giriş salonu."],
-           ["Süit", "İÇ MEKAN", "Üst kattaki geniş yataklı özel misafir odası."],
-           ["Balkon", "DIŞ MEKAN", "Caddeye bakan ferforje korkuluklu balkon."],
-           ["Uyku Damlası", "HAFİF", "İlk yardım dolabındaki küçük cam damlalık."],
-           ["Mutfak Bıçağı", "NE HAFİF NE AĞIR", "Servis tepsisinden alınmış keskin bıçak."],
-           ["Mermer Küllük", "AĞIR", "Sehpa üzerindeki ağır blok yeşil mermer küllük."],
-           "Solak olan şüpheli geniş yataklı üst kat odasında uyku damlasını buldu.", "Ela gözlü şüpheli ferforje korkuluklu balkonda mutfak bıçağı taşıyordu.", "Sibel Ersoy pirinç resepsiyon bankolu giriş salonundaydı."],
-
-          ["Bağ Evi Mutfağında Hasat", "Şarap üreticisi Haldun Bey, bağ bozumu gecesi taş mutfakta hayatını kaybetti.",
-           ["Alperen Deniz", "Bağ kahyası; meşe fıçıların bakımını yapıyor.", "ERKEK • 1.82 • SOLAK • KAHVERENGİ GÖZLÜ • SİYAH SAÇLI"],
-           ["Selim Aydın", "Baş şarap ustası; özel rekolte tadımını yönetiyor.", "ERKEK • 1.76 • SAĞLAK • YEŞİL GÖZLÜ • KUMRAL SAÇLI"],
-           ["Mertcan Kılıç", "Nakliye sorumlusu; sevkiyat irsaliyelerini getirmiş.", "ERKEK • 1.74 • SAĞLAK • MAVİ GÖZLÜ • SARI SAÇLI"],
-           ["Mutfak", "İÇ MEKAN", "Taş fırınlı ve bakır tencereli geniş ana mutfak."],
-           ["Kiler", "İÇ MEKAN", "Şişe rafları ve baharat çuvallarının olduğu oda."],
-           ["Bahçe", "DIŞ MEKAN", "Üzüm asmalarının sardığı taş avlulu bahçe."],
-           ["Palamar Halatı", "HAFİF", "Kasa bağlamakta kullanılan kendir halat."],
-           ["Asit Şişesi", "NE HAFİF NE AĞIR", "Temizlik dolabındaki cam şişe."],
-           ["Bakır Tava", "AĞIR", "Ocak üstünde asılı ağır dövme bakır tava."],
-           "Solak olan şüpheli üzüm asmalarının altındaki bahçede palamar halatı topluyordu.", "Sarı saçlı şüpheli şişe raflarının bulunduğu odada asit şişesini inceledi.", "Selim Aydın taş fırınlı geniş ana mutfaktaydı."],
-
-          ["Boğaz Yalısında Vasiyet", "Emekli yargıç Adnan Bey, akşam yemeğinden sonra yalısının salonunda ölü bulundu.",
-           ["Cahit Demir", "Eski meslektaş; yıllar önceki bir dava dosyası yüzünden gelmiş.", "ERKEK • 1.72 • SOLAK • ELA GÖZLÜ • KIR SAÇLI"],
-           ["Kaan Demir", "Yalı kahyası; akşam içecek servisini bizzat yaptı.", "ERKEK • 1.78 • SAĞLAK • KAHVERENGİ GÖZLÜ • SİYAH SAÇLI"],
-           ["Tarık Demir", "Yeğen; borçları yüzünden miras payını öğrenmek istiyor.", "ERKEK • 1.80 • SAĞLAK • MAVİ GÖZLÜ • KUMRAL SAÇLI"],
-           ["Salon", "İÇ MEKAN", "Boğaz dalgalarını gören avizeli büyük misafir salonu."],
-           ["Çalışma", "İÇ MEKAN", "Hukuk kitapları ve çelik kasanın bulunduğu oda."],
-           ["Veranda", "DIŞ MEKAN", "Deniz rüzgarının estiği camlı rıhtım verandası."],
-           ["Metal Mühür", "HAFİF", "Zarf mühürlemekte kullanılan pirinç damga."],
-           ["Meyve Bıçağı", "NE HAFİF NE AĞIR", "Gümüş meyve tabağının yanındaki sivri bıçak."],
-           ["Kristal Kadeh", "AĞIR", "Kalın kesme kristal tabanlı ağır kadeh."],
-           "Solak olan şüpheli hukuk kitaplarının bulunduğu odada metal mührü inceliyordu.", "Mavi gözlü şüpheli rıhtım verandasında meyve bıçağı tutuyordu.", "Kaan Demir avizeli büyük misafir salonundaydı."],
-
-          ["Spor Kulübünde Kupa Gecesi", "Kulüp başkanı Mithat Bey, şampiyonluk kutlaması gecesinde kupa odasında ölü bulundu.",
-           ["Sude Kaya", "Takım kaptanı; kesilen primler nedeniyle yönetimle tartıştı.", "KADIN • 1.73 • SOLAK • YEŞİL GÖZLÜ • KUMRAL SAÇLI"],
-           ["Ceren Bal", "Yönetim kurulu üyesi; kulüp hesaplarını denetliyor.", "KADIN • 1.67 • SAĞLAK • KAHVERENGİ GÖZLÜ • SİYAH SAÇLI"],
-           ["Emirhan Öz", "Malzeme şefi; gece geç saatte soyunma odalarını kilitledi.", "ERKEK • 1.79 • SAĞLAK • ELA GÖZLÜ • KOYU SAÇLI"],
-           ["Kupa Odası", "İÇ MEKAN", "Cam vitrinlerde şampiyonluk kupalarının sergilendiği oda."],
-           ["Koridor", "İÇ MEKAN", "Soyunma odalarına açılan uzun taş koridor."],
-           ["Bahçe", "DIŞ MEKAN", "Işıklandırılmış antrenman sahasına bakan bahçe."],
-           ["File İpi", "HAFİF", "Kale ağlarını bağlamakta kullanılan naylon ip."],
-           ["Cam Şişe", "NE HAFİF NE AĞIR", "Kutlama masasından alınmış ağır cam şişe."],
-           ["Altın Kupa", "AĞIR", "Mermer kaideli ağır şampiyonluk kupası."],
-           "Solak olan şüpheli ışıklandırılmış sahaya bakan bahçede file ipi topluyordu.", "Ela gözlü şüpheli uzun taş koridorda cam şişe taşıyordu.", "Ceren Bal şampiyonluk kupalarının sergilendiği odadaydı."],
-
-          ["Kimya Laboratuvarında Formül", "Başkimyager Kemalettin Bey, yeni patent formülünü kasaya koymadan önce laboratuvarda ölü bulundu.",
-           ["Tuna Yılmaz", "Kıdemli kimyager; formül ortaklığı sözleşmesini bekliyor.", "ERKEK • 1.81 • SOLAK • MAVİ GÖZLÜ • SARI SAÇLI"],
-           ["Kuzey Acar", "Baş laborant; gece boyunca numune analizlerini yürüttü.", "ERKEK • 1.76 • SAĞLAK • KAHVERENGİ GÖZLÜ • SİYAH SAÇLI"],
-           ["İlayda Koç", "Proje yöneticisi; bakanlık onay belgelerini hazırlıyor.", "KADIN • 1.65 • SAĞLAK • YEŞİL GÖZLÜ • KIZIL SAÇLI"],
-           ["Laboratuvar", "İÇ MEKAN", "Cam deney tüpleri ve mikroskopların bulunduğu ana salon."],
-           ["Depo", "İÇ MEKAN", "Kimyasal varillerin saklandığı havalandırmalı depo."],
-           ["Ofis", "İÇ MEKAN", "Bilgisayar ve patent dosyalarının durduğu camlı ofis."],
-           ["Zehir Şişesi", "HAFİF", "Kilitli dolaptan çıkarılmış küçük cam şişe."],
-           ["Çelik Makas", "NE HAFİF NE AĞIR", "Ambalaj açmakta kullanılan keskin makas."],
-           ["Taş Havan", "AĞIR", "Numune ezmekte kullanılan ağır granit havan."],
-           "Solak olan şüpheli kimyasal varillerin olduğu depoda zehir şişesini buldu.", "Kızıl saçlı şüpheli camlı ofiste çelik makas kullanıyordu.", "Kuzey Acar mikroskopların bulunduğu ana salondaydı."],
-
-          ["Eski Köşkte Elektrik Kesintisi", "Koleksiyoner Turgut Bey, fırtınada elektrikler kesildiğinde kütüphane katında ölü bulundu.",
-           ["Rüzgar Tekin", "Antika restoratörü; pirinç lambaları onarmaya gelmiş.", "ERKEK • 1.77 • SOLAK • ELA GÖZLÜ • KUMRAL SAÇLI"],
-           ["Melisa Kara", "Aile üyesi; köşkün satış kararına şiddetle karşı çıkıyor.", "KADIN • 1.66 • SAĞLAK • YEŞİL GÖZLÜ • SİYAH SAÇLI"],
-           ["Ömer Faruk", "Emlak danışmanı; satış sözleşmesini imzalatmaya gelmiş.", "ERKEK • 1.80 • SAĞLAK • KAHVERENGİ GÖZLÜ • KOYU SAÇLI"],
-           ["Kütüphane", "İÇ MEKAN", "Tavana kadar uzanan ceviz kitaplıklı çalışma odası."],
-           ["Hol", "İÇ MEKAN", "Geniş merdivenli ve aynalı giriş holü."],
-           ["Balkon", "DIŞ MEKAN", "Bahçeye bakan taş korkuluklu üst balkon."],
-           ["Perde Kordonu", "HAFİF", "Kadife perdeleri toplayan kalın püsküllü kordon."],
-           ["Porselen Vazo", "NE HAFİF NE AĞIR", "Balkon köşesindeki mavi desenli vazo."],
-           ["Pirinç Lamba", "AĞIR", "Ağır döküm tabanlı antika gaz lambası."],
-           "Solak olan şüpheli aynalı giriş holünde perde kordonunu tutuyordu.", "Kahverengi gözlü şüpheli taş korkuluklu balkonda porselen vazoyu inceliyordu.", "Melisa Kara ceviz kitaplıklı çalışma odasındaydı."],
-
-          ["Garajda Gece Vardiyası", "Klasik otomobil ustası Sabri Bey, nadir bir spor aracın motor ayarını yaparken garajda ölü bulundu.",
-           ["Zehra Polat", "Motor uzmanı; yarış aracının ayarlarını kontrol ediyor.", "KADIN • 1.68 • SOLAK • YEŞİL GÖZLÜ • KIZIL SAÇLI"],
-           ["Alaz Yıldız", "Baş kalfa; aylardır emeğinin karşılığını alamıyor.", "ERKEK • 1.79 • SAĞLAK • KAHVERENGİ GÖZLÜ • SİYAH SAÇLI"],
-           ["Damla Kurt", "Araç sahibi; gece yarısı teslimat için garaja gelmiş.", "KADIN • 1.64 • SAĞLAK • MAVİ GÖZLÜ • SARI SAÇLI"],
-           ["Garaj", "İÇ MEKAN", "Hidrolik lift ve takım tezgahlarının bulunduğu ana atölye."],
-           ["Bahçe", "DIŞ MEKAN", "Yedek lastiklerin dizildiği taşlı açık avlu."],
-           ["Depo", "İÇ MEKAN", "Orijinal motor parçalarının saklandığı kilitli depo."],
-           ["Çelik Tel", "HAFİF", "Parça sabitlemekte kullanılan ince çelik tel."],
-           ["Solvent Şişesi", "NE HAFİF NE AĞIR", "Boya temizliğinde kullanılan cam şişe."],
-           ["Demir Çekiç", "AĞIR", "Kaporta düzeltmede kullanılan ağır çelik çekiç."],
-           "Solak olan şüpheli taşlı açık avluda solvent şişesini inceliyordu.", "Sarı saçlı şüpheli kilitli yedek parça deposunda çelik tel sarıyordu.", "Alaz Yıldız hidrolik liftin bulunduğu ana atölyedeydi."]
-        ];
-        const m = medBank[idx];
-        const sArr = [m[2], m[3], m[4]].map((s) => ({ name: s[0], short: s[0].split(" ")[0], icon: "🕵️", bio: s[1], traits: s[2] }));
-        const pArr = [m[5], m[6], m[7]].map((p) => ({ name: p[0], short: p[0].split(" ")[0], icon: "🏛️", tag: p[1], desc: p[2] }));
-        const wArr = [m[8], m[9], m[10]].map((w) => ({ name: w[0], short: w[0].split(" ").pop(), icon: "🔍", tag: w[1], desc: w[2] }));
-        const culprit = sArr[1].name;
-        return {
-          id: `m${n}`,
-          diff: "medium",
-          num: n,
-          title: m[0],
-          story: m[1],
-          suspects: sArr,
-          places: pArr,
-          weapons: wArr,
-          clues: [
-            m[11],
-            m[12],
-            `${wArr[2].name} ne ${pArr[1].name} içinde ne de ${pArr[2].name} içinde bulundu.`,
-            `Kurban ${pArr[0].desc.toLowerCase().replace(/\.$/, "")} bölümünde bulundu.`,
-            m[13]
-          ],
-          solution: { who: culprit, weapon: wArr[2].name, place: pArr[0].name },
-          hint: `${wArr[2].name} yalnızca ${pArr[0].name} bölümündeydi ve orada bulunan kişi ${culprit}.`,
-          confession: `Bütün emeğimi hiçe sayıp beni köşeye sıkıştırdı. ${pArr[0].name} bölümünde yüzleştiğimizde kontrolümü kaybettim.`
-        };
-      })
-    ];
-
-    // 20 ZOR VAKA (Kitap formatında tam profiller + 5 maddeli tam tablo ipuçları)
+    // Özgün Türkçe karakterler ve senaryolarla 20 Zor Vaka
     const HARD_CASES = Array.from({ length: 20 }, (_, idx) => {
       const n = idx + 1;
-      const hardScenarios = [
-        ["Gece Yarısı Radyo Yayını", "Gece kuşağı yapımcısı Yiğit Karaman, canlı yayın bittikten hemen sonra radyo binasında ölü bulundu. Saat kayıtları birbiriyle çelişiyor.",
-         ["Alperen Deniz", "Ses teknisyeni; 23:40'ta yayın masasından ayrıldığını iddia ediyor.", "ERKEK • 1.80 • SOLAK • KAHVERENGİ GÖZLÜ • SİYAH SAÇLI"],
-         ["Sibel Ersoy", "Ortak yapımcı; programın tüm telif haklarını devretmeye zorlandı.", "KADIN • 1.67 • SAĞLAK • YEŞİL GÖZLÜ • KIZIL SAÇLI"],
-         ["Selim Aydın", "Konuk yazar; gece geç saatte arşiv odasında kitaplarını topluyordu.", "ERKEK • 1.75 • SAĞLAK • ELA GÖZLÜ • KUMRAL SAÇLI"],
-         ["Mahzen", "İÇ MEKAN", "Ana güç kabloları ve yedek jeneratörün bulunduğu ses yalıtımlı bodrum."],
-         ["Kış Salonu", "İÇ MEKAN", "Konukların ağırlandığı cam tavanlı dinlenme bölümü."],
-         ["Kütüphane", "İÇ MEKAN", "Plak ve eski yayın bantlarının saklandığı ahşap raflı oda."],
-         ["Kablo İpi", "HAFİF", "Mikrofon hatlarını bağlamakta kullanılan örgülü sert ip."],
-         ["Süs Hançeri", "NE HAFİF NE AĞIR", "Duvar panosundan alınmış oymalı gümüş hançer."],
-         ["Zehirli Termos", "AĞIR", "Çelik gövdeli ağır termosun içindeki zehirli bitki çayı."],
-         "Solak olan şüpheli cam tavanlı dinlenme bölümünde süs hançerini inceliyordu.", "Ela gözlü şüpheli plak ve yayın bantlarının bulunduğu odada zehirli termosun yanındaydı.", "Kızıl saçlı şüpheli jeneratörün bulunduğu ses yalıtımlı bodruma inen tek kişiydi."],
+      const hardBank = [
+        ["Gece Yayınında Çelişki", "Radyo yapımcısı Yiğit Koç, gece yayını bittikten sonra binada ölü bulundu. Saatler birbiriyle örtüşmüyor.",
+         ["Alperen Acar", "Ses teknisyeni; gece yarısından önce ayrıldığını söylüyor.", "ERKEK • 1.80 • SOLAK • KAHVERENGİ GÖZLÜ • SİYAH SAÇLI"],
+         ["Sibel Bal", "Program müdürü; yayın hakkı tartışmasının merkezinde.", "KADIN • 1.67 • SAĞLAK • YEŞİL GÖZLÜ • KIZIL SAÇLI"],
+         ["Selim Demir", "Konuk yazar; gece geç saatte arşivdeydi.", "ERKEK • 1.75 • SAĞLAK • ELA GÖZLÜ • KUMRAL SAÇLI"],
+         ["Bodrum Kat", "İÇ MEKAN", "Kablolar ve cihazların bulunduğu alt bölüm."],
+         ["Camlı Salon", "İÇ MEKAN", "Konukların beklediği cam tavanlı salon."],
+         ["Bant Arşivi", "İÇ MEKAN", "Kayıtların saklandığı ahşap raflı oda."],
+         ["Örgülü İp", "HAFİF", "Bağlantılarda kullanılan sert ip."],
+         ["Süs Bıçağı", "NE HAFİF NE AĞIR", "Duvar rafından alınmış metal bıçak."],
+         ["Ağır Termos", "AĞIR", "Çelik gövdeli ağır termos."],
+         "Solak olan şüpheli cam tavanlı salonda süs bıçağını inceliyordu.", "Ela gözlü şüpheli kayıtların saklandığı odada ağır termosun yanındaydı.", "Kızıl saçlı şüpheli kabloların bulunduğu alt bölüme inen tek kişiydi."],
 
-        ["Kimya Enstitüsünde İki Saat", "Başkimyager Selim Aydın'ın kol saati 01:40'ta kırılmış ama kamera kayıtları gece yarısı sonrası başka bir tabloyu gösteriyor.",
-         ["Tolga Aydın", "Araştırmacı; gece nöbet defterine yanlış saat yazmış.", "ERKEK • 1.78 • SOLAK • MAVİ GÖZLÜ • SARI SAÇLI"],
-         ["Mertcan Kılıç", "Baş asistan; yıllardır yaptığı deneylerin raporları elinden alındı.", "ERKEK • 1.82 • SAĞLAK • KAHVERENGİ GÖZLÜ • SİYAH SAÇLI"],
-         ["Zeynep Bal", "Dış denetçi; güvenlik sertifikalarını kontrol ediyor.", "KADIN • 1.65 • SAĞLAK • YEŞİL GÖZLÜ • KESTANE SAÇLI"],
-         ["Galeri", "İÇ MEKAN", "Buluş ödüllerinin ve cam maketlerin sergilendiği üst galeri."],
-         ["Atölye", "İÇ MEKAN", "Basınç vanalarının bulunduğu mekanik bakım odası."],
-         ["Teras", "DIŞ MEKAN", "Havalandırma bacalarının yer aldığı çatı terası."],
-         ["Gümüş Makas", "HAFİF", "Filtre kağıtlarını kesen keskin laboratuvar makası."],
-         ["Cam Vazo", "NE HAFİF NE AĞIR", "Toplantı masasından alınmış kalın cam vazo."],
-         ["Pirinç Şamdan", "AĞIR", "Eski rektörlük odasından kalma ağır döküm şamdan."],
-         "Solak olan şüpheli basınç vanalarının bulunduğu odada cam vazoyu inceliyordu.", "Yeşil gözlü şüpheli havalandırma bacalarının yer aldığı çatı terasında gümüş makas taşıyordu.", "Tolga Aydın ve Zeynep Bal gece boyunca cam maketlerin sergilendiği üst galeriye hiç girmedi."],
+        ["Enstitüde Gece Kaydı", "Başuzman Selim Kaya'nın kol saati gece yarısı kırılmış ama kayıtlar farklı bir zamanı gösteriyor.",
+         ["Tolga Öz", "Araştırmacı; nöbet defterine erken saat yazmış.", "ERKEK • 1.78 • SOLAK • MAVİ GÖZLÜ • SARI SAÇLI"],
+         ["Mertcan Yıldız", "Baş asistan; araştırma notları elinden alındı.", "ERKEK • 1.82 • SAĞLAK • KAHVERENGİ GÖZLÜ • SİYAH SAÇLI"],
+         ["Zeynep Tekin", "Denetçi; güvenlik kayıtlarını inceliyor.", "KADIN • 1.65 • SAĞLAK • YEŞİL GÖZLÜ • KESTANE SAÇLI"],
+         ["Üst Galeri", "İÇ MEKAN", "Modellerin sergilendiği üst kat salonu."],
+         ["Bakım Odası", "İÇ MEKAN", "Vanalar ve aletlerin bulunduğu oda."],
+         ["Çatı Terası", "DIŞ MEKAN", "Havalandırma bacalarının olduğu teras."],
+         ["İnce Makas", "HAFİF", "Kağıt kesmede kullanılan makas."],
+         ["Cam Vazo", "NE HAFİF NE AĞIR", "Masadan alınmış kalın cam vazo."],
+         ["Döküm Şamdan", "AĞIR", "Eski odadan kalma ağır şamdan."],
+         "Solak olan şüpheli vanalar ve aletlerin bulunduğu odada cam vazoyu inceledi.", "Yeşil gözlü şüpheli havalandırma bacalarının olduğu terasta ince makas taşıyordu.", "Tolga Öz ve Zeynep Tekin gece boyunca modellerin sergilendiği üst kat salonuna hiç girmedi."],
 
-        ["Aynadaki Ters Vasiyet", "Koleksiyoner Cahit Demir'in kasasından borç senetleri kaybolduktan sonra yalının üst katında acı bir olay yaşandı.",
-         ["Gökçe Demir", "Aile avukatı; yeni vasiyet taslağını kasaya kilitlemişti.", "KADIN • 1.69 • SOLAK • ELA GÖZLÜ • SİYAH SAÇLI"],
-         ["Tarık Demir", "Yeğen; senetleri icraya verilirse tüm servetini kaybedecek.", "ERKEK • 1.81 • SAĞLAK • KAHVERENGİ GÖZLÜ • KUMRAL SAÇLI"],
-         ["Emre Yalçın", "Mali müşavir; gece boyunca vergi defterlerini inceliyordu.", "ERKEK • 1.74 • SAĞLAK • MAVİ GÖZLÜ • SARI SAÇLI"],
-         ["Koridor", "İÇ MEKAN", "Boy aynalarıyla kaplı loş üst kat geçiş koridoru."],
-         ["Ofis", "İÇ MEKAN", "Şifreli duvar kasasının bulunduğu çalışma odası."],
-         ["Arşiv", "İÇ MEKAN", "Eski tapu ve senet sandıklarının tutulduğu oda."],
-         ["Zehir Şişesi", "HAFİF", "Ceket cebinde taşınabilen küçük cam damlalık."],
-         ["Masa Bıçağı", "NE HAFİF NE AĞIR", "Zarf ve kağıt kesiminde kullanılan sivri bıçak."],
-         ["Döküm Saat", "AĞIR", "Şömine rafındaki ağır bronz masa saati."],
-         "Solak olan şüpheli şifreli duvar kasasının bulunduğu odada masa bıçağını tutuyordu.", "Sarı saçlı şüpheli tapu sandıklarının olduğu odada ağır bronz masa saatinin yanındaydı.", "Gökçe Demir ve Emre Yalçın boy aynalarıyla kaplı loş geçiş koridoruna hiç girmedi."]
+        ["Vasiyet Defterinde Sır", "Koleksiyoner Cahit Yılmaz'ın kasasından evrak alındıktan sonra üst katta olay yaşandı.",
+         ["Gökçe Arslan", "Hukuk müşaviri; vasiyet taslağını hazırladı.", "KADIN • 1.69 • SOLAK • ELA GÖZLÜ • SİYAH SAÇLI"],
+         ["Tarık Korkmaz", "Yeğen; borçları yüzünden miras endişesinde.", "ERKEK • 1.81 • SAĞLAK • KAHVERENGİ GÖZLÜ • KUMRAL SAÇLI"],
+         ["Emre Bulut", "Mali danışman; gece hesapları inceledi.", "ERKEK • 1.74 • SAĞLAK • MAVİ GÖZLÜ • SARI SAÇLI"],
+         ["Ayna Koridoru", "İÇ MEKAN", "Aynalı uzun geçiş koridoru."],
+         ["Kasa Odası", "İÇ MEKAN", "Duvar kasasının bulunduğu çalışma odası."],
+         ["Evrak Odası", "İÇ MEKAN", "Eski sandıkların bulunduğu oda."],
+         ["Cam Şişe", "HAFİF", "Cepte taşınabilen küçük şişe."],
+         ["Zarf Bıçağı", "NE HAFİF NE AĞIR", "Masa üstündeki sivri uçlu bıçak."],
+         ["Bronz Saat", "AĞIR", "Raftaki ağır metal masa saati."],
+         "Solak olan şüpheli duvar kasasının bulunduğu odada zarf bıçağını tutuyordu.", "Sarı saçlı şüpheli eski sandıkların bulunduğu odada ağır metal masa saatinin yanındaydı.", "Gökçe Arslan ve Emre Bulut aynalı uzun geçiş koridoruna hiç girmedi."]
       ];
-
-      const sc = hardScenarios[idx % hardScenarios.length];
+      const sc = hardBank[idx % hardBank.length];
       const sArr = [sc[2], sc[3], sc[4]].map((s) => ({ name: s[0], short: s[0].split(" ")[0], icon: "🕵️", bio: s[1], traits: s[2] }));
       const pArr = [sc[5], sc[6], sc[7]].map((p) => ({ name: p[0], short: p[0].split(" ")[0], icon: "🏛️", tag: p[1], desc: p[2] }));
       const wArr = [sc[8], sc[9], sc[10]].map((w) => ({ name: w[0], short: w[0].split(" ").pop(), icon: "🔍", tag: w[1], desc: w[2] }));
       const culprit = sArr[1].name;
-      const caseTitle = idx < 3 ? sc[0] : `${sc[0]} (Dosya #${n})`;
+      const titleText = idx < 3 ? sc[0] : `${sc[0]} (Vaka #${n})`;
 
       return {
         id: `h${n}`,
         diff: "hard",
         num: n,
-        title: caseTitle,
+        title: titleText,
         story: sc[1],
         suspects: sArr,
         places: pArr,
@@ -1462,12 +1413,12 @@
         ],
         solution: { who: culprit, weapon: wArr[0].name, place: pArr[0].name },
         hint: `${wArr[0].name} yalnızca ${pArr[0].name} bölümündeydi ve oraya giren tek kişi ${culprit}.`,
-        confession: `Kusursuz bir zamanlama kurduğumu sanıyordum ama fiziksel ipuçları ve mekan detayları her şeyi ele verdi. ${pArr[0].name} bölümünde suçu ben işledim.`
+        confession: `Zamanlamayı kusursuz ayarladığımı sandım ama ipuçları her şeyi açığa çıkardı. ${pArr[0].name} bölümünde suçu ben işledim.`
       };
     });
 
     const ALL_CASES = [...EASY_CASES, ...MEDIUM_CASES, ...HARD_CASES];
-    const STORAGE_KEY = "karanlik_dosya_murdoku_v7";
+    const STORAGE_KEY = "karanlik_dosya_murdoku_v8";
 
     function loadDB() {
       try {
@@ -1751,7 +1702,6 @@
       const selWeapon = document.getElementById("selWeapon");
       const selPlace = document.getElementById("selPlace");
 
-      // Başlangıçta boş seçenek ("— Seçiniz —"), basınca şıklar çıkar
       selWho.innerHTML =
         `<option value="" selected disabled>— Şüpheli seçiniz —</option>` +
         c.suspects.map((s) => `<option value="${s.name}">${s.icon} ${s.name}</option>`).join("");
@@ -1781,7 +1731,7 @@
       resBox.className = "result-banner win";
       resBox.innerHTML = `
         <strong>🎉 VAKA ÇÖZÜLDÜ VE ARŞİVE KAYDEDİLDİ!</strong><br />
-        Mükemmel çıkarım! <strong>${c.solution.who}</strong>, <strong>${c.solution.place}</strong> konumunda <strong>${c.solution.weapon}</strong> kullanarak cinayeti işledi.
+        Mükemmel çıkarım! <strong>${c.solution.who}</strong>, <strong>${c.solution.place}</strong> konumunda <strong>${c.solution.weapon}</strong> kullanarak olayı gerçekleştirdi.
         <div class="confession-box">
           <h4>Katilin İtiraf Mektubu (${c.solution.who})</h4>
           <p>"${c.confession}"</p>
