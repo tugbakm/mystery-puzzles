@@ -1,2144 +1,1501 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta charset="UTF-8">
-  <meta name="theme-color" content="#090b0f">
-  <meta name="description" content="Karanlık Dosya — Vaka Arşivi: 45 özgün Türkçe dedektiflik ve bulmaca vakası, rütbe sistemi, itiraf mektupları ve çözülenler arşivi.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Karanlık Dosya — Vaka Arşivi</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-            serif: ['Playfair Display', 'Georgia', 'serif'],
-          },
-          colors: {
-            dosya: {
-              950: '#090b0f',
-              900: '#0f131a',
-              850: '#151a24',
-              800: '#1b2230',
-              700: '#283244',
-            },
-          },
-        },
-      },
-    };
-  </script>
+  <meta name="theme-color" content="#0d1117" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Karanlık Dosya" />
+
   <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121824;
+      --surface-2: #182132;
+      --border: #263248;
+      --text: #e6edf7;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --success: #22c55e;
+      --info: #38bdf8;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background-color: #090b0f;
-      color: #f1f5f9;
-      background-image:
-        radial-gradient(circle at 15% 10%, rgba(245, 158, 11, 0.09), transparent 40%),
-        radial-gradient(circle at 85% 80%, rgba(148, 163, 184, 0.06), transparent 45%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top, #131c2e 0%, var(--bg) 55%);
+      color: var(--text);
       min-height: 100vh;
-      overflow-x: hidden;
+      line-height: 1.55;
     }
 
-    .mektup-kagidi {
-      background: linear-gradient(160deg, #fbf3df 0%, #f2e2c0 55%, #e7d0a3 100%);
-      color: #291d12;
-      box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.72),
-        inset 0 0 38px rgba(139, 94, 43, 0.16);
-      border: 1px solid rgba(146, 102, 52, 0.35);
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
-    @keyframes sayfaBelir {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px 60px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 15, 23, 0.84);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 8px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: 0.18s ease;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      color: var(--text);
+      background: var(--surface-2);
+      border-color: var(--border);
+    }
+
+    .detective-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+    }
+
+    .rank-tag {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .btn:hover {
+      border-color: #3a4c6e;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b0f17;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: #fbbf24;
+      border-color: #fbbf24;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.84rem;
+    }
+
+    .hero {
+      margin-top: 28px;
+      background: linear-gradient(135deg, rgba(24, 33, 50, 0.92), rgba(18, 24, 36, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 22px;
       }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
     }
 
-    .sayfa-anim {
-      animation: sayfaBelir 0.25s ease-out forwards;
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 12px;
     }
 
-    .ipucu-isigi {
-      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35), 0 10px 24px -8px rgba(245, 158, 11, 0.2);
+    h1 {
+      font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .profile-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .profile-card label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .input {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 0.92rem;
+    }
+
+    .input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .section-head {
+      margin: 30px 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(245, 158, 11, 0.5);
+    }
+
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .case-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: 0.18s ease;
+    }
+
+    .case-card:hover {
+      border-color: #3a4d70;
+      transform: translateY(-2px);
+    }
+
+    .case-card.solved {
+      border-color: rgba(34, 197, 94, 0.45);
+      background: linear-gradient(180deg, rgba(34, 197, 94, 0.06), var(--surface));
+    }
+
+    .case-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .status-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.72rem;
+    }
+
+    .status-solved {
+      background: rgba(34, 197, 94, 0.16);
+      color: var(--success);
+    }
+
+    .status-open {
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--muted);
+    }
+
+    .case-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .case-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 13, 0.78);
+      backdrop-filter: blur(6px);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .clue-list {
+      display: grid;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .clue-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+    }
+
+    .puzzle-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 16px 0;
+    }
+
+    .puzzle-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .options-grid {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .option-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .feedback {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .feedback.err {
+      display: block;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .feedback.ok {
+      display: block;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #86efac;
+    }
+
+    .confession-letter {
+      margin-top: 16px;
+      background: #1d1912;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .confession-letter h4 {
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    .confession-letter p {
+      font-style: italic;
+      color: #f3e8d2;
+      font-size: 0.94rem;
+      white-space: pre-line;
+    }
+
+    .guide-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 16px;
+    }
+
+    .guide-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .step-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .step-num {
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 4px;
+    }
+
+    .hidden-view {
+      display: none;
     }
   </style>
 </head>
-<body class="antialiased selection:bg-amber-500/30 selection:text-amber-200">
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <div class="brand-icon">?</div>
+        <span>Karanlık Dosya</span>
+      </div>
 
-  <!-- Üst Gezinme Çubuğu -->
-  <header class="sticky top-0 z-30 border-b border-dosya-700/80 bg-dosya-950/90 backdrop-blur-md">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
-      <!-- Web Sitesi Logosu ve Soru İşaretli Simgesi -->
-      <button id="siteLogoBtn" type="button" class="flex items-center gap-3 rounded-xl text-left transition hover:opacity-90 focus:outline-none">
-        <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-amber-500/45 bg-amber-500/15 font-serif text-xl font-bold text-amber-400">
-          ?
-        </div>
-        <div>
-          <span class="block text-base font-bold tracking-tight text-white sm:text-lg">Karanlık Dosya</span>
-          <span class="block text-xs text-slate-400">Vaka Arşivi • 45 Türkçe Gizem Dosyası</span>
-        </div>
-      </button>
-
-      <!-- Menü Bağlantıları -->
-      <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2" aria-label="Ana Gezinme">
-        <button data-nav="ana-sayfa" type="button" class="menu-baglanti rounded-xl border border-dosya-700 bg-dosya-850 px-3 py-2 text-xs font-medium text-slate-300 transition hover:border-amber-500/40 hover:text-amber-300 sm:text-sm">
-          Ana Sayfa
-        </button>
-        <button data-nav="vakalar" type="button" class="menu-baglanti rounded-xl border border-dosya-700 bg-dosya-850 px-3 py-2 text-xs font-medium text-slate-300 transition hover:border-amber-500/40 hover:text-amber-300 sm:text-sm">
-          Vakalar (45)
-        </button>
-        <button data-nav="egitim" type="button" class="menu-baglanti rounded-xl border border-dosya-700 bg-dosya-850 px-3 py-2 text-xs font-medium text-slate-300 transition hover:border-amber-500/40 hover:text-amber-300 sm:text-sm">
-          Nasıl Oynanır
-        </button>
-        <button data-nav="arsiv" type="button" class="menu-baglanti rounded-xl border border-dosya-700 bg-dosya-850 px-3 py-2 text-xs font-medium text-slate-300 transition hover:border-amber-500/40 hover:text-amber-300 sm:text-sm">
-          Çözülenler Arşivi (<span id="menuCozulenSayisi">0</span>/45)
-        </button>
+      <nav>
+        <button class="nav-btn active" data-view="home">Ana Sayfa</button>
+        <button class="nav-btn" data-view="cases">Vakalar (45)</button>
+        <button class="nav-btn" data-view="guide">Nasıl Oynanır?</button>
+        <button class="nav-btn" data-view="archive">Çözülenler Arşivi</button>
       </nav>
+
+      <div class="detective-pill">
+        <span id="headerDetectiveName">Dedektif</span>
+        <span>•</span>
+        <span class="rank-tag" id="headerRank">Stajyer Dedektif</span>
+      </div>
     </div>
   </header>
 
-  <!-- Dedektif Kimliği ve Rütbe Şeridi -->
-  <div class="border-b border-dosya-800/90 bg-dosya-900/70">
-    <div class="mx-auto flex max-w-6xl flex-col justify-between gap-3 px-4 py-2.5 sm:flex-row sm:items-center sm:px-6">
-      <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
-        <span class="text-slate-400">Dedektif:</span>
-        <strong id="ustDedektifAdi" class="font-semibold text-white">Dedektif Misafir</strong>
-        <span class="text-slate-600">•</span>
-        <span class="text-slate-400">Rütbe:</span>
-        <span id="ustDedektifRutbe" class="rounded-full border border-amber-500/35 bg-amber-500/10 px-2.5 py-0.5 text-xs font-semibold text-amber-300">
-          Stajyer Dedektif
-        </span>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <input
-          id="hizliDedektifGiris"
-          type="text"
-          maxlength="32"
-          placeholder="Dedektif adını yaz..."
-          aria-label="Dedektif Adı"
-          class="w-44 rounded-lg border border-dosya-700 bg-dosya-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none sm:w-52"
-        />
-        <button id="hizliDedektifKaydetBtn" type="button" class="rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-semibold text-slate-950 transition hover:bg-amber-400">
-          Kaydet
-        </button>
-        <button id="anaEkranRehberBtn" type="button" class="rounded-lg border border-dosya-700 bg-dosya-850 px-3 py-1.5 text-xs font-medium text-amber-300 transition hover:border-amber-500/40">
-          ? Ana Ekrana Ekle
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Dinamik Sayfa Alanı -->
-  <main id="sayfaKok" class="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-9"></main>
-
-  <!-- Alt Bilgi -->
-  <footer class="mt-14 border-t border-dosya-800 bg-dosya-950/90">
-    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-6 text-center text-xs text-slate-400 sm:flex-row sm:px-6 sm:text-left">
-      <p><strong class="text-slate-200">Karanlık Dosya — Vaka Arşivi</strong> • 10 Kolay, 15 Orta, 20 Zor Türkçe Gizem Dosyası</p>
-      <p>Dedektif adı, rütbe, çözülen vakalar ve itiraf mektupları <span class="font-mono text-amber-300/90">localStorage</span> üzerinde saklanır.</p>
-    </div>
-  </footer>
-
-  <!-- Katilin İtiraf Mektubu Penceresi -->
-  <div id="itirafPenceresi" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="itirafBaslik">
-    <div class="sayfa-anim mektup-kagidi relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl p-6 sm:p-8">
-      <div class="mb-4 flex items-start justify-between gap-4 border-b border-amber-950/20 pb-4">
+  <main class="container">
+    <!-- ANA SAYFA -->
+    <section id="view-home">
+      <div class="hero">
         <div>
-          <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-950/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-amber-950">
-            ✉️ Katilin İtiraf Mektubu
-          </span>
-          <h2 id="itirafBaslik" class="mt-2 font-serif text-2xl font-bold text-stone-900 sm:text-3xl"></h2>
-          <p id="itirafBilgi" class="mt-1 text-xs font-medium text-stone-700 sm:text-sm"></p>
-        </div>
-        <button id="itirafKapatBtn" type="button" class="rounded-xl border border-stone-900/20 bg-stone-900/10 p-2 text-stone-900 transition hover:bg-stone-900/20" aria-label="Mektubu Kapat">
-          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <div id="itirafMetni" class="space-y-4 font-serif text-base leading-relaxed text-stone-900 sm:text-lg"></div>
-
-      <div class="mt-6 rounded-xl border border-amber-950/20 bg-amber-950/5 p-3.5 text-xs text-stone-800 sm:text-sm">
-        <strong class="font-semibold">Kanıt ve Bulmaca Bağlantısı:</strong>
-        <span id="itirafKanitBaglantisi"></span>
-      </div>
-
-      <div class="mt-6 flex flex-wrap items-center justify-end gap-3">
-        <button id="itirafArsiveGitBtn" type="button" class="rounded-xl border border-stone-900/30 bg-white/65 px-4 py-2.5 text-sm font-semibold text-stone-900 transition hover:bg-white">
-          Çözülenler Arşivi'nde Gör
-        </button>
-        <button id="itirafTamamBtn" type="button" class="rounded-xl bg-stone-900 px-5 py-2.5 text-sm font-semibold text-amber-100 shadow transition hover:bg-stone-800">
-          Vakalar Listesine Dön
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Soru İşaretli İkon ve Ana Ekrana Ekleme Penceresi -->
-  <div id="pwaPenceresi" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="pwaBaslik">
-    <div class="sayfa-anim relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-dosya-700 bg-dosya-900 p-6 text-slate-100 shadow-2xl">
-      <div class="flex items-start justify-between gap-3 border-b border-dosya-800 pb-4">
-        <div class="flex items-center gap-3">
-          <img id="pwaOnizlemeIkon" alt="Soru İşaretli Uygulama Simgesi" class="h-14 w-14 rounded-2xl border border-amber-500/40 bg-dosya-950">
-          <div>
-            <h2 id="pwaBaslik" class="text-lg font-bold text-white">Ana Ekrana Ekle</h2>
-            <p class="text-xs text-slate-400">Soru işaretli simgeyle uygulama gibi aç</p>
+          <span class="badge">45 ÖZGÜN TÜRKÇE VAKA • BULMACA & İTİRAF ARŞİVİ</span>
+          <h1>İpuçlarını Birleştir, Bulmacayı Çöz, Gerçeği Ortaya Çıkar.</h1>
+          <p class="lead">
+            Her vakada olay yeri notlarını ve ifadeleri incele, şifre veya mantık bulmacasını çöz, doğru suçluyu belirle ve katilin itiraf mektubunu aç. Çözdüğün her dosya rütbeni yükseltir.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="switchView('cases')">Vakalara Başla</button>
+            <button class="btn" onclick="openTutorialModal()">3 Adımlı Hızlı Eğitim</button>
+            <button class="btn" id="installBtn" onclick="openInstallGuide()">Ana Ekrana Ekle</button>
           </div>
         </div>
-        <button id="pwaKapatBtn" type="button" class="rounded-xl border border-dosya-700 bg-dosya-850 p-2 text-slate-300 hover:text-white" aria-label="Pencereyi Kapat">
-          ✕
-        </button>
+
+        <div class="profile-card">
+          <label for="detectiveInput">Dedektif Adın</label>
+          <div class="input-row">
+            <input type="text" id="detectiveInput" class="input" maxlength="28" placeholder="Adını yaz (örn: Emre)" />
+            <button class="btn btn-sm btn-primary" onclick="saveDetectiveName()">Kaydet</button>
+          </div>
+          <div style="font-size: 0.84rem; color: var(--muted);">
+            Mevcut Rütbe: <strong class="rank-tag" id="profileRank">Stajyer Dedektif</strong>
+          </div>
+          <div style="font-size: 0.78rem; color: var(--muted); margin-top: 4px;" id="nextRankInfo">
+            Sonraki rütbe için 4 vaka çöz.
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-num" id="statSolved">0/45</div>
+              <div class="stat-label">Çözülen</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" id="statEasy">0/10</div>
+              <div class="stat-label">Kolay</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" id="statMedHard">0/35</div>
+              <div class="stat-label">Orta & Zor</div>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="mt-4 space-y-3 text-xs leading-relaxed text-slate-300 sm:text-sm">
-        <p><strong class="text-amber-300">Chrome / Edge / Android:</strong> Sağ üstteki veya tarayıcı çubuğundaki <em>"Uygulamayı Yükle"</em> / <em>"Ana Ekrana Ekle"</em> seçeneğine dokunabilir veya aşağıdaki butonu kullanabilirsin.</p>
-        <p><strong class="text-amber-300">iPhone / iPad (Safari):</strong> Alt menüdeki <em>Paylaş</em> simgesine dokunup <em>"Ana Ekrana Ekle"</em> seçeneğini seç.</p>
-        <p><strong class="text-amber-300">Yerel Dosya / GitHub Pages:</strong> Manifest ve soru işaretli PNG/SVG ikonu dinamik olarak üretildi; GitHub Pages üzerinden açıldığında tarayıcı kurulum istemi doğrudan tetiklenir.</p>
+      <div class="section-head">
+        <h2 class="section-title">Zorluk Seç ve Dosya Aç</h2>
+      </div>
+      <div class="cases-grid" id="homeDifficultyCards"></div>
+    </section>
+
+    <!-- VAKALAR -->
+    <section id="view-cases" class="hidden-view">
+      <div class="section-head">
+        <h2 class="section-title">Vaka Dosyaları</h2>
+        <div class="tabs">
+          <button class="tab-btn active" data-diff="all" onclick="setDifficulty('all')">Tümü (45)</button>
+          <button class="tab-btn" data-diff="easy" onclick="setDifficulty('easy')">Kolay (10)</button>
+          <button class="tab-btn" data-diff="medium" onclick="setDifficulty('medium')">Orta (15)</button>
+          <button class="tab-btn" data-diff="hard" onclick="setDifficulty('hard')">Zor (20)</button>
+        </div>
+      </div>
+      <div class="cases-grid" id="casesGrid"></div>
+    </section>
+
+    <!-- NASIL OYNANIR -->
+    <section id="view-guide" class="hidden-view">
+      <div class="section-head">
+        <h2 class="section-title">Nasıl Oynanır & Ana Ekrana Ekleme</h2>
+        <button class="btn btn-primary btn-sm" onclick="openTutorialModal()">Etkileşimli Eğitimi Aç</button>
       </div>
 
-      <div class="mt-5 flex flex-wrap items-center justify-end gap-2.5">
-        <button id="pwaYukleTetikBtn" type="button" class="rounded-xl bg-amber-500 px-4 py-2.5 text-xs font-semibold text-slate-950 transition hover:bg-amber-400 sm:text-sm">
-          Yükleme İstemini Başlat
-        </button>
-        <button id="pwaTamamBtn" type="button" class="rounded-xl border border-dosya-700 bg-dosya-850 px-4 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-slate-500 sm:text-sm">
-          Tamam
-        </button>
+      <div class="guide-box">
+        <h3>Oyun Döngüsü</h3>
+        <div class="guide-steps">
+          <div class="step-card">
+            <div class="step-num">1. İPUÇLARINI OKU</div>
+            <p style="font-size: 0.88rem; color: var(--muted);">
+              Olay yeri kayıtlarındaki saatleri, notları ve şüphelilerin çelişkili ifadelerini karşılaştır.
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2. BULMACAYI ÇÖZ</div>
+            <p style="font-size: 0.88rem; color: var(--muted);">
+              Şifre, sayı/mantık çıkarımı veya delil eşleştirme bulmacasını çözerek kilitli detayı aç.
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3. İTİRAF MEKTUBUNU OKU</div>
+            <p style="font-size: 0.88rem; color: var(--muted);">
+              Doğru faili bulduğunda cinayet gerekçesini anlatan itiraf mektubu açılır ve vaka arşivine işlenir.
+            </p>
+          </div>
+        </div>
       </div>
-    </div>
+
+      <div class="guide-box">
+        <h3>Soru İşaretli İkon ile Ana Ekrana Ekleme</h3>
+        <p style="font-size: 0.9rem; color: var(--muted); margin-top: 8px;">
+          • <strong>iPhone / iPad (Safari):</strong> Paylaş simgesine dokun ve <em>Ana Ekrana Ekle</em> seçeneğini seç.<br />
+          • <strong>Android / Masaüstü (Chrome / Edge):</strong> Tarayıcı menüsünden <em>Ana ekrana ekle</em> veya <em>Uygulamayı yükle</em> seçeneğini kullan.
+        </p>
+      </div>
+    </section>
+
+    <!-- ÇÖZÜLENLER ARŞİVİ -->
+    <section id="view-archive" class="hidden-view">
+      <div class="section-head">
+        <h2 class="section-title">Çözülen Vakalar ve İtiraf Mektupları</h2>
+        <button class="btn btn-sm" onclick="resetProgress()">İlerlemeyi Sıfırla</button>
+      </div>
+      <div class="cases-grid" id="archiveGrid"></div>
+    </section>
+  </main>
+
+  <!-- VAKA / BULMACA MODALI -->
+  <div class="modal-backdrop" id="caseModal">
+    <div class="modal" id="caseModalContent"></div>
+  </div>
+
+  <!-- İLK GİRİŞ EĞİTİM MODALI -->
+  <div class="modal-backdrop" id="tutorialModal">
+    <div class="modal" id="tutorialModalContent"></div>
   </div>
 
   <script>
-    /**
-     * KARANLIK DOSYA — VAKA ARŞİVİ (45 VAKA: 10 KOLAY + 15 ORTA + 20 ZOR)
-     * Tek dosyalık dedektiflik ve bulmaca web sitesi.
-     */
+    // Soru işaretli SVG favicon ve apple-touch-icon oluşturma
+    (function setQuestionIcon() {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+        <rect width="128" height="128" rx="28" fill="#121824"/>
+        <rect x="6" y="6" width="116" height="116" rx="24" fill="none" stroke="#f59e0b" stroke-width="4" stroke-opacity="0.55"/>
+        <text x="64" y="88" text-anchor="middle" font-size="74" font-family="Georgia, serif" font-weight="bold" fill="#f59e0b">?</text>
+      </svg>`;
+      const url = "data:image/svg+xml," + encodeURIComponent(svg);
+      const iconLink = document.createElement("link");
+      iconLink.rel = "icon";
+      iconLink.href = url;
+      document.head.appendChild(iconLink);
 
-    const KAYIT_ANAHTARLARI = {
-      DEDEKTIF_ADI: 'karanlik_dosya_dedektif_adi_v2',
-      EGITIM_TAMAMLANDI: 'karanlik_dosya_egitim_tamam_v2',
-      COZULEN_VAKALAR: 'karanlik_dosya_cozulenler_v2',
-    };
+      const appleLink = document.createElement("link");
+      appleLink.rel = "apple-touch-icon";
+      appleLink.href = url;
+      document.head.appendChild(appleLink);
+    })();
 
-    const RUTBE_BASAMAKLARI = [
-      { min: 0, max: 4, ad: 'Stajyer Dedektif', aciklama: 'İlk dosyalarla gözlemlerini keskinleştiriyor.' },
-      { min: 5, max: 12, ad: 'Komiser Yardımcısı', aciklama: 'İfadelerdeki çelişkileri güvenle yakalıyor.' },
-      { min: 13, max: 24, ad: 'Başkomiser', aciklama: 'Karmaşık şifreleri ve gizli bağlantıları çözüyor.' },
-      { min: 25, max: 36, ad: 'Kıdemli Müfettiş', aciklama: 'Zorlu dosyaları soğukkanlılıkla aydınlatıyor.' },
-      { min: 37, max: 45, ad: 'Efsane Dedektif', aciklama: 'Arşivdeki en karanlık sırları dahi açığa çıkarıyor.' },
+    const RANKS = [
+      { min: 0, title: "Stajyer Dedektif" },
+      { min: 4, title: "Komiser Yardımcısı" },
+      { min: 10, title: "Başkomiser" },
+      { min: 20, title: "Kıdemli Müfettiş" },
+      { min: 32, title: "Efsane Dedektif" }
     ];
 
-    const siteDurumu = {
-      aktifSayfa: 'ana-sayfa', // 'ana-sayfa' | 'vakalar' | 'vaka-detay' | 'egitim' | 'arsiv'
-      seciliSeviye: 'kolay',   // 'kolay' | 'orta' | 'zor'
-      seciliVakaId: null,
-      dedektifAdi: 'Dedektif Misafir',
-      incelenenIpuclari: {},
-      cozulenBulmacalar: {},
-      cozulenVakalar: {},
-      egitimTamamlandi: false,
-      egitimAdimi: 1,
-      egitimNotAcildi: false,
-      egitimKilitAcildi: false,
-      egitimHataMesaji: '',
-      egitimSupheliSecildi: false,
-      kurulumIstemi: null,
-    };
-
-    // Yardımcı üreticiler: 10 Kolay + 15 Orta + 20 Zor = 45 özgün Türkçe vaka
-    function kolayVakalariOlustur() {
-      return [
-        {
-          id: 'kolay_01',
-          seviye: 'kolay',
-          numara: 'K-01',
-          baslik: "Kuzguncuk'ta Yarım Kalan Gece",
-          mekan: 'Kuzguncuk, Üsküdar — Ahşap Antika Saat Atölyesi',
-          maktul: 'Tarık Karahan (42, Antika Saat Tamircisi)',
-          ozet: "Kuzguncuk'un ara sokağındaki saat atölyesinde usta Tarık Karahan, gece yarısından önce masasının başında ağır pirinç şamdanla vurulmuş halde bulundu. Duvarındaki kurmalı saat 23:45'te durmuştu.",
-          supheliler: [
-            { id: 'selin_karahan', ad: 'Selin Karahan', rol: 'Maktulün Eşi', ifade: 'Gece 01:00 sularında Moda’daki sergiden eve döndüğünü söylüyor.' },
-            { id: 'kerem_aksoy', ad: 'Kerem Aksoy', rol: 'Atölye Ortağı', ifade: 'Saat 22:00’de dükkandan çıkıp sahilde yürüdüğünü iddia ediyor.' },
-            { id: 'mert_demir', ad: 'Mert Demir', rol: 'Saat Koleksiyoneri', ifade: 'Öğleden sonra cep saati baktığını, akşam gelmediğini belirtiyor.' },
-          ],
-          ipuclari: [
-            { id: 'k1_i1', etiket: 'Olay Yeri', baslik: '23:45’te Duran Saat', icerik: "Masadaki antika cep saati 23:45'te durmuş. Altındaki notta: 'Kasanın 3 haneli şifresi: duran saatin dakikası (45) ve sonuna eklenen 7 rakamı.'" },
-            { id: 'k1_i2', etiket: 'Çöp Sepeti', baslik: 'Yırtık Otel Faturası', icerik: "Kağıt sepetinde o akşama ait yırtık butik otel faturası ve pırlanta kolye fişi bulundu; kayıt Kerem Aksoy'un kart sonuyla eşleşiyor." },
-            { id: 'k1_i3', etiket: 'Hesap Kaydı', baslik: 'Ortak Kasa Transferi', icerik: "Atölyenin birikiminden çekilen paranın Kerem Aksoy'un yakınına ait hesaba aktarıldığı görüldü." },
-          ],
-          bulmaca: {
-            tur: 'sifre',
-            etiket: 'Şifre Bulmacası',
-            soru: "Çekmece kasasını açmak için duran saatin dakikası '45' ile ek rakam '7' yan yana getirilerek oluşan 3 haneli şifreyi gir.",
-            ipucu: "45 ve 7 yan yana yazıldığında 457 elde edilir.",
-            yerTutucu: '3 haneli şifre (Örn: 457)',
-            dogruCevaplar: ['457'],
-            hataliMesaj: "Şifre hatalı. Saatin dakikası (45) ve yanındaki rakamı (7) birleştirerek dene.",
-            acilanKanitBasligi: 'Kasa İçi Kanıt: Havale Dekontları',
-            acilanKanit: "Kasadan Kerem Aksoy'un ortak hesaptan aktardığı tutarların dekontları ve aynı otelin buluşma fişi çıktı.",
-          },
-          gerekceler: [
-            { id: 'k1_g1', metin: 'Ortaklık birikimini gizlice çekmesinin ve eşiyle yaşadığı ilişkinin açığa çıkması' },
-            { id: 'k1_g2', metin: 'Eski bir duvar saatini ucuza almak istemesi' },
-            { id: 'k1_g3', metin: 'Kira artışına itiraz etmesi' },
-          ],
-          dogruKatilId: 'kerem_aksoy',
-          dogruGerekceId: 'k1_g1',
-          yanlisSuclamaMesaji: 'Ortak kasa transferi ve otel faturası kime işaret ediyor? İfadeleri tekrar kontrol et.',
-          itiraf: {
-            mektupBasligi: 'Masadaki Pirinç Şamdan ve Boşa Geçen Yıllar',
-            katilAdi: 'Kerem Aksoy',
-            vakaAdi: "Kuzguncuk'ta Yarım Kalan Gece",
-            kanitBaglantisi: "23:45'te duran saat, 457 şifreli kasadaki dekontlar ve yırtık otel faturası.",
-            paragraflar: [
-              "Bu satırları okuyorsanız kasanın şifresini kırıp o dekontlarla otel faturasını bulmuşsunuz demektir. Evet, Tarık'ı ben öldürdüm. On beş yıllık dostumun hem kasadaki parayı fark etmesi hem de beni en ağır yerimden vurması bardağı taşırdı.",
-              "Selin ile aramızdaki o yakınlaşma yüzleşmeye döndüğünde Tarık her şeyi bildiğini söyledi ve rezil olacağımı haykırdı. Saat 23:45'i gösterirken gözüm döndü ve masadaki ağır şamdanı elime aldım.",
-            ],
-            imza: '— Kerem Aksoy',
-          },
-        },
-        {
-          id: 'kolay_02',
-          seviye: 'kolay',
-          numara: 'K-02',
-          baslik: "Karaköy İskelesi'ndeki Son Randevu",
-          mekan: 'Karaköy, Beyoğlu — Vapur İskelesi & Rıhtım Kafesi',
-          maktul: 'Hakan Yıldırım (37, Liman Lojistik Müdürü)',
-          ozet: "Sisli bir akşamüstü Karaköy İskelesi'nin arka rıhtımında lojistik müdürü Hakan Yıldırım rıhtım bankında ölü bulundu. Cebinde yarım kalmış bir buluşma notu vardı.",
-          supheliler: [
-            { id: 'deniz_arslan', ad: 'Deniz Arslan', rol: 'Gümrük Müşaviri', ifade: '18:30’da ofisten çıkıp Kadıköy vapuruna bindiğini söylüyor.' },
-            { id: 'burak_kaya', ad: 'Burak Kaya', rol: 'Eski Lojistik Ortağı', ifade: 'O gün iskele çevresine hiç uğramadığını iddia ediyor.' },
-            { id: 'elif_gunes', ad: 'Elif Güneş', rol: 'İhracat Koordinatörü', ifade: 'Rıhtım kafesinde Hakan ile buluşup 18:15’te ayrıldığını öne sürüyor.' },
-          ],
-          ipuclari: [
-            { id: 'k2_i1', etiket: 'Olay Yeri', baslik: 'Palto Cebindeki Not', icerik: "Not kağıdında: 'Sahte sevkıyat belgelerini müfettişe teslim ediyorum. Saat: 18:40' yazıyor." },
-            { id: 'k2_i2', etiket: 'Tanık & Fiş', baslik: '18:35 Kafe Fişi', icerik: "Rıhtım kafesinin 18:35 fişinde iki sıcak içecek var; garson o saatte Hakan'ın yanında tartıştığı kişinin Elif Güneş olduğunu doğruladı." },
-            { id: 'k2_i3', etiket: 'Dijital Kayıt', baslik: 'Onay Kodu', icerik: "Sahte gümrük sevkıyat belgelerindeki onay kodunun Elif Güneş'e ait olduğu belirlendi." },
-          ],
-          bulmaca: {
-            tur: 'mantik',
-            etiket: 'Çıkarım Bulmacası',
-            soru: "Elif '18:15'te ayrıldım' diyor ama 18:35 fişi iki kişilik ve garson tartışmayı o saatte gördü. Hangi çıkarım doğru?",
-            ipucu: "18:15 iddiası ile 18:35 fişi arasındaki çelişkiye odaklan.",
-            secenekler: [
-              { id: 's1', metin: '18:15’te ayrıldığını söylese de 18:35’te hâlâ birlikteydiler ve sahte belge ifşası yaklaşmıştı.' },
-              { id: 's2', metin: 'Rıhtım kafesi o akşam hiç açılmamıştı.' },
-              { id: 's3', metin: 'Vapur seferleri sabah iptal edilmişti.' },
-            ],
-            dogruSecenekId: 's1',
-            hataliMesaj: "Zaman çizelgesine yeniden bak: 18:15 iddiası ile 18:35 fişi çelişiyor.",
-            acilanKanitBasligi: 'Açığa Çıkan Kanıt: Onay Kodu',
-            acilanKanit: "Sahte sevkıyat belgelerindeki onay kodunun Elif Güneş'e ait olduğu doğrulandı.",
-          },
-          gerekceler: [
-            { id: 'k2_g1', metin: 'Sahte belgelerdeki kendi onay kodunun müfettişe teslim edilmesini engellemek' },
-            { id: 'k2_g2', metin: 'Kafe hesabını ödemek istememesi' },
-            { id: 'k2_g3', metin: 'Yeni bir iş teklifi alması' },
-          ],
-          dogruKatilId: 'elif_gunes',
-          dogruGerekceId: 'k2_g1',
-          yanlisSuclamaMesaji: 'Sahte sevkıyat belgelerindeki onay kodu kime ait? İpuçlarını tekrar incele.',
-          itiraf: {
-            mektupBasligi: 'Sisli Rıhtımda Kırılan Kalem',
-            katilAdi: 'Elif Güneş',
-            vakaAdi: "Karaköy İskelesi'ndeki Son Randevu",
-            kanitBaglantisi: '18:35 kafe fişi, 18:40 notu ve onay kodu.',
-            paragraflar: [
-              "Hakan'ın 'Dosyada senin onay kodun var' dediği an dünyam başıma yıkıldı. Yıllarca kurduğum düzeni bir gecede kaybetmek istemedim.",
-              "18:15'te ayrıldığımı söyledim ama o kahve fişi ve not gerçeği ortaya çıkardı.",
-            ],
-            imza: '— Elif Güneş',
-          },
-        },
-        {
-          id: 'kolay_03',
-          seviye: 'kolay',
-          numara: 'K-03',
-          baslik: "Beykoz Köşkü'nde Kilitli Oda",
-          mekan: 'Beykoz, İstanbul — Tarihi Ahşap Köşk',
-          maktul: 'Cemalettin Özkan (68, Emekli Yayıncı)',
-          ozet: "Beykoz'daki koru içindeki ahşap köşkün çalışma odasında Cemalettin Özkan ölü bulundu. Pencere pervazındaki taze boya izi ve çekmecedeki vasiyet taslağı dikkat çekiyordu.",
-          supheliler: [
-            { id: 'zeynep_ozkan', ad: 'Zeynep Özkan', rol: 'Maktulün Kızı', ifade: 'Gece 22:00’de üst kattaki odasına çıktığını söylüyor.' },
-            { id: 'kaan_vural', ad: 'Kaan Vural', rol: 'Köşk Kâhyası', ifade: 'Müştemilatta kitap kolilerini düzenlediğini öne sürüyor.' },
-            { id: 'ayse_tunc', ad: 'Ayşe Tunç', rol: 'Aile Avukatı', ifade: '19:00’da vasiyet taslağını bırakıp ayrıldığını belirtiyor.' },
-          ],
-          ipuclari: [
-            { id: 'k3_i1', etiket: 'Belge', baslik: 'Vasiyet Taslağı', icerik: "Taslağın kenarında 'Köşkün ilk kayıt yılı: 1998' notu yazılı." },
-            { id: 'k3_i2', etiket: 'Olay Yeri', baslik: 'Yeşil Boya İzi', icerik: "Pencere pervazında taze koyu yeşil boya izi bulundu; Kaan Vural'ın boya kutusuyla aynı ton." },
-            { id: 'k3_i3', etiket: 'Arşiv', baslik: 'Vakıf Devir Notu', icerik: "Köşk ve koleksiyonun vakfa bırakılacağı, Kaan'a ise küçük bir aylık bağlanacağı yazılı." },
-          ],
-          bulmaca: {
-            tur: 'sifre',
-            etiket: 'Yıl Şifresi',
-            soru: "Kilitli çekmeceyi açmak için taslakta yazılı olan 4 haneli kayıt yılını (1998) gir.",
-            ipucu: "Kayıt yılı 1998 olarak not edilmiş.",
-            yerTutucu: '4 haneli yıl (Örn: 1998)',
-            dogruCevaplar: ['1998'],
-            hataliMesaj: "Şifre yanlış. Taslağın kenarındaki 1998 yılını kontrol et.",
-            acilanKanitBasligi: 'Çekmece İçi Kanıt: Vakıf Devir Belgesi',
-            acilanKanit: "Mülkün vakfa devredileceğine dair son sayfa çekmecede bulundu.",
-          },
-          gerekceler: [
-            { id: 'k3_g1', metin: 'Yıllarca beklediği köşk ve koleksiyonun kendisine kalmayıp vakfa devredileceğini öğrenmesi' },
-            { id: 'k3_g2', metin: 'Bahçedeki ağaçları budamak istemesi' },
-            { id: 'k3_g3', metin: 'Avukatın ücretini ödememek istemesi' },
-          ],
-          dogruKatilId: 'kaan_vural',
-          dogruGerekceId: 'k3_g1',
-          yanlisSuclamaMesaji: 'Yeşil boya izi ve vasiyet notu kime ait? İpuçlarına tekrar bak.',
-          itiraf: {
-            mektupBasligi: 'Kilitli Odanın Ardındaki Yıllar',
-            katilAdi: 'Kaan Vural',
-            vakaAdi: "Beykoz Köşkü'nde Kilitli Oda",
-            kanitBaglantisi: 'Yeşil boya izi, 1998 notu ve vakıf devir belgesi.',
-            paragraflar: [
-              "Bu köşkün her taşında emeğim vardı. Yıllarca gölgede bekledim ama vasiyetin vakfa devredileceğini görünce sabrım tükendi.",
-              "Öfkeyle o kapıyı açtığımda geri dönüşü olmayan bir hata yaptım.",
-            ],
-            imza: '— Kaan Vural',
-          },
-        },
-        {
-          id: 'kolay_04',
-          seviye: 'kolay',
-          numara: 'K-04',
-          baslik: "Cunda'daki Zeytinyağı Mahzeni",
-          mekan: 'Cunda Adası, Ayvalık — Taş Zeytinyağı Mahzeni',
-          maktul: 'Nihat Demirci (54, Zeytinyağı Üreticisi)',
-          ozet: "Cunda'daki taş mahzende üretici Nihat Demirci küplerin arasında hareketsiz bulundu. Masada yarım içilmiş kahve ve kırık bir etiket mührü vardı.",
-          supheliler: [
-            { id: 'banu_demirci', ad: 'Banu Demirci', rol: 'Kardeşi', ifade: 'Sabah erkenden feribotla Ayvalık merkeze geçtiğini söylüyor.' },
-            { id: 'tolga_acar', ad: 'Tolga Acar', rol: 'İhracat Temsilcisi', ifade: 'Mahzene hiç girmediğini iddia ediyor.' },
-            { id: 'sibel_yurt', ad: 'Sibel Yurt', rol: 'Kalite Uzmanı', ifade: 'Öğleden sonra numune alıp ayrıldığını belirtiyor.' },
-          ],
-          ipuclari: [
-            { id: 'k4_i1', etiket: 'Etiket', baslik: 'Sahte Organik Mühür', icerik: "Sızma yağ bidonlarına vurulan sahte etiketlerin seri kodu 312 ile başlıyor ve Tolga Acar'ın bilgisayarında bulundu." },
-            { id: 'k4_i2', etiket: 'Not', baslik: 'Masadaki Uyarı Notu', icerik: "Nihat'ın notunda: 'Sahte etiket vurgununu yarın sabah alıcılara bildireceğim.' yazıyor." },
-            { id: 'k4_i3', etiket: 'Kamera', baslik: 'Mahzen Kapısı', icerik: "Akşam 19:15'te Tolga Acar'ın elinde çantayla mahzene girdiği görüldü." },
-          ],
-          bulmaca: {
-            tur: 'sifre',
-            etiket: 'Seri Kodu',
-            soru: "Sahte etiketlerin başındaki 3 haneli seri kodunu (312) girerek kasayı aç.",
-            ipucu: "Sahte etiketin seri başlangıcı 312'dir.",
-            yerTutucu: '3 haneli kod (Örn: 312)',
-            dogruCevaplar: ['312'],
-            hataliMesaj: "Kod uyuşmadı. Sahte etiket seri kodu 312'yi gir.",
-            acilanKanitBasligi: 'Kasa Kanıtı: Sahte İhracat Faturası',
-            acilanKanit: "Tolga Acar'ın sahte organik etiketlerle yüklü komisyon elde ettiği belgeler kasada bulundu.",
-          },
-          gerekceler: [
-            { id: 'k4_g1', metin: 'Sahte organik etiket vurgununun alıcılara bildirilecek olması' },
-            { id: 'k4_g2', metin: 'Zeytin hasadının erken başlaması' },
-            { id: 'k4_g3', metin: 'Kafede yer bulamaması' },
-          ],
-          dogruKatilId: 'tolga_acar',
-          dogruGerekceId: 'k4_g1',
-          yanlisSuclamaMesaji: 'Sahte etiket seri kodu kimin dosyasında çıktı? İpuçlarına bak.',
-          itiraf: {
-            mektupBasligi: 'Mahzendeki Acı Gerçek',
-            katilAdi: 'Tolga Acar',
-            vakaAdi: "Cunda'daki Zeytinyağı Mahzeni",
-            kanitBaglantisi: '312 seri kodlu sahte etiket ve uyarı notu.',
-            paragraflar: [
-              "Alıcılara gerçeği anlatacağını söylediğinde tüm gelirimin ve itibarımın biteceğini anladım.",
-              "O anki öfkeyle kendimi kaybettim; şimdi her şeyi itiraf ediyorum.",
-            ],
-            imza: '— Tolga Acar',
-          },
-        },
-        {
-          id: 'kolay_05',
-          seviye: 'kolay',
-          numara: 'K-05',
-          baslik: "Eskişehir'de Son Prova",
-          mekan: 'Odunpazarı, Eskişehir — Küçük Sahne Tiyatrosu',
-          maktul: 'Ozan Keskin (31, Tiyatro Yönetmeni)',
-          ozet: "Odunpazarı'ndaki sahne arkasında yönetmen Ozan Keskin ağır ışık aparatının altında bulundu. Kulis masasında yırtılmış bir rol değişim kağıdı vardı.",
-          supheliler: [
-            { id: 'ipek_soylu', ad: 'İpek Soylu', rol: 'Başrol Oyuncusu', ifade: 'Prova bitince doğrudan eve gittiğini söylüyor.' },
-            { id: 'emre_kilic', ad: 'Emre Kılıç', rol: 'Yardımcı Yönetmen', ifade: 'Sahne ışıklarını kontrol ettiğini ve erken çıktığını iddia ediyor.' },
-            { id: 'defne_al', ad: 'Defne Al', rol: 'Kostüm Tasarımcısı', ifade: 'Kulis perdesini diktiğini belirtiyor.' },
-          ],
-          ipuclari: [
-            { id: 'k5_i1', etiket: 'Kulis', baslik: 'Rol Değişimi', icerik: "Ozan'ın başrolü İpek Soylu yerine yeni oyuncuya vereceği akşam provalarında kesinleşmişti." },
-            { id: 'k5_i2', etiket: 'Teknik', baslik: 'Halat Düğümü', icerik: "Işık aparatının halatını çözen düğüm, tiyatroda yalnızca İpek Soylu'nun bildiği denizci bağıyla atılmıştı." },
-            { id: 'k5_i3', etiket: 'Telefon', baslik: 'Son Mesaj', icerik: "Prova sonrası İpek'in kuliste tek başına kaldığı mesaj kayıtlarıyla doğrulandı." },
-          ],
-          bulmaca: {
-            tur: 'mantik',
-            etiket: 'Çıkarım Bulmacası',
-            soru: "İpek 'Prova bitince hemen eve gittim' diyor ama kuliste tek başına kaldığı ve düğümü attığı görülüyor. Doğru çıkarım hangisi?",
-            ipucu: "Kuliste kalan kişi ve rol değişimi ipucunu birleştir.",
-            secenekler: [
-              { id: 's1', metin: 'Başrolün elinden alınacak olması İpek’i kuliste kalıp halatı çözmeye yöneltti.' },
-              { id: 's2', metin: 'Tiyatro binası o gün tadilat nedeniyle kapalıydı.' },
-              { id: 's3', metin: 'Işık aparatı rüzgarla kendiliğinden düştü.' },
-            ],
-            dogruSecenekId: 's1',
-            hataliMesaj: "Rol değişimi ve halat düğümü ipucuna tekrar bak.",
-            acilanKanitBasligi: 'Kulis Kanıtı: Rol Değişim Tutanağı',
-            acilanKanit: "Başrolün elinden alınacağına dair tutanak kulis çekmecesinde bulundu.",
-          },
-          gerekceler: [
-            { id: 'k5_g1', metin: 'Başrolün elinden alınmasını kabullenememesi' },
-            { id: 'k5_g2', metin: 'Bilet fiyatlarının ucuz olması' },
-            { id: 'k5_g3', metin: 'Kostüm rengini beğenmemesi' },
-          ],
-          dogruKatilId: 'ipek_soylu',
-          dogruGerekceId: 'k5_g1',
-          yanlisSuclamaMesaji: 'Halat düğümü ve rol değişimi kiminle ilgili? İpuçlarını incele.',
-          itiraf: {
-            mektupBasligi: 'Sahne Işıklarının Ardında',
-            katilAdi: 'İpek Soylu',
-            vakaAdi: "Eskişehir'de Son Prova",
-            kanitBaglantisi: 'Rol değişimi, halat düğümü ve kulis kaydı.',
-            paragraflar: [
-              "O sahnede parlamak için yıllarımı vermiştim; başrolü elimden alacağını duyunca aklım durdu.",
-              "O anki kırgınlık ve hırsla hata yaptım, şimdi pişmanım.",
-            ],
-            imza: '— İpek Soylu',
-          },
-        },
-        {
-          id: 'kolay_06',
-          seviye: 'kolay',
-          numara: 'K-06',
-          baslik: "Safranbolu'da Konağın Anahtarı",
-          mekan: 'Safranbolu, Karabük — Eski Osmanlı Konağı',
-          maktul: 'Kemalettin Başar (71, Antikacı)',
-          ozet: "Safranbolu'daki tarihi konağın üst katında antikacı Kemalettin Başar bulundu. Masada eski bir gümüş anahtar ve yırtık bir satış sözleşmesi vardı.",
-          supheliler: [
-            { id: 'arda_basar', ad: 'Arda Başar', rol: 'Yeğeni', ifade: 'Akşam yemeğinden sonra çarşıya indiğini söylüyor.' },
-            { id: 'gaye_oz', ad: 'Gaye Öz', rol: 'Müzayede Danışmanı', ifade: 'Öğleden sonra ayrıldığını belirtiyor.' },
-            { id: 'hasan_koc', ad: 'Hasan Koç', rol: 'Bahçıvan', ifade: 'Bahçede çalıştığını öne sürüyor.' },
-          ],
-          ipuclari: [
-            { id: 'k6_i1', etiket: 'Belge', baslik: 'Satış Sözleşmesi', icerik: "Kemalettin'in gümüş koleksiyonu satıp parasını bağışlayacağı sözleşme masadaydı." },
-            { id: 'k6_i2', etiket: 'Anahtar', baslik: 'Çarşı Esnafı', icerik: "Arda Başar'ın borçları yüzünden amcasından para istediği ve reddedildiği öğrenildi." },
-            { id: 'k6_i3', etiket: 'İz', baslik: 'Çamurlu Ayakkabı', icerik: "Üst kat merdiveninde Arda'nın spor ayakkabısıyla eşleşen çamur izi görüldü." },
-          ],
-          bulmaca: {
-            tur: 'mantik',
-            etiket: 'Çıkarım Bulmacası',
-            soru: "Arda 'Akşam çarşıya indim, yukarı çıkmadım' diyor ama üst katta kendi ayakkabısıyla eşleşen iz var. Doğru çıkarım hangisi?",
-            ipucu: "Merdivendeki çamur izi ve para talebi ipucunu değerlendir.",
-            secenekler: [
-              { id: 's1', metin: 'Arda üst kata çıkıp para talebinin reddedilmesi üzerine tartışmaya girdi.' },
-              { id: 's2', metin: 'Konakta hiç merdiven bulunmuyor.' },
-              { id: 's3', metin: 'Bahçıvan o gün hiç çalışmamıştı.' },
-            ],
-            dogruSecenekId: 's1',
-            hataliMesaj: "Merdivendeki iz ve borç meselesi kime işaret ediyor?",
-            acilanKanitBasligi: 'Konağın Kanıtı: Borç Makbuzları',
-            acilanKanit: "Arda Başar'ın vadesi geçmiş borç makbuzları masanın çekmecesinde bulundu.",
-          },
-          gerekceler: [
-            { id: 'k6_g1', metin: 'Borçlarını kapatmak için istediği paranın reddedilmesi ve mirasın bağışlanacak olması' },
-            { id: 'k6_g2', metin: 'Kahvenin soğuk olması' },
-            { id: 'k6_g3', metin: 'Yeni bir kitap okumak istemesi' },
-          ],
-          dogruKatilId: 'arda_basar',
-          dogruGerekceId: 'k6_g1',
-          yanlisSuclamaMesaji: 'Çamur izi ve borç makbuzları kiminle ilgili? İpuçlarına bak.',
-          itiraf: {
-            mektupBasligi: 'Eski Konağın Gölgesinde',
-            katilAdi: 'Arda Başar',
-            vakaAdi: "Safranbolu'da Konağın Anahtarı",
-            kanitBaglantisi: 'Merdivendeki çamur izi, satış sözleşmesi ve borç makbuzları.',
-            paragraflar: [
-              "Borçlarım beni sıkıştırmıştı, amcamın bana el uzatacağını sandım ama reddedilince öfkeme yenildim.",
-              "Keşke o gece merdivenleri çıkmasaydım.",
-            ],
-            imza: '— Arda Başar',
-          },
-        },
-        {
-          id: 'kolay_07',
-          seviye: 'kolay',
-          numara: 'K-07',
-          baslik: "Gaziantep'te Bakırcılar Çarşısı",
-          mekan: 'Şahinbey, Gaziantep — Bakırcılar Çarşısı',
-          maktul: 'Veli Usta (59, Bakır İşlemecisi)',
-          ozet: "Çarşı kapandıktan sonra arka dükkanda Veli Usta bulundu. Tezgahta yarım kalmış bir bakır tepsi ve ikiye bölünmüş sipariş defteri vardı.",
-          supheliler: [
-            { id: 'cem_yilmaz', ad: 'Cem Yılmaz', rol: 'Çırak', ifade: 'Kepenkleri indirip evine gittiğini söylüyor.' },
-            { id: 'nur_kaya', ad: 'Nur Kaya', rol: 'Tur Rehberi', ifade: 'Öğleden sonra grup getirdiğini belirtiyor.' },
-            { id: 'kadir_oz', ad: 'Kadir Öz', rol: 'Rakip Dükkan Sahibi', ifade: 'Çarşıdan erken ayrıldığını iddia ediyor.' },
-          ],
-          ipuclari: [
-            { id: 'k7_i1', etiket: 'Defter', baslik: 'Sipariş Defteri', icerik: "Yırtılan sayfada Kadir Öz'ün özel oymalı tepsi siparişini zamanında teslim etmediği ve tazminat yazdığı görülüyor." },
-            { id: 'k7_i2', etiket: 'Alet', baslik: 'Çekiç İzleri', icerik: "Olaydaki iz Kadir Öz'ün atölyesindeki ağır kalem çekiçle uyuşuyor." },
-            { id: 'k7_i3', etiket: 'Kilit', baslik: 'Arka Kapı', icerik: "Kepenk kapalıyken arka kapıdan Kadir Öz'ün çıktığını komşu esnaf gördü." },
-          ],
-          bulmaca: {
-            tur: 'mantik',
-            etiket: 'Çıkarım Bulmacası',
-            soru: "Kadir 'Erken ayrıldım' diyor ama komşu esnaf arka kapıdan çıkışını gördü. Doğru çıkarım hangisi?",
-            ipucu: "Arka kapı görgüsü ve sipariş tazminatı ipucunu birleştir.",
-            secenekler: [
-              { id: 's1', metin: 'Tazminat yüzünden çıkan tartışma sırasında Kadir arka kapıdan çıkarken görüldü.' },
-              { id: 's2', metin: 'Çarşıda hiç bakır tepsi üretilmiyordu.' },
-              { id: 's3', metin: 'Çırak o gün hiç gelmemişti.' },
-            ],
-            dogruSecenekId: 's1',
-            hataliMesaj: "Arka kapı ve sipariş tazminatı kiminle bağlantılı?",
-            acilanKanitBasligi: 'Çarşı Kanıtı: Tazminat Notu',
-            acilanKanit: "Gecikme tazminatına ilişkin imzalı kayıt çekmecede bulundu.",
-          },
-          gerekceler: [
-            { id: 'k7_g1', metin: 'Gecikmeli sipariş tazminatı ve müşteri kaybı tartışmasının büyümesi' },
-            { id: 'k7_g2', metin: 'Havanın sıcak olması' },
-            { id: 'k7_g3', metin: 'Yeni bir çırak almak istemesi' },
-          ],
-          dogruKatilId: 'kadir_oz',
-          dogruGerekceId: 'k7_g1',
-          yanlisSuclamaMesaji: 'Çekiç izi ve arka kapı görgüsü kime işaret ediyor?',
-          itiraf: {
-            mektupBasligi: 'Bakırın Soğuk Sesi',
-            katilAdi: 'Kadir Öz',
-            vakaAdi: "Gaziantep'te Bakırcılar Çarşısı",
-            kanitBaglantisi: 'Sipariş defteri, çekiç izi ve arka kapı görgüsü.',
-            paragraflar: [
-              "Müşterilerin gözü önünde küçük düşmek ve tazminat ödemek beni çileden çıkardı.",
-              "O anki öfkeyle elimi kaldırdım; pişmanlığım büyük.",
-            ],
-            imza: '— Kadir Öz',
-          },
-        },
-        {
-          id: 'kolay_08',
-          seviye: 'kolay',
-          numara: 'K-08',
-          baslik: "Fethiye'de Teknedeki Sır",
-          mekan: 'Fethiye, Muğla — Ahşap Gulet Teknesi',
-          maktul: 'Serkan Demir (46, Tekne Kiralama İşletmecisi)',
-          ozet: "Fethiye koyunda demirli gulette işletmeci Serkan Demir ölü bulundu. Kamara masasında yarım kalmış bir sigorta dosyası vardı.",
-          supheliler: [
-            { id: 'melis_ak', ad: 'Melis Ak', rol: 'Muhasebeci', ifade: 'Akşam 18:00’de iskeleye çıktığını söylüyor.' },
-            { id: 'onur_can', ad: 'Onur Can', rol: 'Kaptan', ifade: 'Tekneyi bağlayıp sahil kafesine geçtiğini iddia ediyor.' },
-            { id: 'cemre_sen', ad: 'Cemre Şen', rol: 'Tur Operatörü', ifade: 'Öğleden sonra ayrıldığını belirtiyor.' },
-          ],
-          ipuclari: [
-            { id: 'k8_i1', etiket: 'Dosya', baslik: 'Sigorta Poliçesi', icerik: "Teknedeki bakım kayıtlarının sahte tutulduğu ve bunun sigorta tazminatı için yapıldığı anlaşıldı." },
-            { id: 'k8_i2', etiket: 'Kayıt', baslik: 'Seyir Defteri', icerik: "Bakım imzalarında Onur Can'ın adı geçiyor; Serkan bu durumu yarın liman başkanlığına bildirecekti." },
-            { id: 'k8_i3', etiket: 'İz', baslik: 'Islak Ayak İzi', icerik: "Kamarada tekneye son çıkan kişinin çizmesiyle uyuşan iz görüldü." },
-          ],
-          bulmaca: {
-            tur: 'mantik',
-            etiket: 'Çıkarım Bulmacası',
-            soru: "Bakım kayıtlarındaki sahteliğin limana bildirilecek olması kimin için kritik tehdit oluşturuyordu?",
-            ipucu: "Seyir defterinde adı geçen kişiye dikkat et.",
-            secenekler: [
-              { id: 's1', metin: 'Sahte bakım imzası bulunan Kaptan Onur Can için ehliyet ve ceza riski doğuyordu.' },
-              { id: 's2', metin: 'Teknenin yelkeni yeni boyanmıştı.' },
-              { id: 's3', metin: 'Koyda hiç tekne yoktu.' },
-            ],
-            dogruSecenekId: 's1',
-            hataliMesaj: "Seyir defterindeki imzayı ve liman bildirimini tekrar oku.",
-            acilanKanitBasligi: 'Kamara Kanıtı: Bakım Defteri',
-            acilanKanit: "Sahte bakım onaylarının yer aldığı defter kamara dolabında bulundu.",
-          },
-          gerekceler: [
-            { id: 'k8_g1', metin: 'Sahte bakım kayıtlarının limana bildirilecek olması' },
-            { id: 'k8_g2', metin: 'Deniz suyunun tuzlu olması' },
-            { id: 'k8_g3', metin: 'Akşam yemeğinde balık olmaması' },
-          ],
-          dogruKatilId: 'onur_can',
-          dogruGerekceId: 'k8_g1',
-          yanlisSuclamaMesaji: 'Bakım kayıtlarında kimin imzası var? İpuçlarına bak.',
-          itiraf: {
-            mektupBasligi: 'Koyda Sönen Fener',
-            katilAdi: 'Onur Can',
-            vakaAdi: "Fethiye'de Teknedeki Sır",
-            kanitBaglantisi: 'Seyir defteri, bakım imzası ve kamara izi.',
-            paragraflar: [
-              "Yıllardır bu koyda ekmek yiyordum; o rapor limana gitse her şey biterdi.",
-              "Kendimi savunmaya çalışırken yanlış yola saptım.",
-            ],
-            imza: '— Onur Can',
-          },
-        },
-        {
-          id: 'kolay_09',
-          seviye: 'kolay',
-          numara: 'K-09',
-          baslik: "Trabzon'da Çay Fabrikası",
-          mekan: 'Araklı, Trabzon — Eski Çay Kurutma Evi',
-          maktul: 'Ahmet Yılmaz (63, Fabrika Müdürü)',
-          ozet: "Trabzon'daki çay fabrikasının idari odasında müdür Ahmet Yılmaz bulundu. Masada kilitli bir çekmece ve yarım kalmış sevkiyat listesi vardı.",
-          supheliler: [
-            { id: 'zerrin_koc', ad: 'Zerrin Koç', rol: 'Vardiya Şefi', ifade: 'Vardiya bitiminde evine gittiğini söylüyor.' },
-            { id: 'baris_ay', ad: 'Barış Ay', rol: 'Tedarik Sorumlusu', ifade: 'Akşam üstü ayrıldığını iddia ediyor.' },
-            { id: 'dilek_can', ad: 'Dilek Can', rol: 'Mali Müşavir', ifade: 'Öğlen faturaları kontrol ettiğini belirtiyor.' },
-          ],
-          ipuclari: [
-            { id: 'k9_i1', etiket: 'Liste', baslik: 'Eksik Çuval Kaydı', icerik: "Depodan çıkan 604 çuval çayın kayıtlarda görünmediği tespit edildi." },
-            { id: 'k9_i2', etiket: 'Not', baslik: 'Masadaki Kod', icerik: "Ahmet'in notunda: 'Kasanın 3 haneli şifresi eksik çuval sayısı: 604' yazılı." },
-            { id: 'k9_i3', etiket: 'Kayıt', baslik: 'Kamyon Fişi', icerik: "Eksik çuvalların Barış Ay'ın anlaştığı nakliye firmasıyla taşındığı görüldü." },
-          ],
-          bulmaca: {
-            tur: 'sifre',
-            etiket: 'Şifre Bulmacası',
-            soru: "Çekmeceyi açmak için notta yazılı olan 3 haneli eksik çuval kodunu (604) gir.",
-            ipucu: "Eksik çuval sayısı 604 olarak yazılmış.",
-            yerTutucu: '3 haneli kod (Örn: 604)',
-            dogruCevaplar: ['604'],
-            hataliMesaj: "Şifre yanlış. Nottaki 604 kodunu gir.",
-            acilanKanitBasligi: 'Kasa Kanıtı: Nakliye Makbuzu',
-            acilanKanit: "Barış Ay'ın gizli sevkiyata ilişkin makbuzu kasada bulundu.",
-          },
-          gerekceler: [
-            { id: 'k9_g1', metin: 'Depodan kaçırılan çay çuvallarının hesabının sorulacak olması' },
-            { id: 'k9_g2', metin: 'Çayın demlenme süresinin uzun olması' },
-            { id: 'k9_g3', metin: 'Yeni bir telefon almak istemesi' },
-          ],
-          dogruKatilId: 'baris_ay',
-          dogruGerekceId: 'k9_g1',
-          yanlisSuclamaMesaji: '604 çuval kaydında kimin adı geçiyor? İpuçlarını incele.',
-          itiraf: {
-            mektupBasligi: 'Çay Kokulu Pişmanlık',
-            katilAdi: 'Barış Ay',
-            vakaAdi: "Trabzon'da Çay Fabrikası",
-            kanitBaglantisi: '604 kodu, nakliye makbuzu ve sevkiyat listesi.',
-            paragraflar: [
-              "Açığı kapatabileceğimi sanmıştım ama müdürün dosyayı açtığını görünce panikledim.",
-              "Gerçeği saklamıyorum; suçumu kabul ediyorum.",
-            ],
-            imza: '— Barış Ay',
-          },
-        },
-        {
-          id: 'kolay_10',
-          seviye: 'kolay',
-          numara: 'K-10',
-          baslik: "Mardin'de Taş Avlu",
-          mekan: 'Artuklu, Mardin — Tarihi Taş Konak Avlusu',
-          maktul: 'Süleyman Kaya (66, Telkari Ustası)',
-          ozet: "Mardin'deki taş avluda telkari ustası Süleyman Kaya bulundu. Yanında kırık bir gümüş tel ve yarım kalmış bir çıraklık belgesi vardı.",
-          supheliler: [
-            { id: 'yusuf_kaya', ad: 'Yusuf Kaya', rol: 'Oğlu', ifade: 'Akşam avluda babasıyla konuştuğunu kabul ediyor.' },
-            { id: 'pelin_ak', ad: 'Pelin Ak', rol: 'Galeri Sahibi', ifade: 'Öğleden sonra ayrıldığını söylüyor.' },
-            { id: 'halil_oz', ad: 'Halil Öz', rol: 'Gümüşçü', ifade: 'Çarşıdaki dükkanında olduğunu iddia ediyor.' },
-          ],
-          ipuclari: [
-            { id: 'k10_i1', etiket: 'Belge', baslik: 'Atölye Devri', icerik: "Süleyman'ın atölyeyi oğluna değil, yıllardır yanında çalışan çırağına bırakmayı kararlaştırdığı görüldü." },
-            { id: 'k10_i2', etiket: 'Tanık', baslik: 'Avlu Kapısı', icerik: "Komşular Yusuf'un babasıyla yüksek sesle tartıştığını ve avludan en son onun çıktığını duydu." },
-            { id: 'k10_i3', etiket: 'İz', baslik: 'Gümüş Tel', icerik: "Yusuf'un ceketinde atölyedeki gümüş işlemeden kalan ince tel parçası bulundu." },
-          ],
-          bulmaca: {
-            tur: 'mantik',
-            etiket: 'Çıkarım Bulmacası',
-            soru: "Avludaki tartışma ve ceketindeki gümüş tel parçası hangi çıkarımı destekliyor?",
-            ipucu: "Atölye devri kararını ve avludan son çıkışı birlikte düşün.",
-            secenekler: [
-              { id: 's1', metin: 'Atölyenin başkasına devredileceğini öğrenen Yusuf tartışma sonrası öfkesine yenildi.' },
-              { id: 's2', metin: 'Avluda hiç gümüş işlenmiyordu.' },
-              { id: 's3', metin: 'Galeri sahibi o gün şehir dışındaydı.' },
-            ],
-            dogruSecenekId: 's1',
-            hataliMesaj: "Atölye devri kararı ve avludan çıkış ipucunu tekrar oku.",
-            acilanKanitBasligi: 'Avlu Kanıtı: Devir Notu',
-            acilanKanit: "Atölyenin devrine ilişkin imzalı kağıt çalışma masasında bulundu.",
-          },
-          gerekceler: [
-            { id: 'k10_g1', metin: 'Baba yadigarı atölyenin kendisine bırakılmayacağını öğrenmesi' },
-            { id: 'k10_g2', metin: 'Havanın serin olması' },
-            { id: 'k10_g3', metin: 'Yeni bir ayakkabı almak istemesi' },
-          ],
-          dogruKatilId: 'yusuf_kaya',
-          dogruGerekceId: 'k10_g1',
-          yanlisSuclamaMesaji: 'Ceketteki gümüş tel ve atölye devri kiminle ilgili?',
-          itiraf: {
-            mektupBasligi: 'Taş Avluda Kalan Ses',
-            katilAdi: 'Yusuf Kaya',
-            vakaAdi: "Mardin'de Taş Avlu",
-            kanitBaglantisi: 'Atölye devir notu, tartışma tanıkları ve gümüş tel izi.',
-            paragraflar: [
-              "Babamın atölyesini başkasına vereceğini duymak beni derinden sarstı ve öfkemi kontrol edemedim.",
-              "Bu ağır yükle yaşamak zor; gerçeği olduğu gibi teslim ediyorum.",
-            ],
-            imza: '— Yusuf Kaya',
-          },
-        },
-      ];
-    }
-
-    function ortaVakalariOlustur() {
-      const senaryolar = [
-        ['orta_01', "Büyükada'da Fayton Bekleyişi", 'Büyükada, İstanbul — Çamlık Yolu Köşkü', 'Refik Tunç (52, Yayınev Editörü)', 'Ebru Tunç', 'Eşi', 'Sarp Aydın', 'Yazar', 'Lale Kara', 'Baskı Sorumlusu', '21:15', '2115', 'Gizli telif sözleşmesinin ortaya çıkması ve alacaklı yazarla yaşanan hesaplaşma'],
-        ['orta_02', "Kastamonu'da Saat Kulesi Gölgesi", 'Merkez, Kastamonu — Eski Han Avlusu', 'Necati Güler (61, Halı Tüccarı)', 'Merve Güler', 'Kızı', 'Cenk Demir', 'Ortak', 'Tuba Ak', 'Muhasebeci', '19:40', '1940', 'Sahte ihracat faturasının denetime takılması ve ortaklık payının gizlenmesi'],
-        ['orta_03', "Amasya'da Yalı Boyu Sessizliği", 'Merkez, Amasya — Yeşilırmak Kenarı Yalı', 'Faruk Öztürk (48, Mimar)', 'Sinem Öztürk', 'Eşi', 'Kaan Demir', 'Müteahhit', 'Esra Bal', 'Danışman', '20:50', '2050', 'Proje onayındaki usulsüzlüğün belediye dosyasına girecek olması'],
-        ['orta_04', "Antalya'da Kaleiçi Mahzeni", 'Kaleiçi, Antalya — Tarihi Şarap Mahzeni', 'Turgut Yılmaz (57, Bağcı)', 'Derya Yılmaz', 'Yeğeni', 'Mert Kaya', 'Satış Müdürü', 'Oya Can', 'Sommelier', '22:10', '2210', 'Rezerv şarap stokunun gizlice satıldığının fark edilmesi'],
-        ['orta_05', "Bursa'da Kozahan Akşamı", 'Osmangazi, Bursa — Kozahan Üst Katı', 'Haluk Şahin (64, İpek Tüccarı)', 'Yasemin Şahin', 'Eşi', 'Bora Öz', 'Tedarikçi', 'Nalan Ak', 'Tasarımcı', '18:45', '1845', 'Sahte ipek kumaş sevkiyatının ortaya çıkması'],
-        ['orta_06', "İzmir'de Asansör Önü", 'Konak, İzmir — Tarihi Asansör Civarı', 'Orhan Aksoy (44, Fotoğrafçı)', 'Gül Aksoy', 'Kız Kardeşi', 'Emre Tan', 'Galeri Müdürü', 'Pınar Su', 'Asistan', '23:05', '2305', 'Sergi gelirlerinin kişisel hesaba aktarılması'],
-        ['orta_07', "Adana'da Seyhan Kıyısı", 'Seyhan, Adana — Nehir Kenarı Kulübü', 'Rıza Demir (50, Pamuk Tüccarı)', 'Aylin Demir', 'Eşi', 'Hakan Öz', 'Nakliyeci', 'Cansu Alp', 'Muhasebeci', '20:20', '2020', 'Tartı kantarındaki hilenin ortaya çıkması'],
-        ['orta_08', "Konya'da Bedesten Geçidi", 'Karatay, Konya — Tarihi Bedesten', 'Sabri Kaya (69, Hattat)', 'Zehra Kaya', 'Torunu', 'Uğur Can', 'Koleksiyoner', 'Funda Ak', 'Restoratör', '17:55', '1755', 'Nadir el yazmasının sahte kopyayla değiştirilmesi'],
-        ['orta_09', "Sivas'ta Taş Han", 'Merkez, Sivas — Tarihi Taş Han', 'Cahit Yılmaz (55, Maden Mühendisi)', 'Sevgi Yılmaz', 'Eşi', 'Tamer Koç', 'Ortak', 'Burcu Gül', 'Analist', '21:30', '2130', 'Ruhsat dosyasındaki eksik raporun ifşa olması'],
-        ['orta_10', "Edirne'de Tunca Köprüsü", 'Merkez, Edirne — Nehir Boyu Evi', 'Yavuz Arslan (47, Tarihçi)', 'Berrak Arslan', 'Eşi', 'Kubilay Öz', 'Sahaf', 'Mina Can', 'Arşivci', '19:15', '1915', 'Çalınan tarihi fermanın satılmak istenmesi'],
-        ['orta_11', "Diyarbakır'da Sur İçi", 'Sur, Diyarbakır — Bazalt Taş Konak', 'Mehmet Ak (62, Kuyumcu)', 'Hülya Ak', 'Eşi', 'Volkan Demir', 'Kalfa', 'Seda Nur', 'Muhasebeci', '20:40', '2040', 'Kasadaki altın gramaj farkının fark edilmesi'],
-        ['orta_12', "Şanlıurfa'da Balıklıgöl Yolu", 'Eyyübiye, Şanlıurfa — Taş Avlulu Ev', 'İsmail Kaya (58, Halıcı)', 'Fatma Kaya', 'Eşi', 'Serhat Öz', 'Tüccar', 'Ece Tan', 'Dokumacı', '18:25', '1825', 'Antika halının izinsiz rehine verilmesi'],
-        ['orta_13', "Kars'ta Ani Yolu", 'Merkez, Kars — Taş Bina Ofisi', 'Tahir Demir (53, Peynir Üreticisi)', 'Pınar Demir', 'Eşi', 'Okan Yılmaz', 'Dağıtımcı', 'Aslı Kaya', 'Veteriner', '22:30', '2230', 'Soğuk hava deposundaki bozulma raporunun gizlenmesi'],
-        ['orta_14', "Rize'de Fırtına Vadisi", 'Çamlıhemşin, Rize — Ahşap Dağ Evi', 'Kamil Şen (60, Orman Mühendisi)', 'Nilüfer Şen', 'Eşi', 'Koray Ak', 'Yüklenici', 'İrem Öz', 'Haritacı', '19:50', '1950', 'Sınır ihlali haritasının ortaya çıkması'],
-        ['orta_15', "Çanakkale'de Kordon Boyu", 'Merkez, Çanakkale — Sahil Apartmanı', 'Sinan Kaya (45, Denizci)', 'Duygu Kaya', 'Eşi', 'Alp Demir', 'Acente Sahibi', 'Melike Su', 'Operasyon Şefi', '21:05', '2105', 'Liman çıkış belgesindeki sahte onay'],
-      ];
-
-      return senaryolar.map((item, idx) => {
-        const [id, baslik, mekan, maktul, s1Ad, s1Rol, s2Ad, s2Rol, s3Ad, s3Rol, saat, sifre, gerekceMetni] = item;
-        const katilId = 'katil_' + s2Ad.toLowerCase().replace(/[^a-zğüşıöç]/gi, '_');
-        const s1Id = 'sup1_' + idx;
-        const s3Id = 'sup3_' + idx;
-        const numStr = 'O-' + String(idx + 1).padStart(2, '0');
-        const buMantıkMi = idx % 2 === 1;
-
-        return {
-          id,
-          seviye: 'orta',
-          numara: numStr,
-          baslik,
-          mekan,
-          maktul,
-          ozet: `${mekan} adresinde ${maktul}, gece saatlerinde şüpheli bir olay sonucu yaşamını yitirdi. Olay yerindeki kayıtlar, ifadelerdeki zaman ve belge çelişkilerini gündeme getirdi.`,
-          supheliler: [
-            { id: s1Id, ad: s1Ad, rol: s1Rol, ifade: `Saat ${saat} öncesinde evinde olduğunu ve kimseyle tartışmadığını söylüyor.` },
-            { id: katilId, ad: s2Ad, rol: s2Rol, ifade: `Olay saatinde bölgede bulunmadığını öne sürüyor ancak kamera ve belge kayıtları farklı bir tablo çiziyor.` },
-            { id: s3Id, ad: s3Ad, rol: s3Rol, ifade: `Akşam saatlerinde dosyaları kontrol edip ayrıldığını belirtiyor.` },
-          ],
-          ipuclari: [
-            { id: `${id}_i1`, etiket: 'Zaman Kaydı', baslik: `${saat} Görüşme İzi`, icerik: `Olay yeri yakınındaki güvenlik ve fiş kayıtları, ${s2Ad}'ın ${saat} civarında olay noktasına yaklaştığını gösteriyor.` },
-            { id: `${id}_i2`, etiket: 'Belge İnceleme', baslik: 'Dosyadaki Tutarsızlık', icerik: `Maktulün çalışma masasında bırakılan notta, ${gerekceMetni.toLowerCase()} ile ilgili kritik bir kayıt yer alıyor.` },
-            { id: `${id}_i3`, etiket: 'İfade Karşılaştırma', baslik: 'Çelişkili Beyan', icerik: `${s2Ad}'ın beyanı, olay saati ve belge hareketleriyle örtüşmüyor.` },
-          ],
-          bulmaca: buMantıkMi
-            ? {
-                tur: 'mantik',
-                etiket: 'Çıkarım Bulmacası',
-                soru: `${s2Ad}'ın bölgede olmadığı iddiası ile ${saat} civarındaki kayıtlar birlikte değerlendirildiğinde hangi çıkarım doğrudur?`,
-                ipucu: `${saat} zaman kaydı ve belge tutarsızlığına odaklan.`,
-                secenekler: [
-                  { id: 'dogru', metin: `${s2Ad} olay saatinde bölgedeydi ve ${gerekceMetni.toLowerCase()} nedeniyle çatışma yaşandı.` },
-                  { id: 'yanlis1', metin: `Olay yerinde hiçbir belge veya kayıt bulunmuyordu.` },
-                  { id: 'yanlis2', metin: `Maktul kendi isteğiyle tüm kayıtları imha etmişti.` },
-                ],
-                dogruSecenekId: 'dogru',
-                hataliMesaj: `Çıkarım hatalı. ${saat} kaydı ile ${s2Ad}'ın ifadesini yeniden karşılaştır.`,
-                acilanKanitBasligi: 'Açığa Çıkan Kanıt: İmzalı Dosya',
-                acilanKanit: `${gerekceMetni} durumunu doğrulayan evrak dosyada bulundu.`,
-              }
-            : {
-                tur: 'sifre',
-                etiket: 'Saat Kodu Şifresi',
-                soru: `Kilitli kasayı açmak için ${saat} saatindeki rakamlardan oluşan 4 haneli kodu (${sifre}) gir.`,
-                ipucu: `${saat} ifadesindeki rakamlar birleştirildiğinde ${sifre} elde edilir.`,
-                yerTutucu: `4 haneli kod (Örn: ${sifre})`,
-                dogruCevaplar: [sifre],
-                hataliMesaj: `Kod hatalı. ${sifre} şifresini kontrol et.`,
-                acilanKanitBasligi: 'Kasa Kanıtı: Gizli Evrak',
-                acilanKanit: `${gerekceMetni} gerçeğini ortaya koyan belge kasadan çıktı.`,
-              },
-          gerekceler: [
-            { id: `${id}_g_dogru`, metin: gerekceMetni },
-            { id: `${id}_g_y1`, metin: 'Hava durumunun ani değişmesi nedeniyle çıkan basit bir anlaşmazlık' },
-            { id: `${id}_g_y2`, metin: 'Yıllar öncesine ait önemsiz bir park yeri tartışması' },
-          ],
-          dogruKatilId: katilId,
-          dogruGerekceId: `${id}_g_dogru`,
-          yanlisSuclamaMesaji: `${s2Ad} ve ${gerekceMetni.toLowerCase()} bağlantısını ipuçlarıyla yeniden doğrula.`,
-          itiraf: {
-            mektupBasligi: `${baslik} — Gerçeğin İtirafı`,
-            katilAdi: s2Ad,
-            vakaAdi: baslik,
-            kanitBaglantisi: `${saat} kaydı, belge tutarsızlığı ve ${gerekceMetni.toLowerCase()}.`,
-            paragraflar: [
-              `Bu mektubu okuyorsanız gerçeklerin üstünü örtemediğimi anlamışsınız demektir. ${gerekceMetni} yüzünden üzerimdeki baskı dayanılmaz hale gelmişti.`,
-              `O gece yaşanan yüzleşmede kontrolümü kaybettim ve telafisi olmayan bir yola girdim. Tüm sorumluluğu kabul ediyorum.`,
-            ],
-            imza: `— ${s2Ad}`,
-          },
-        };
-      });
-    }
-
-    function zorVakalariOlustur() {
-      const senaryolar = [
-        ['zor_01', "Boğaz'da Sisli Yalı Cinayeti", 'Bebek, Beşiktaş — Boğaz Hattı Yalı', 'Selim Karahan (56, Yatırım Danışmanı)', 'Defne Karahan', 'Eşi', 'Kaan Soylu', 'Fon Ortağı', 'Ege Ak', 'Avukat', '23:20', '2320', 'Gizli fon aktarımının SPK dosyasına girecek olması ve ortaklık ihanetinin ortaya çıkması'],
-        ['zor_02', "Kapalıçarşı'da Kilitli Mahzen", 'Fatih, İstanbul — Kapalıçarşı Alt Mahzeni', 'Cengiz Altın (67, Mücevher Eksperi)', 'İrem Altın', 'Kızı', 'Barış Kaya', 'Eksper Yardımcısı', 'Mert Öz', 'Alıcı', '20:15', '2015', 'Sahte sertifikalı taşların ifşa edilecek olması'],
-        ['zor_03', "Uludağ'da Kar Altındaki Kulübe", 'Osmangazi, Bursa — Yüksek Rakımlı Dağ Evi', 'Haldun Demir (49, Teknoloji Girişimcisi)', 'Seda Demir', 'Eşi', 'Deniz Yılmaz', 'Yazılım Ortağı', 'Caner Alp', 'Yatırımcı', '22:45', '2245', 'Kaynak kodun izinsiz devredildiğinin anlaşılması'],
-        ['zor_04', "Efes'te Gece Yarısı Kazı Evi", 'Selçuk, İzmir — Kazı Ekibi Lojmanı', 'Prof. Dr. İlhan Öz (65, Arkeolog)', 'Berna Öz', 'Kızı', 'Tarik Can', 'Araştırma Görevlisi', 'Eren Ak', 'Sponsor', '23:50', '2350', 'Bulunan eser raporunun sahte beyanla değiştirilmesi'],
-        ['zor_05', "Kapadokya'da Yeraltı Şaraplığı", 'Ürgüp, Nevşehir — Kayadan Oyma Mahzen', 'Nuriye Kaya (61, İşletmeci)', 'Kıvanç Kaya', 'Yeğeni', 'Özgür Bal', 'Tedarikçi', 'Melis Nur', 'Rehber', '21:40', '2140', 'Kira ve ortaklık sözleşmesindeki sahte imzanın ortaya çıkması'],
-        ['zor_06', "Ayder'de Fırtınalı Gece", 'Çamlıhemşin, Rize — Yayla Konağı', 'Rüştü Yılmaz (58, Müteahhit)', 'Gözde Yılmaz', 'Eşi', 'Fatih Demir', 'Şantiye Şefi', 'Ozan Su', 'Mimar', '20:05', '2005', 'Denetim tutanağındaki kusurların gizlenmek istenmesi'],
-        ['zor_07', "Halfeti'de Sular Altındaki Ev", 'Halfeti, Şanlıurfa — Nehir Kıyısı Taş Ev', 'Ziya Aksoy (63, Antikacı)', 'Lale Aksoy', 'Eşi', 'Gökhan Öz', 'Koleksiyoner', 'Eda Can', 'Galeri Müdürü', '22:15', '2215', 'Miras belgesinin geçersiz sayılacağının öğrenilmesi'],
-        ['zor_08', "Pamukkale'de Beyaz Teras Villası", 'Pamukkale, Denizli — Termal Konak', 'Ercan Kaya (54, Otelci)', 'Aysu Kaya', 'Eşi', 'Bülent Ak', 'Muhasebe Müdürü', 'Cemre Su', 'Satın Alma', '23:10', '2310', 'Otel kasasındaki zimmet açığının denetimde çıkacak olması'],
-        ['zor_09', "Aspendos'ta Sessiz Nöbet", 'Serik, Antalya — Çiftlik Evi', 'Kenan Demir (60, Ziraat Mühendisi)', 'Şule Demir', 'Eşi', 'Hakan Bal', 'Kooperatif Başkanı', 'Tuğçe Öz', 'Danışman', '19:35', '1935', 'Hibe dosyasındaki usulsüzlüğün ortaya çıkması'],
-        ['zor_10', "Nemrut'ta Gün Batımı Dosyası", 'Kahta, Adıyaman — Yüksek Konak', 'Sami Yılmaz (51, Tarih Araştırmacısı)', 'Bahar Yılmaz', 'Eşi', 'Tolga Kaya', 'Yayıncı', 'Deniz Su', 'Editör', '18:55', '1855', 'Telif haklarının tek taraflı devredilmesi'],
-        ['zor_11', "Akyaka'da Azmak Kıyısı", 'Ula, Muğla — Ahşap Nehir Evi', 'Cemal Ak (59, Tekne Tasarımcısı)', 'İnci Ak', 'Eşi', 'Murat Demir', 'Ortak', 'Selin Öz', 'Mühendis', '21:25', '2125', 'Patent başvurusundaki hak gasbının fark edilmesi'],
-        ['zor_12', "Gümüşlük'te Taş Atölye", 'Bodrum, Muğla — Sahil Atölyesi', 'Vedat Kaya (64, Heykeltıraş)', 'Nil Kaya', 'Eşi', 'Kaan Demir', 'Döküm Ustası', 'Ebru Su', 'Küratör', '22:55', '2255', 'Eserin sahte kalıpla çoğaltıldığının anlaşılması'],
-        ['zor_13', "Assos'ta Liman Sokağı", 'Ayvacık, Çanakkale — Taş Han', 'Fikret Öz (66, Emekli Kaptan)', 'Zeynep Öz', 'Kızı', 'Emre Kaya', 'Acente Sahibi', 'Dilan Ak', 'Gümrükçü', '20:30', '2030', 'Kaçak yük kaydının defterde bulunması'],
-        ['zor_14', "Ihlara'da Kanyon Evi", 'Güzelyurt, Aksaray — Vadi Konağı', 'Mahmut Demir (57, Fotoğraf Sanatçısı)', 'Sena Demir', 'Eşi', 'Alper Kaya', 'Galeri Ortağı', 'Buse Su', 'Baskı Ustası', '21:50', '2150', 'Eser satış gelirlerinin eksik bildirilmesi'],
-        ['zor_15', "Cumalıkızık'ta Arnavut Kaldırımı", 'Yıldırım, Bursa — Tarihi Köy Evi', 'Hüseyin Kaya (68, Restoratör)', 'Merve Kaya', 'Torunu', 'Yasin Öz', 'Müteahhit', 'Ceren Ak', 'Mimar', '19:45', '1945', 'Restorasyon ihalesindeki usulsüzlüğün ortaya çıkması'],
-        ['zor_16', "Harran'da Kubbeli Ev", 'Harran, Şanlıurfa — Tarihi Avlu', 'Abdurrahman Ak (62, Tarım İşletmecisi)', 'Rümeysa Ak', 'Eşi', 'Serkan Öz', 'Tedarikçi', 'Elif Su', 'Ziraatçı', '20:10', '2010', 'Tohum ve gübre ihalesindeki sahte fatura'],
-        ['zor_17', "Boğazköy'de Tablet Arşivi", 'Boğazkale, Çorum — Araştırma Evi', 'Doğan Kaya (55, Epigrafist)', 'Gülşah Kaya', 'Eşi', 'Umut Demir', 'Asistan', 'Nazlı Ak', 'Çevirmen', '22:05', '2205', 'Çeviri notlarının izinsiz yayınlanacak olması'],
-        ['zor_18', "Salda'da Gece Ayazı", 'Yeşilova, Burdur — Göl Kenarı Pansiyon', 'İbrahim Öz (53, İşletmeci)', 'Ayşe Öz', 'Eşi', 'Burak Demir', 'Ortak', 'Pelin Su', 'Muhasebeci', '23:40', '2340', 'Tapu devir yetkisinin iptal edileceğinin öğrenilmesi'],
-        ['zor_19', "Kızkalesi'nde Kıyı Feneri", 'Erdemli, Mersin — Sahil Villası', 'Hasan Kaya (61, Lojistikçi)', 'Sibel Kaya', 'Eşi', 'Onur Öz', 'Gümrükçü', 'Müge Ak', 'Koordinatör', '21:15', '2115', 'Sevkiyat evrakındaki sahte mühür'],
-        ['zor_20', "Karanlık Liman Dosyası", 'Sarıyer, İstanbul — Kıyı Köşkü', 'Orkun Demir (50, Araştırmacı Gazeteci)', 'Deniz Demir', 'Eşi', 'Kaya Aksoy', 'Dosya Kaynağı', 'Aylin Su', 'Editör', '23:55', '2355', 'Yıllardır saklanan yolsuzluk belgesinin manşete taşınacak olması'],
-      ];
-
-      return senaryolar.map((item, idx) => {
-        const [id, baslik, mekan, maktul, s1Ad, s1Rol, s2Ad, s2Rol, s3Ad, s3Rol, saat, sifre, gerekceMetni] = item;
-        const katilId = 'katil_zor_' + idx + '_' + s2Ad.toLowerCase().replace(/[^a-zğüşıöç]/gi, '_');
-        const s1Id = 'z_sup1_' + idx;
-        const s3Id = 'z_sup3_' + idx;
-        const numStr = 'Z-' + String(idx + 1).padStart(2, '0');
-        const buMantıkMi = idx % 2 === 0;
-
-        return {
-          id,
-          seviye: 'zor',
-          numara: numStr,
-          baslik,
-          mekan,
-          maktul,
-          ozet: `${mekan} noktasında ${maktul}, çapraz ifadelerin ve gizli belgelerin iç içe geçtiği karmaşık bir olayda hayatını kaybetti. Katili bulmak için ipuçlarındaki zaman ve belge bağlantısını çözmelisin.`,
-          supheliler: [
-            { id: s1Id, ad: s1Ad, rol: s1Rol, ifade: `Saat ${saat} öncesinde ayrıldığını ve olayla ilgisi olmadığını söylüyor.` },
-            { id: katilId, ad: s2Ad, rol: s2Rol, ifade: `${saat} civarında başka yerde olduğunu savunuyor ancak çapraz kayıtlar aksini gösteriyor.` },
-            { id: s3Id, ad: s3Ad, rol: s3Rol, ifade: `Olay saatinden önce dosyaları teslim ettiğini belirtiyor.` },
-          ],
-          ipuclari: [
-            { id: `${id}_i1`, etiket: 'Çapraz Kayıt', baslik: `${saat} Saat İzleği`, icerik: `${saat} zamanında bölgedeki hareketlilik, ${s2Ad}'ın ifadesiyle doğrudan çelişiyor.` },
-            { id: `${id}_i2`, etiket: 'Gizli Belge', baslik: 'Dosyadaki Kritik Satır', icerik: `İncelenen evrakta ${gerekceMetni.toLowerCase()} ile ilgili kesin kanıt yer alıyor.` },
-            { id: `${id}_i3`, etiket: 'Delil Bağlantısı', baslik: 'Motivasyon İzi', icerik: `Olay yerinde bırakılan iz ve belge akışı, ${gerekceMetni.toLowerCase()} ihtimalini güçlendiriyor.` },
-          ],
-          bulmaca: buMantıkMi
-            ? {
-                tur: 'mantik',
-                etiket: 'Çapraz Çıkarım',
-                soru: `${s2Ad}'ın ${saat} zamanındaki çelişkili ifadesi ve bulunan evrak birlikte ele alındığında hangi çıkarım doğrudur?`,
-                ipucu: `${saat} çelişkisi ve ${gerekceMetni.toLowerCase()} bağlantısını incele.`,
-                secenekler: [
-                  { id: 'dogru', metin: `${s2Ad}, ${gerekceMetni.toLowerCase()} ortaya çıkacağı için olay saatinde yüzleşmeye geldi ve cinayeti işledi.` },
-                  { id: 'yanlis1', metin: `Tüm belgeler maktul tarafından yanlışlıkla silinmişti.` },
-                  { id: 'yanlis2', metin: `Olay saatinde bölgede kimse bulunmuyordu.` },
-                ],
-                dogruSecenekId: 'dogru',
-                hataliMesaj: `Çapraz çıkarım doğrulanamadı. ${saat} ifadesini ve kanıtı tekrar incele.`,
-                acilanKanitBasligi: 'Açığa Çıkan Kanıt: İncelenen Evrak',
-                acilanKanit: `${gerekceMetni} durumunu netleştiren belge dosyaya eklendi.`,
-              }
-            : {
-                tur: 'sifre',
-                etiket: 'Kasa Şifresi',
-                soru: `Kilitli kasayı açmak için ${saat} saatindeki 4 haneli sayısal kodu (${sifre}) gir.`,
-                ipucu: `${saat} saatindeki sayısal karşılık ${sifre}'dir.`,
-                yerTutucu: `4 haneli kod (Örn: ${sifre})`,
-                dogruCevaplar: [sifre],
-                hataliMesaj: `Şifre hatalı. ${sifre} kodunu kontrol et.`,
-                acilanKanitBasligi: 'Kasa Kanıtı: Kritik Belge',
-                acilanKanit: `${gerekceMetni} gerçeğini kanıtlayan belge kasadan çıktı.`,
-              },
-          gerekceler: [
-            { id: `${id}_g_dogru`, metin: gerekceMetni },
-            { id: `${id}_g_y1`, metin: 'Basit bir trafik gecikmesi nedeniyle yaşanan önemsiz tartışma' },
-            { id: `${id}_g_y2`, metin: 'Mevsimsel hava değişikliğine bağlı yanlış anlama' },
-          ],
-          dogruKatilId: katilId,
-          dogruGerekceId: `${id}_g_dogru`,
-          yanlisSuclamaMesaji: `${s2Ad} ve ${gerekceMetni.toLowerCase()} bağlantısını ipuçlarıyla yeniden kontrol et.`,
-          itiraf: {
-            mektupBasligi: `${baslik} — Karanlık İtiraf`,
-            katilAdi: s2Ad,
-            vakaAdi: baslik,
-            kanitBaglantisi: `${saat} çelişkisi ve ${gerekceMetni.toLowerCase()}.`,
-            paragraflar: [
-              `Bu mektup elinize geçtiyse artık saklanacak hiçbir yer kalmadı. ${gerekceMetni} açığa çıkmak üzereydi ve kontrolümü kaybettim.`,
-              `O gece verdiğim karar hayatımı da geri dönülmez biçimde değiştirdi. Gerçeği olduğu gibi kabul ediyorum.`,
-            ],
-            imza: `— ${s2Ad}`,
-          },
-        };
-      });
-    }
-
-    const VAKALAR = [
-      ...kolayVakalariOlustur(),
-      ...ortaVakalariOlustur(),
-      ...zorVakalariOlustur(),
-    ];
-
-    /**
-     * Soru işaretli özel SVG simgesini data URI olarak üretir (favicon, PWA ikonu ve önizleme için).
-     */
-    function soruIsaretliIkonUret(boyut = 192) {
-      const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="${boyut}" height="${boyut}" viewBox="0 0 ${boyut} ${boyut}">
-          <defs>
-            <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#151a24"/>
-              <stop offset="100%" stop-color="#090b0f"/>
-            </linearGradient>
-          </defs>
-          <rect width="${boyut}" height="${boyut}" rx="${Math.round(boyut * 0.22)}" fill="url(#bgGrad)"/>
-          <rect x="${Math.round(boyut * 0.06)}" y="${Math.round(boyut * 0.06)}" width="${Math.round(boyut * 0.88)}" height="${Math.round(boyut * 0.88)}" rx="${Math.round(boyut * 0.18)}" fill="none" stroke="#f59e0b" stroke-width="${Math.max(3, Math.round(boyut * 0.03))}" stroke-opacity="0.65"/>
-          <text x="50%" y="56%" text-anchor="middle" dominant-baseline="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="${Math.round(boyut * 0.54)}" fill="#fbbf24">?</text>
-        </svg>
-      `.trim();
-      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-    }
-
-    /**
-     * Favicon ve dinamik Web App Manifest bağlantısını ekler.
-     */
-    function pwaVeIkonKur() {
-      const ikon192 = soruIsaretliIkonUret(192);
-      const ikon512 = soruIsaretliIkonUret(512);
-
-      const onizlemeImg = document.getElementById('pwaOnizlemeIkon');
-      if (onizlemeImg) {
-        onizlemeImg.src = ikon192;
-      }
-
-      let favLink = document.querySelector('link[rel="icon"]');
-      if (!favLink) {
-        favLink = document.createElement('link');
-        favLink.rel = 'icon';
-        document.head.appendChild(favLink);
-      }
-      favLink.href = ikon192;
-
-      let appleLink = document.querySelector('link[rel="apple-touch-icon"]');
-      if (!appleLink) {
-        appleLink = document.createElement('link');
-        appleLink.rel = 'apple-touch-icon';
-        document.head.appendChild(appleLink);
-      }
-      appleLink.href = ikon192;
-
-      const manifestVerisi = {
-        name: 'Karanlık Dosya — Vaka Arşivi',
-        short_name: 'Karanlık Dosya',
-        description: '45 özgün Türkçe dedektiflik ve bulmaca vakası, rütbe sistemi ve itiraf mektupları.',
-        start_url: './',
-        display: 'standalone',
-        background_color: '#090b0f',
-        theme_color: '#090b0f',
-        lang: 'tr',
-        icons: [
-          {
-            src: ikon192,
-            sizes: '192x192',
-            type: 'image/svg+xml',
-            purpose: 'any maskable',
-          },
-          {
-            src: ikon512,
-            sizes: '512x512',
-            type: 'image/svg+xml',
-            purpose: 'any maskable',
-          },
+    // 10 KOLAY VAKA
+    const EASY_CASES = [
+      {
+        id: "e01", diff: "easy", title: "Kuzguncuk’ta Yarım Kalan Gece",
+        summary: "Antika saatçi Tarık Karahan atölyesinde ölü bulundu. Durmuş duvar saati ve yırtık bir makbuz ilk izleri veriyor.",
+        clues: [
+          "Atölyedeki sarkaçlı saat 22:15’te durmuş; camında darbe izi yok.",
+          "Ortak Kerem Aksoy ifadesinde saat 21:00’de vapura binip Kadıköy’e geçtiğini söyledi.",
+          "Çöp kutusunda 22:05 tarihli, dükkana 400 metre mesafedeki bir büfe fişi bulundu."
         ],
-      };
+        puzzle: {
+          type: "choice",
+          question: "Saat ve fiş ipucuna göre ifadesi çelişen ve olay saatinde yakınlarda olan kimdir?",
+          options: ["Selin Karahan", "Kerem Aksoy", "Mert Demir"],
+          answer: "Kerem Aksoy",
+          hint: "22:05’te büfe fişi varken 21:00’de Kadıköy’e geçtiği iddiası tutarsız."
+        },
+        culprit: "Kerem Aksoy",
+        confession: "Bütün birikimimizi gizli bir hesaba aktardığını o gece öğrendim. Yüzleşince pişmanlık bile duymadı, sadece küçümser gibi güldü. Gözüm karardı."
+      },
+      {
+        id: "e02", diff: "easy", title: "Kütüphanedeki Kilitli Çekmece",
+        summary: "Tarih araştırmacısı Hakan Soylu çalışma odasında baygın bulundu; nadir bir el yazması kayıp. Çekmecede 3 haneli bir şifre var.",
+        clues: [
+          "Hakan’ın masasında 'Kuruluş yılımızın son üç rakamı: 1881’in tersi değil, son üç hanesi' yazılı bir not var.",
+          "Asistan Elif Yılmaz odadan en son çıkan kişi olduğunu kabul etti.",
+          "Baskı makinesinin sayacında 881 rakamı okunuyor."
+        ],
+        puzzle: {
+          type: "input",
+          question: "Not ve sayaçtaki 3 haneli şifre nedir? (Sadece rakam gir)",
+          answer: "881",
+          hint: "1881 yılının son üç rakamı."
+        },
+        culprit: "Elif Yılmaz",
+        confession: "Yıllarca birlikte çalıştık ama tezin tüm emeğini tek başına sahiplendi. O el yazması benim de hakkımdı, almak istedim."
+      },
+      {
+        id: "e03", diff: "easy", title: "Yağmurlu İskele",
+        summary: "Balıkçı teknesi sahibi Osman Kaya iskelede yaralı bulundu. Yağmur gece yarısı 00:00’da başladı.",
+        clues: [
+          "Meteorolojiye göre sağanak yağmur tam 00:00’da başladı ve sabah 05:00’e kadar sürdü.",
+          "Şüpheli Bora Tunç, 'Gece 01:00’de iskeleye yürüdüm, üstüm kuru kaldı ama şemsiyem yoktu' dedi.",
+          "Güvenlik kamerası 00:58’de iskele girişini gösteriyor."
+        ],
+        puzzle: {
+          type: "choice",
+          question: "Hangi ifade gerçek dışı?",
+          options: ["Bora’nın 'üstüm kuru kaldı' sözü", "Yağmurun 05:00’te bitmesi", "Kameranın 00:58’i göstermesi"],
+          answer: "Bora’nın 'üstüm kuru kaldı' sözü",
+          hint: "01:00’de şemsiyesiz yürüyen biri sağanakta kuru kalamaz."
+        },
+        culprit: "Bora Tunç",
+        confession: "Tekne ortaklığındaki payımı vermedi, üstelik beni dolandırıcı diye suçladı. İskelede tartışırken dengesini kaybetti, yardım etmedim."
+      },
+      {
+        id: "e04", diff: "easy", title: "Fırındaki Eksik Tepsi",
+        summary: "Sabah açılan mahalle fırınında özel sipariş pastası kayıp ve kasa zorlanmış.",
+        clues: [
+          "Gece vardiyasında yalnızca çırak Deniz Arslan ve kurye Kaan Yurt çalışıyordu.",
+          "Kaan 03:30’da teslimattan döndüğünü söyledi; fırın kapısı manyetik kilit loguna göre 03:30’da hiç açılmamış.",
+          "Un çuvalının yanında Kaan’ın düşürdüğü teslimat fişi duruyor."
+        ],
+        puzzle: {
+          type: "choice",
+          question: "Kayıtlarla çelişen kişi kimdir?",
+          options: ["Deniz Arslan", "Kaan Yurt", "Fırın Sahibi"],
+          answer: "Kaan Yurt",
+          hint: "Kapı logu 03:30’da açılma kaydetmemiş."
+        },
+        culprit: "Kaan Yurt",
+        confession: "Ay sonunu getiremiyordum, bir gecelik açık aradım. Yakalanacağımı anlayınca panikledim."
+      },
+      {
+        id: "e05", diff: "easy", title: "Sera’daki Kırık Saksı",
+        summary: "Botanikçi Leyla Güneş serasında değer verilen nadir orkide devrilmiş ve anahtarlık düşmüş.",
+        clues: [
+          "Anahtarlıkta 'A-14' yazan bir otel odası kartı asılı.",
+          "Bahçıvan Cemal Öztürk o gün izinli olduğunu söyledi.",
+          "Sera defterinde 16:20’de 'A-14 odasından gelen misafirle görüşüldü' notu var."
+        ],
+        puzzle: {
+          type: "input",
+          question: "Anahtarlıktaki oda kodu nedir? (Örn: A-14)",
+          answer: "A-14",
+          hint: "Nottaki ve anahtarlıktaki kodu kontrol et."
+        },
+        culprit: "Cemal Öztürk",
+        confession: "İzinliymişim gibi gösterip seradaki özel örneği gizlice kaçırmak istedim. Karşıma çıkınca işler ters gitti."
+      },
+      {
+        id: "e06", diff: "easy", title: "Son Metro Bileti",
+        summary: "Gece 23:45’te istasyonda bir evrak çantası unutuldu ve içindeki flash bellek alındı.",
+        clues: [
+          "İstasyon turnikesi 23:40’ta tek bir geçiş kaydetmiş.",
+          "Şüpheli Arda Keskin, 'Ben 22:10’da evdeyddim, hiç dışarı çıkmadım' dedi.",
+          "Çantanın yanında Arda’nın isminin yazılı olduğu kahve bardağı bulundu."
+        ],
+        puzzle: {
+          type: "choice",
+          question: "Evde olduğunu söyleyen ama iz bırakan kişi kimdir?",
+          options: ["Arda Keskin", "Gişe Görevlisi", "Temizlikçi"],
+          answer: "Arda Keskin",
+          hint: "Bardaktaki isme ve 23:40 turnike kaydına bak."
+        },
+        culprit: "Arda Keskin",
+        confession: "Projeyi benden önce teslim etmek için o belleğe ihtiyacım vardı. Tek bir anlık hırsla yaptım."
+      },
+      {
+        id: "e07", diff: "easy", title: "Sahafın Gizli Ayraçları",
+        summary: "Eski kitapçı Murat Akın’ın dükkanındaki kasadan nadir bir tablo çalındı.",
+        clues: [
+          "Kasanın şifresi sayfanın ortasındaki yırtık notta '7 + 8' olarak işaretlenmiş.",
+          "Çalışan İpek Yılmaz şifreyi bilmediğini öne sürdü.",
+          "İpek’in defterinde aynı toplama işlemi ve altında '15' yazılı."
+        ],
+        puzzle: {
+          type: "input",
+          question: "7 + 8 işleminin sonucu olan şifre kaçtır?",
+          answer: "15",
+          hint: "Basit toplama işlemini yap."
+        },
+        culprit: "İpek Yılmaz",
+        confession: "Bana yıllarca düşük ücret ödedi, o tablo benim emeğimin karşılığıydı sandım."
+      },
+      {
+        id: "e08", diff: "easy", title: "Kıyıdaki Deniz Feneri",
+        summary: "Fener bekçisi Haluk Demir sabah vardiyasında bulunamadı; fener lambası söndürülmüş.",
+        clues: [
+          "Lamba 02:00’de manuel olarak kapatılmış.",
+          "Tekneci Sinan Kaya sabaha kadar kıyıya hiç yanaşmadığını söyledi.",
+          "Kıyıdaki kumda Sinan’ın teknesinin lastik izi net şekilde görülüyor."
+        ],
+        puzzle: {
+          type: "choice",
+          question: "Kıyıya yanaşmadığını söyleyen şüpheli kimdir?",
+          options: ["Sinan Kaya", "Haluk Demir", "Sahil Güvenlik"],
+          answer: "Sinan Kaya",
+          hint: "Kumdaki tekne izini incele."
+        },
+        culprit: "Sinan Kaya",
+        confession: "Fener ışığı kaçak rotamızı açığa çıkarıyordu. Söndürmeye gittiğimde Haluk ile karşılaştık."
+      },
+      {
+        id: "e09", diff: "easy", title: "Müzik Stüdyosundaki Kayıt",
+        summary: "Albüm kaydı silinen prodüktör Caner Özdemir stüdyoda tek başına kalmıştı.",
+        clues: [
+          "Kayıt masasına şifre girilen son saat 21:30.",
+          "Ses mühendisi Pelin Aydın o saatte konser salonunda olduğunu söyledi.",
+          "Konser bileti 19:00 matinesine ait ve kullanılmış."
+        ],
+        puzzle: {
+          type: "choice",
+          question: "İfadesi biletle çelişen kişi kimdir?",
+          options: ["Pelin Aydın", "Caner Özdemir", "Güvenlik"],
+          answer: "Pelin Aydın",
+          hint: "Bilet saatine dikkat et."
+        },
+        culprit: "Pelin Aydın",
+        confession: "Parçanın haklarını benden habersiz devretmeye kalktı. Kaydı sildim ama ortalık bu kadar karışsın istemezdim."
+      },
+      {
+        id: "e10", diff: "easy", title: "Bahçe Kulübesindeki Anahtar",
+        summary: "Malikanedeki tohum kasası açılmış ve değerli soğanlar alınmış.",
+        clues: [
+          "Kulübe kapısındaki asma kilit 4 haneli: '2026 - 26' yazıyor.",
+          "Bahçıvan Tolga Şahin kilidi açamadığını söyledi.",
+          "Çıkarma işleminin sonucu anahtarlıkta kazınmış."
+        ],
+        puzzle: {
+          type: "input",
+          question: "2026 - 26 işleminin sonucu nedir?",
+          answer: "2000",
+          hint: "2026’dan 26 çıkar."
+        },
+        culprit: "Tolga Şahin",
+        confession: "Bütün emeklerimi yok sayıp beni işten çıkarmak istedi. Son bir kez hakkımı almak istedim."
+      }
+    ];
 
+    // 15 ORTA VAKA
+    const MEDIUM_CASES = [
+      {
+        id: "m01", diff: "medium", title: "Boğaz Hattında Gece Yarısı",
+        summary: "İş insanı Tarık Sarıoğlu yalısında ölü bulundu. Kasadaki zarf kayıp ve güvenlik kaydı 23:10’da kesilmiş.",
+        clues: [
+          "Avukat Burak Yalçın 22:45’te yalıdan ayrıldığını, köprü trafiğine takılmadan 23:15’te Levent’te olduğunu söyledi.",
+          "Yalı ile Levent arası normal trafikte en az 35 dakika sürüyor.",
+          "Kasanın tuş takımında yalnızca 3, 7 ve 9 rakamlarında parmak izi var; zarfın tutarı 397 bin TL."
+        ],
+        puzzle: {
+          type: "choice",
+          question: "Süre ve parmak izi analizine göre fail kimdir?",
+          options: ["Burak Yalçın", "Yalı Kâhyası", "Gece Bekçisi"],
+          answer: "Burak Yalçın",
+          hint: "22:45’ten 23:15’e 30 dakikada Levent’e varması süreyle çelişiyor."
+        },
+        culprit: "Burak Yalçın",
+        confession: "Yıllarca sadakatle savunduğum adam, tüm hisseleri tek bir imzayla başkasının üzerine geçirdi. O gece yüzleşmeye gittim."
+      },
+      {
+        id: "m02", diff: "medium", title: "Eski Matbaadaki Kırmızı Mürekkep",
+        summary: "Matbaa sahibi Necati Kılıç arşiv odasında bulundu; elinde kırmızı mürekkep lekesi var.",
+        clues: [
+          "Kırmızı mürekkep şişesi yalnızca üst rafta duruyor ve boyu 1.85 m olmayan biri uzanamaz.",
+          "Dizgi ustası Ozan Kara 1.68 m boyunda olduğunu belirtti.",
+          "Mürekkep lekesi Necati’nin sağ omzunda, üstten damlamış şekilde."
+        ],
+        puzzle: {
+          type: "choice",
+          question: "Boy ve damla yönü hangi şüpheliyi işaret eder?",
+          options: ["Ozan Kara", "Yüksek Boylu Ortak", "Kurye"],
+          answer: "Ozan Kara",
+          hint: "1.68 m boyundaki biri üst raftaki şişeye doğrudan uzanamaz; sahne kurgulanmış olabilir mi?"
+        },
+        culprit: "Ozan Kara",
+        confession: "Matbaayı satıp hepimizi ortada bırakacaktı. Mürekkebi kendi üstüne döküp kaza süsü verdim ama panikten her şeyi elime yüzüme bulaştırdım."
+      },
+      {
+        id: "m03", diff: "medium", title: "Çay Bahçesindeki İki Fincan",
+        summary: "Adada düzenlenen toplantı sonrası danışman Serhat Aydın fenalaştı. İki çay fincanından birine acı badem özü karışmış.",
+        clues: [
+          "Garson masaya iki çay bıraktı: soldakine şeker atıldı, sağdakine limon sıkıldı.",
+          "Serhat çayını her zaman şekerli içer; limonlu çayı içen konuk Seda Akman masadan erken kalktı.",
+          "Zehir, şekerli fincanın dibinde tortu halinde bulundu."
+        ],
+        puzzle: {
+          type: "choice",
+          question: "Zehirli fincan hangisiydi ve kime yönelikti?",
+          options: ["Şekerli fincan — Serhat’a yönelikti", "Limonlu fincan — Seda’ya yönelikti", "İkisi de zehirsizdi"],
+          answer: "Şekerli fincan — Serhat’a yönelikti",
+          hint: "Serhat çayını şekerli içiyordu ve tortu şekerli fincandaydı."
+        },
+        culprit: "Seda Akman",
+        confession: "Aile şirketimizi batıran o hatalı raporu bilerek onaylamıştı. Masadan kalkarken fincanına damlattım."
+      },
+      {
+        id: "m04", diff: "medium", title: "Saat Kulesindeki Not",
+        summary: "Saat ustası Ekrem Taş atölyede ölü bulundu; yanında 'Akrep 4’te, yelkovan 12’de' yazılı bir not var.",
+        clues: [
+          "Not, buluşma veya olay saatini tarif ediyor.",
+          "Şüpheli Murat Demir saat 04:00’te uyuduğunu söyledi.",
+          "Atölye kapısındaki zil 04:02’de çalmış."
+        ],
+        puzzle: {
+          type: "input",
+          question: "Akrep 4’te, yelkovan 12’de ise saat kaçtır? (Örn: 04:00)",
+          answer: "04:00",
+          hint: "Yelkovan 12’deyken dakika 00 olur."
+        },
+        culprit: "Murat Demir",
+        confession: "Benden çaldığı tasarımı kendi adına tescil ettirecekti. Gece yarısından sonra tam 04:00’te kapısına dayandım."
+      },
+      {
+        id: "m05", diff: "medium", title: "Oteldeki Yedek Anahtar",
+        summary: "402 numaralı odadaki iş kadını Aslıhan Korkmaz kayıp; odada boğuşma izi var.",
+        clues: [
+          "402’nin elektronik kilidi o gece yalnızca 'MASTER-02' koduyla açılmış.",
+          "Resepsiyonist Volkan Çelik gece vardiyasındaydı.",
+          "Oda servisi 01:15’te kapıyı çaldığında içeriden ses gelmemiş."
+        ],
+        puzzle: {
+          type: "choice",
+          question: "Kilit kaydı kime işaret ediyor?",
+          options: ["Volkan Çelik", "Temizlik Şefi", "Komşu Oda"],
+          answer: "Volkan Çelik",
+          hint: "Master kodu gece vardiyasındaki görevlinin yetkisinde."
+        },
+        culprit: "Volkan Çelik",
+        confession: "Bana iftira atıp işimden ettirdi. O gece odasına girdiğimde tüm öfkem bir anda boşaldı."
+      },
+      ...Array.from({ length: 10 }, (_, idx) => {
+        const n = idx + 6;
+        const names = [
+          ["Cemre Yıldız", "Tamer Koç", "Nihal Demir"],
+          ["Kaan Polat", "Ebru Kaya", "Sarp Arslan"],
+          ["Yasemin Öz", "Fırat Güneş", "Berrak Ak"],
+          ["Onur Çetin", "Derya Tekin", "Mertcan Şen"],
+          ["İrem Kara", "Hakan Uçar", "Zeynep Bal"],
+          ["Tolga Aydın", "Melis Kurt", "Emre Yalçın"],
+          ["Gökçe Demir", "Barış Koç", "Pınar Sarı"],
+          ["Kerem Taş", "Defne Öz", "Umut Kaya"],
+          ["Selin Arslan", "Cenk Yılmaz", "Aylin Bulut"],
+          ["Deniz Korkmaz", "Ege Acar", "Bahar Tunç"]
+        ][idx];
+        const code = String(120 + n * 13);
+        return {
+          id: `m${String(n).padStart(2, "0")}`,
+          diff: "medium",
+          title: `Dosya #M${n}: Sisli Liman Sırrı`,
+          summary: `Liman deposunda bulunan ${names[0]} ile ilgili incelemede kilitli kasa ve çelişkili tanık ifadeleri öne çıkıyor.`,
+          clues: [
+            `Depo giriş defterinde son kayıt saat 22:${10 + n} olarak görünüyor.`,
+            `${names[1]} o saatte liman dışında olduğunu söyledi ancak fişi 22:${15 + n} tarihli.`,
+            `Kasada bulunan şifre notunda '${code}' sayısı işaretlenmiş.`
+          ],
+          puzzle: {
+            type: "input",
+            question: `Kasada işaretli şifre kodu nedir? (${code})`,
+            answer: code,
+            hint: `Üçüncü ipucundaki sayıyı gir: ${code}`
+          },
+          culprit: names[1],
+          confession: `Yıllarca sakladığım sırrı açığa çıkarmakla tehdit etti. O gece depoda tartışırken kontrolümü kaybettim.`
+        };
+      })
+    ];
+
+    // 20 ZOR VAKA
+    const HARD_CASES = [
+      {
+        id: "h01", diff: "hard", title: "Karanlık Stüdyodaki Üç Tanık",
+        summary: "Gece yayın yapan radyo sunucusu Yiğit Karaman stüdyoda ölü bulundu. Elektrik 23:20’de kesilmiş.",
+        clues: [
+          "Teknisyen Alperen Deniz: '23:15’te sigortayı kontrol ettim, ışıklıydı.'",
+          "Yapımcı Sibel Ersoy: '23:25’te stüdyo kapısından çıktım, Yiğit hayattaydı.'",
+          "Ses kaydı logu 23:18’de mikrofonun kapandığını ve ardından tek bir ağır darbe sesini kaydetmiş."
+        ],
+        puzzle: {
+          type: "choice",
+          question: "Ses logu ve ifadelere göre kimin anlatımı çelişiyor?",
+          options: ["Sibel Ersoy", "Alperen Deniz", "İkisi de doğru"],
+          answer: "Sibel Ersoy",
+          hint: "Mikrofon 23:18’de kapanmış ve darbe sesi kaydedilmiş; 23:25’te hala hayatta olması zor."
+        },
+        culprit: "Sibel Ersoy",
+        confession: "Canlı yayında beni küçük düşürüp tüm projeyi elinden almaya kalktı. O an gözüm hiçbir şeyi görmedi."
+      },
+      {
+        id: "h02", diff: "hard", title: "Buzdolabındaki Saat Farkı",
+        summary: "Kimyager Selim Aydın laboratuvarda ölü bulundu. Saati 01:40’ta durmuş, ancak klima kaydı 03:10’da kapanmış.",
+        clues: [
+          "Selim’in kol saati su geçirmez değil ve lavaboya düşmüş.",
+          "Laboratuvar asistanı Mertcan Kılıç 01:30’da ayrıldığını söyledi.",
+          "03:10’da kartlı geçiş sistemi içeride tek bir çıkış kaydetmiş."
+        ],
+        puzzle: {
+          type: "choice",
+          question: "03:10’da içeriden çıkan kişi kimdir?",
+          options: ["Mertcan Kılıç", "Gece Bekçisi", "Kimse çıkmamış"],
+          answer: "Mertcan Kılıç",
+          hint: "Saat 01:40’ta durmuş olsa da kapı kaydı 03:10’daki çıkışı gösteriyor."
+        },
+        culprit: "Mertcan Kılıç",
+        confession: "İki yıl boyunca tüm deneyleri ben yaptım, o ise adını ilk sıraya yazdı. Hakkımı istemeye gittiğimde kavga çıktı."
+      },
+      {
+        id: "h03", diff: "hard", title: "Ters Yazılmış Vasiyet",
+        summary: "Koleksiyoner Cahit Demir’in çalışma odasında kasanın şifresi aynaya ters yazılmış bir notla bırakılmış.",
+        clues: [
+          "Aynadaki yansıma düzeltildiğinde '946' rakamları okunuyor.",
+          "Yeğeni Tarık Demir kasadan hiç haberi olmadığını iddia etti.",
+          "Kasanın içinden Tarık’ın borç senetleri çıktı."
+        ],
+        puzzle: {
+          type: "input",
+          question: "Aynadaki ters notun gerçek şifresi nedir?",
+          answer: "946",
+          hint: "946 sayısını gir."
+        },
+        culprit: "Tarık Demir",
+        confession: "Borçlarım yüzünden beni mirasından sileceğini söyledi. Kasadaki senetleri almak isterken yakalandım."
+      },
+      ...Array.from({ length: 17 }, (_, idx) => {
+        const n = idx + 4;
+        const set = [
+          ["Kaan Demir", "Sude Kaya", "Bora Ak"],
+          ["Emirhan Öz", "Ceren Bal", "Deniz Taş"],
+          ["Tuna Yılmaz", "İlayda Koç", "Arda Şen"],
+          ["Kuzey Acar", "Nazlı Güneş", "Mertcan Öz"],
+          ["Doruk Kaya", "Eylül Demir", "Caner Ak"],
+          ["Rüzgar Tekin", "Melisa Kara", "Yavuz Can"],
+          ["Ömer Faruk", "Zehra Polat", "Burak Şen"],
+          ["Alaz Yıldız", "Damla Kurt", "Sarp Kaya"],
+          ["Eren Bulut", "Sıla Aydın", "Kaan Koç"],
+          ["Tarik Öz", "Buse Demir", "Emre Taş"],
+          ["Mertcan Bal", "Dilara Çelik", "Onur Kaya"],
+          ["Cemil Arslan", "Nisa Korkmaz", "Bora Yılmaz"],
+          ["Hakan Demir", "Esra Kaya", "Kaan Polat"],
+          ["Selçuk Öz", "Gamze Aydın", "Emre Kara"],
+          ["Yiğit Taş", "Cansu Demir", "Kaan Şen"],
+          ["Oğuz Kaya", "İrem Yılmaz", "Bora Demir"],
+          ["Tamer Öz", "Selin Kaya", "Kaan Ak"]
+        ][idx];
+        const code = String(400 + n * 19);
+        return {
+          id: `h${String(n).padStart(2, "0")}`,
+          diff: "hard",
+          title: `Dosya #Z${n}: Gece Vardiyasındaki Gölge`,
+          summary: `${set[0]} ile ilgili karmaşık dosyada iki farklı zaman çizelgesi ve şifreli bir kayıt bulunuyor.`,
+          clues: [
+            `İlk kamera 23:${10 + (n % 35)}’te girişi, ikinci kayıt ise 23:${12 + (n % 35)}’te çıkışı gösteriyor.`,
+            `${set[1]} olay anında şehir merkezinde olduğunu öne sürdü fakat telefon sinyali olay bölgesinde.`,
+            `Şifreli dosyadaki kilit kodu: ${code}.`
+          ],
+          puzzle: {
+            type: "input",
+            question: `Kilitli dosyayı açmak için kodu gir (${code}):`,
+            answer: code,
+            hint: `İpucu kodunu yaz: ${code}`
+          },
+          culprit: set[1],
+          confession: `Yıllardır saklanan bir ihanetin bedelini o gece ödedik. Kaçmak yerine gerçeği kabulleniyorum.`
+        };
+      })
+    ];
+
+    const ALL_CASES = [...EASY_CASES, ...MEDIUM_CASES, ...HARD_CASES];
+
+    const STORAGE_KEY = "karanlik_dosya_state_v1";
+
+    function loadState() {
       try {
-        const blob = new Blob([JSON.stringify(manifestVerisi)], { type: 'application/manifest+json' });
-        const manifestUrl = URL.createObjectURL(blob);
-        let manifestLink = document.querySelector('link[rel="manifest"]');
-        if (!manifestLink) {
-          manifestLink = document.createElement('link');
-          manifestLink.rel = 'manifest';
-          document.head.appendChild(manifestLink);
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            detectiveName: parsed.detectiveName || "Dedektif",
+            solvedIds: Array.isArray(parsed.solvedIds) ? parsed.solvedIds : [],
+            tutorialDone: Boolean(parsed.tutorialDone)
+          };
         }
-        manifestLink.href = manifestUrl;
-      } catch (hata) {
-        console.warn('Manifest bağlantısı oluşturulamadı:', hata);
-      }
+      } catch (e) {}
+      return { detectiveName: "Dedektif", solvedIds: [], tutorialDone: false };
+    }
 
-      window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        siteDurumu.kurulumIstemi = e;
+    let state = loadState();
+    let currentDifficulty = "all";
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getRank(solvedCount) {
+      let current = RANKS[0];
+      for (const r of RANKS) {
+        if (solvedCount >= r.min) current = r;
+      }
+      return current;
+    }
+
+    function getNextRankText(solvedCount) {
+      const next = RANKS.find((r) => r.min > solvedCount);
+      if (!next) return "En yüksek rütbeye ulaştın!";
+      return `Sonraki rütbe (${next.title}) için ${next.min - solvedCount} vaka daha çöz.`;
+    }
+
+    function updateHeaderAndStats() {
+      const solvedCount = state.solvedIds.length;
+      const rank = getRank(solvedCount);
+      const easySolved = EASY_CASES.filter((c) => state.solvedIds.includes(c.id)).length;
+      const medHardSolved = [...MEDIUM_CASES, ...HARD_CASES].filter((c) =>
+        state.solvedIds.includes(c.id)
+      ).length;
+
+      document.getElementById("headerDetectiveName").textContent = state.detectiveName || "Dedektif";
+      document.getElementById("headerRank").textContent = rank.title;
+      document.getElementById("profileRank").textContent = rank.title;
+      document.getElementById("nextRankInfo").textContent = getNextRankText(solvedCount);
+      document.getElementById("detectiveInput").value =
+        state.detectiveName === "Dedektif" ? "" : state.detectiveName;
+
+      document.getElementById("statSolved").textContent = `${solvedCount}/45`;
+      document.getElementById("statEasy").textContent = `${easySolved}/10`;
+      document.getElementById("statMedHard").textContent = `${medHardSolved}/35`;
+    }
+
+    function saveDetectiveName() {
+      const val = document.getElementById("detectiveInput").value.trim();
+      state.detectiveName = val || "Dedektif";
+      saveState();
+      updateHeaderAndStats();
+    }
+
+    function switchView(viewName) {
+      document.querySelectorAll("main > section").forEach((sec) => {
+        sec.classList.add("hidden-view");
       });
-    }
+      document.getElementById(`view-${viewName}`).classList.remove("hidden-view");
 
-    /**
-     * Çözülen vaka sayısına göre mevcut rütbe nesnesini döndürür.
-     */
-    function rutbeBilgisiGetir(cozulenSayisi) {
-      return (
-        RUTBE_BASAMAKLARI.find((r) => cozulenSayisi >= r.min && cozulenSayisi <= r.max) ||
-        RUTBE_BASAMAKLARI[0]
-      );
-    }
-
-    /**
-     * localStorage kayıtlarını yükler.
-     */
-    function kayitlariYukle() {
-      try {
-        const ad = localStorage.getItem(KAYIT_ANAHTARLARI.DEDEKTIF_ADI);
-        if (ad && ad.trim()) {
-          siteDurumu.dedektifAdi = ad.trim();
-        }
-      } catch (hata) {
-        console.error('Dedektif adı okunamadı:', hata);
-      }
-
-      try {
-        const ham = localStorage.getItem(KAYIT_ANAHTARLARI.COZULEN_VAKALAR);
-        if (ham) {
-          const parsed = JSON.parse(ham);
-          if (parsed && typeof parsed === 'object') {
-            siteDurumu.cozulenVakalar = parsed;
-          }
-        }
-      } catch (hata) {
-        console.error('Çözülen vakalar okunamadı:', hata);
-      }
-
-      try {
-        siteDurumu.egitimTamamlandi = localStorage.getItem(KAYIT_ANAHTARLARI.EGITIM_TAMAMLANDI) === 'true';
-      } catch (hata) {
-        console.error('Eğitim durumu okunamadı:', hata);
-      }
-    }
-
-    /**
-     * Dedektif adını kaydeder ve üst şeridi günceller.
-     */
-    function dedektifAdiniKaydet(yeniAd) {
-      const temizAd = String(yeniAd || '').trim();
-      siteDurumu.dedektifAdi = temizAd || 'Dedektif Misafir';
-      try {
-        localStorage.setItem(KAYIT_ANAHTARLARI.DEDEKTIF_ADI, siteDurumu.dedektifAdi);
-      } catch (hata) {
-        console.error('Dedektif adı kaydedilemedi:', hata);
-      }
-      ustBilgiyiGuncelle();
-    }
-
-    /**
-     * Çözülen vakayı ve itiraf mektubunu localStorage'a kaydeder.
-     */
-    function vakayiKaydet(vaka) {
-      const tarih = new Date().toLocaleString('tr-TR', {
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.view === viewName);
       });
 
-      siteDurumu.cozulenVakalar[vaka.id] = {
-        vakaId: vaka.id,
-        seviye: vaka.seviye,
-        numara: vaka.numara,
-        baslik: vaka.baslik,
-        mekan: vaka.mekan,
-        katil: vaka.itiraf.katilAdi,
-        cozulmeTarihi: tarih,
-        itiraf: vaka.itiraf,
-      };
-
-      try {
-        localStorage.setItem(KAYIT_ANAHTARLARI.COZULEN_VAKALAR, JSON.stringify(siteDurumu.cozulenVakalar));
-      } catch (hata) {
-        console.error('Vaka kaydedilemedi:', hata);
-      }
-      ustBilgiyiGuncelle();
+      if (viewName === "cases") renderCases();
+      if (viewName === "archive") renderArchive();
     }
 
-    function egitimiTamamlandiSay() {
-      siteDurumu.egitimTamamlandi = true;
-      try {
-        localStorage.setItem(KAYIT_ANAHTARLARI.EGITIM_TAMAMLANDI, 'true');
-      } catch (hata) {
-        console.error('Eğitim durumu kaydedilemedi:', hata);
-      }
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+
+    function diffLabel(diff) {
+      if (diff === "easy") return "Kolay";
+      if (diff === "medium") return "Orta";
+      return "Zor";
     }
 
-    function ustBilgiyiGuncelle() {
-      const cozulenSayisi = Object.keys(siteDurumu.cozulenVakalar).length;
-      const rutbe = rutbeBilgisiGetir(cozulenSayisi);
+    function renderHomeDifficultyCards() {
+      const configs = [
+        { key: "easy", title: "Kolay Seviye (10 Vaka)", desc: "Net ipuçları ve temel mantık/şifre bulmacaları." },
+        { key: "medium", title: "Orta Seviye (15 Vaka)", desc: "Çelişkili ifadeler, saat analizleri ve ipucu bağlantıları." },
+        { key: "hard", title: "Zor Seviye (20 Vaka)", desc: "Çoklu kanıt, zaman çizelgesi ve derin çıkarım dosyaları." }
+      ];
 
-      const menuSayac = document.getElementById('menuCozulenSayisi');
-      if (menuSayac) menuSayac.textContent = String(cozulenSayisi);
-
-      const adEl = document.getElementById('ustDedektifAdi');
-      if (adEl) adEl.textContent = siteDurumu.dedektifAdi;
-
-      const rutbeEl = document.getElementById('ustDedektifRutbe');
-      if (rutbeEl) rutbeEl.textContent = rutbe.ad;
-
-      const girisEl = document.getElementById('hizliDedektifGiris');
-      if (girisEl && document.activeElement !== girisEl) {
-        girisEl.value = siteDurumu.dedektifAdi === 'Dedektif Misafir' ? '' : siteDurumu.dedektifAdi;
-      }
-    }
-
-    function menuDurumunuGuncelle() {
-      const aktif = siteDurumu.aktifSayfa === 'vaka-detay' ? 'vakalar' : siteDurumu.aktifSayfa;
-      document.querySelectorAll('.menu-baglanti').forEach((btn) => {
-        const navKey = btn.getAttribute('data-nav');
-        if (navKey === aktif) {
-          btn.className = 'menu-baglanti rounded-xl border border-amber-500/50 bg-amber-500/15 px-3 py-2 text-xs font-semibold text-amber-300 transition hover:bg-amber-500/25 sm:text-sm';
-        } else {
-          btn.className = 'menu-baglanti rounded-xl border border-dosya-700 bg-dosya-850 px-3 py-2 text-xs font-medium text-slate-300 transition hover:border-amber-500/40 hover:text-amber-300 sm:text-sm';
-        }
-      });
-    }
-
-    function sayfayaGit(sayfaAdi, vakaId = null) {
-      siteDurumu.aktifSayfa = sayfaAdi;
-      if (vakaId) siteDurumu.seciliVakaId = vakaId;
-      ustBilgiyiGuncelle();
-      menuDurumunuGuncelle();
-
-      const kok = document.getElementById('sayfaKok');
-      if (!kok) return;
-
-      if (sayfaAdi === 'vakalar') {
-        vakalarSayfasiniCiz(kok);
-      } else if (sayfaAdi === 'vaka-detay' && siteDurumu.seciliVakaId) {
-        vakaDetaySayfasiniCiz(kok, siteDurumu.seciliVakaId);
-      } else if (sayfaAdi === 'egitim') {
-        egitimSayfasiniCiz(kok);
-      } else if (sayfaAdi === 'arsiv') {
-        arsivSayfasiniCiz(kok);
-      } else {
-        siteDurumu.aktifSayfa = 'ana-sayfa';
-        menuDurumunuGuncelle();
-        anaSayfayiCiz(kok);
-      }
-    }
-
-    /**
-     * ANA SAYFA
-     */
-    function anaSayfayiCiz(kok) {
-      const cozulenSayisi = Object.keys(siteDurumu.cozulenVakalar).length;
-      const rutbe = rutbeBilgisiGetir(cozulenSayisi);
-
-      const kolayCozulen = VAKALAR.filter((v) => v.seviye === 'kolay' && siteDurumu.cozulenVakalar[v.id]).length;
-      const ortaCozulen = VAKALAR.filter((v) => v.seviye === 'orta' && siteDurumu.cozulenVakalar[v.id]).length;
-      const zorCozulen = VAKALAR.filter((v) => v.seviye === 'zor' && siteDurumu.cozulenVakalar[v.id]).length;
-
-      kok.innerHTML = `
-        <section class="sayfa-anim space-y-8">
-          <div class="rounded-3xl border border-dosya-700 bg-gradient-to-br from-dosya-900 via-dosya-850 to-dosya-950 p-6 shadow-2xl sm:p-10">
-            <div class="grid grid-cols-1 gap-8 lg:grid-cols-3 lg:items-center">
-              <div class="space-y-4 lg:col-span-2">
-                <span class="inline-flex items-center gap-2 rounded-full border border-amber-500/35 bg-amber-500/10 px-3.5 py-1 text-xs font-semibold text-amber-300">
-                  ? Karanlık Dosya • 45 Türkçe Gizem Vakası
-                </span>
-                <h1 class="text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
-                  İpuçlarını Birleştir, Rütbe Atla, İtiraf Mektuplarını Aç
-                </h1>
-                <p class="text-sm leading-relaxed text-slate-300 sm:text-lg">
-                  Kolay (10), Orta (15) ve Zor (20) olmak üzere 45 özgün Türkçe vakayı çöz; kendi dedektif adınla rütbe atla ve katilin cinayet nedenini anlatan itiraf mektuplarını arşivine kaydet.
-                </p>
-                <div class="flex flex-wrap items-center gap-3 pt-2">
-                  <button id="heroKolayBtn" type="button" class="rounded-xl bg-amber-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg transition hover:bg-amber-400">
-                    Kolay (10)
-                  </button>
-                  <button id="heroOrtaBtn" type="button" class="rounded-xl border border-amber-500/45 bg-amber-500/15 px-5 py-3 text-sm font-semibold text-amber-200 transition hover:bg-amber-500/25">
-                    Orta (15)
-                  </button>
-                  <button id="heroZorBtn" type="button" class="rounded-xl border border-dosya-700 bg-dosya-900 px-5 py-3 text-sm font-semibold text-slate-100 transition hover:border-amber-500/45">
-                    Zor (20)
-                  </button>
-                  <button id="heroEgitimBtn" type="button" class="rounded-xl border border-dosya-700 bg-dosya-850 px-4 py-3 text-sm font-medium text-slate-300 transition hover:text-white">
-                    Nasıl Oynanır?
-                  </button>
-                </div>
-              </div>
-
-              <!-- Dedektif Kartı & Rütbe İlerlemesi -->
-              <div class="rounded-2xl border border-dosya-700 bg-dosya-950/85 p-5">
-                <p class="text-xs font-semibold uppercase tracking-wider text-amber-400">Dedektif Dosyası</p>
-                <form id="anaDedektifForm" class="mt-3 flex gap-2">
-                  <input
-                    id="anaDedektifGiris"
-                    type="text"
-                    maxlength="32"
-                    value="${siteDurumu.dedektifAdi === 'Dedektif Misafir' ? '' : guvenliMetin(siteDurumu.dedektifAdi)}"
-                    placeholder="Dedektif adın..."
-                    class="flex-1 rounded-xl border border-dosya-700 bg-dosya-900 px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none"
-                  />
-                  <button type="submit" class="rounded-xl bg-amber-500 px-4 py-2 text-xs font-semibold text-slate-950 transition hover:bg-amber-400">
-                    Kaydet
-                  </button>
-                </form>
-
-                <div class="mt-4 border-t border-dosya-800 pt-4">
-                  <div class="flex items-center justify-between text-xs text-slate-400">
-                    <span>Mevcut Rütbe</span>
-                    <span class="font-mono text-amber-300">${cozulenSayisi} / 45 Vaka</span>
-                  </div>
-                  <p class="mt-1 text-lg font-bold text-white">${guvenliMetin(rutbe.ad)}</p>
-                  <p class="mt-1 text-xs text-slate-400">${guvenliMetin(rutbe.aciklama)}</p>
-
-                  <div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-dosya-800">
-                    <div class="h-full rounded-full bg-amber-500 transition-all" style="width: ${Math.round((cozulenSayisi / 45) * 100)}%"></div>
-                  </div>
-
-                  <div class="mt-4 grid grid-cols-3 gap-2 text-center text-xs">
-                    <div class="rounded-xl border border-dosya-800 bg-dosya-900 p-2">
-                      <span class="block text-slate-400">Kolay</span>
-                      <strong class="text-amber-300">${kolayCozulen}/10</strong>
-                    </div>
-                    <div class="rounded-xl border border-dosya-800 bg-dosya-900 p-2">
-                      <span class="block text-slate-400">Orta</span>
-                      <strong class="text-amber-300">${ortaCozulen}/15</strong>
-                    </div>
-                    <div class="rounded-xl border border-dosya-800 bg-dosya-900 p-2">
-                      <span class="block text-slate-400">Zor</span>
-                      <strong class="text-amber-300">${zorCozulen}/20</strong>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Rütbe Basamakları -->
-          <div class="rounded-2xl border border-dosya-700 bg-dosya-900/85 p-5 sm:p-6">
-            <h2 class="text-lg font-bold text-white">Rütbe Basamakları</h2>
-            <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-              ${RUTBE_BASAMAKLARI.map((r) => {
-                const aktif = r.ad === rutbe.ad;
-                return `
-                  <div class="rounded-xl border ${aktif ? 'border-amber-500/60 bg-amber-500/10' : 'border-dosya-800 bg-dosya-950/70'} p-3.5">
-                    <span class="font-mono text-[11px] font-bold text-amber-400">${r.min}–${r.max} Vaka</span>
-                    <p class="mt-1 text-sm font-bold text-white">${guvenliMetin(r.ad)}</p>
-                    <p class="mt-1 text-xs text-slate-400">${guvenliMetin(r.aciklama)}</p>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          </div>
-        </section>
-      `;
-
-      document.getElementById('heroKolayBtn')?.addEventListener('click', () => {
-        siteDurumu.seciliSeviye = 'kolay';
-        sayfayaGit('vakalar');
-      });
-      document.getElementById('heroOrtaBtn')?.addEventListener('click', () => {
-        siteDurumu.seciliSeviye = 'orta';
-        sayfayaGit('vakalar');
-      });
-      document.getElementById('heroZorBtn')?.addEventListener('click', () => {
-        siteDurumu.seciliSeviye = 'zor';
-        sayfayaGit('vakalar');
-      });
-      document.getElementById('heroEgitimBtn')?.addEventListener('click', () => sayfayaGit('egitim'));
-
-      document.getElementById('anaDedektifForm')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const giris = document.getElementById('anaDedektifGiris');
-        dedektifAdiniKaydet(giris ? giris.value : '');
-        anaSayfayiCiz(kok);
-      });
-    }
-
-    /**
-     * VAKALAR SAYFASI (Kolay 10 / Orta 15 / Zor 20)
-     */
-    function vakalarSayfasiniCiz(kok) {
-      const seviye = siteDurumu.seciliSeviye || 'kolay';
-      const filtreli = VAKALAR.filter((v) => v.seviye === seviye);
-      const cozulenSayisi = Object.keys(siteDurumu.cozulenVakalar).length;
-      const rutbe = rutbeBilgisiGetir(cozulenSayisi);
-
-      const seviyeMeta = {
-        kolay: { baslik: 'Kolay Seviye Vakalar (10 Dosya)', aciklama: 'Net ipuçları ve doğrudan çıkarımlarla dedektiflik ritmini yakala.' },
-        orta: { baslik: 'Orta Seviye Vakalar (15 Dosya)', aciklama: 'Zaman kayıtlarını, belgeleri ve çelişkili ifadeleri bir araya getir.' },
-        zor: { baslik: 'Zor Seviye Vakalar (20 Dosya)', aciklama: 'Çapraz kanıtları incele, kilitli şifreleri ve gizli gerekçeleri çöz.' },
-      }[seviye];
-
-      kok.innerHTML = `
-        <section class="sayfa-anim space-y-6">
-          <div class="rounded-2xl border border-dosya-700 bg-dosya-900 p-6">
-            <div class="flex flex-wrap items-center justify-between gap-4">
+      const wrap = document.getElementById("homeDifficultyCards");
+      wrap.innerHTML = configs
+        .map((cfg) => {
+          const list = ALL_CASES.filter((c) => c.diff === cfg.key);
+          const done = list.filter((c) => state.solvedIds.includes(c.id)).length;
+          return `
+            <div class="case-card ${done === list.length ? "solved" : ""}">
               <div>
-                <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">
-                  ${guvenliMetin(siteDurumu.dedektifAdi)} • ${guvenliMetin(rutbe.ad)}
-                </span>
-                <h1 class="mt-1 text-2xl font-bold text-white sm:text-3xl">${guvenliMetin(seviyeMeta.baslik)}</h1>
-                <p class="mt-1 text-sm text-slate-300">${guvenliMetin(seviyeMeta.aciklama)}</p>
+                <div class="case-meta">
+                  <span>${diffLabel(cfg.key).toUpperCase()}</span>
+                  <span>${done}/${list.length} Çözüldü</span>
+                </div>
+                <div class="case-title">${cfg.title}</div>
+                <div class="case-desc">${cfg.desc}</div>
               </div>
-              <span class="rounded-xl border border-dosya-700 bg-dosya-850 px-4 py-2 text-sm font-semibold text-amber-300">
-                Toplam Çözülen: ${cozulenSayisi} / 45
-              </span>
+              <button class="btn btn-sm" onclick="goDifficulty('${cfg.key}')">Seviyeyi Aç</button>
             </div>
-
-            <!-- Zorluk Seçici Sekmeler -->
-            <div class="mt-5 flex flex-wrap gap-2.5">
-              <button type="button" data-seviye="kolay" class="seviye-sekme rounded-xl px-4 py-2.5 text-xs font-semibold transition sm:text-sm ${seviye === 'kolay' ? 'bg-amber-500 text-slate-950' : 'border border-dosya-700 bg-dosya-850 text-slate-300 hover:border-amber-500/40'}">
-                Kolay (10 Vaka)
-              </button>
-              <button type="button" data-seviye="orta" class="seviye-sekme rounded-xl px-4 py-2.5 text-xs font-semibold transition sm:text-sm ${seviye === 'orta' ? 'bg-amber-500 text-slate-950' : 'border border-dosya-700 bg-dosya-850 text-slate-300 hover:border-amber-500/40'}">
-                Orta (15 Vaka)
-              </button>
-              <button type="button" data-seviye="zor" class="seviye-sekme rounded-xl px-4 py-2.5 text-xs font-semibold transition sm:text-sm ${seviye === 'zor' ? 'bg-amber-500 text-slate-950' : 'border border-dosya-700 bg-dosya-850 text-slate-300 hover:border-amber-500/40'}">
-                Zor (20 Vaka)
-              </button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            ${filtreli.map((v) => {
-              const kayit = siteDurumu.cozulenVakalar[v.id];
-              return `
-                <article class="flex flex-col justify-between rounded-2xl border ${kayit ? 'border-emerald-500/40 bg-dosya-900' : 'border-dosya-700 bg-dosya-900/85'} p-5 transition hover:border-amber-500/45">
-                  <div>
-                    <div class="flex items-center justify-between gap-2">
-                      <span class="font-mono text-xs font-bold text-amber-400">${guvenliMetin(v.numara)}</span>
-                      ${
-                        kayit
-                          ? '<span class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-300">✓ Çözüldü</span>'
-                          : '<span class="rounded-full border border-dosya-700 bg-dosya-850 px-2.5 py-0.5 text-xs text-slate-400">Açık Dosya</span>'
-                      }
-                    </div>
-                    <h2 class="mt-3 text-lg font-bold text-white">${guvenliMetin(v.baslik)}</h2>
-                    <p class="mt-1 text-xs text-amber-200/80">${guvenliMetin(v.mekan)}</p>
-                    <p class="mt-2 text-xs text-slate-400"><strong class="text-slate-200">Maktul:</strong> ${guvenliMetin(v.maktul)}</p>
-                    <p class="mt-3 text-sm leading-relaxed text-slate-300">${guvenliMetin(v.ozet)}</p>
-                  </div>
-
-                  <div class="mt-5 flex flex-wrap gap-2 border-t border-dosya-800 pt-4">
-                    <button type="button" data-ac-vaka="${v.id}" class="liste-ac-btn flex-1 rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-amber-400">
-                      ${kayit ? 'Tekrar Aç' : 'Dosyayı Aç'}
-                    </button>
-                    ${
-                      kayit
-                        ? `<button type="button" data-mektup-vaka="${v.id}" class="liste-mektup-btn rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2.5 text-xs font-semibold text-amber-300 transition hover:bg-amber-500/20">
-                            Mektup
-                          </button>`
-                        : ''
-                    }
-                  </div>
-                </article>
-              `;
-            }).join('')}
-          </div>
-        </section>
-      `;
-
-      kok.querySelectorAll('.seviye-sekme').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const sec = btn.getAttribute('data-seviye');
-          if (sec) {
-            siteDurumu.seciliSeviye = sec;
-            vakalarSayfasiniCiz(kok);
-          }
-        });
-      });
-
-      kok.querySelectorAll('.liste-ac-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const id = btn.getAttribute('data-ac-vaka');
-          if (id) sayfayaGit('vaka-detay', id);
-        });
-      });
-
-      kok.querySelectorAll('.liste-mektup-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const id = btn.getAttribute('data-mektup-vaka');
-          const kayit = id ? siteDurumu.cozulenVakalar[id] : null;
-          if (kayit) itirafPenceresiniAc(kayit.itiraf, kayit.vakaId);
-        });
-      });
+          `;
+        })
+        .join("");
     }
 
-    /**
-     * VAKA DETAY SAYFASI
-     */
-    function vakaDetaySayfasiniCiz(kok, vakaId) {
-      const vaka = VAKALAR.find((item) => item.id === vakaId);
-      if (!vaka) {
-        sayfayaGit('vakalar');
+    function goDifficulty(diff) {
+      currentDifficulty = diff;
+      switchView("cases");
+      setDifficulty(diff);
+    }
+
+    function setDifficulty(diff) {
+      currentDifficulty = diff;
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.diff === diff);
+      });
+      renderCases();
+    }
+
+    function renderCases() {
+      const grid = document.getElementById("casesGrid");
+      const list =
+        currentDifficulty === "all"
+          ? ALL_CASES
+          : ALL_CASES.filter((c) => c.diff === currentDifficulty);
+
+      grid.innerHTML = list
+        .map((c, idx) => {
+          const isSolved = state.solvedIds.includes(c.id);
+          return `
+            <div class="case-card ${isSolved ? "solved" : ""}">
+              <div>
+                <div class="case-meta">
+                  <span>${diffLabel(c.diff)} • #${idx + 1}</span>
+                  <span class="status-pill ${isSolved ? "status-solved" : "status-open"}">
+                    ${isSolved ? "Çözüldü" : "Açık"}
+                  </span>
+                </div>
+                <div class="case-title">${c.title}</div>
+                <div class="case-desc">${c.summary}</div>
+              </div>
+              <button class="btn btn-sm ${isSolved ? "" : "btn-primary"}" onclick="openCase('${c.id}')">
+                ${isSolved ? "Dosyayı & Mektubu Gör" : "Vakasını İncele"}
+              </button>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function openCase(caseId) {
+      const item = ALL_CASES.find((c) => c.id === caseId);
+      if (!item) return;
+
+      const isSolved = state.solvedIds.includes(item.id);
+      const modal = document.getElementById("caseModal");
+      const content = document.getElementById("caseModalContent");
+
+      const puzzleHtml =
+        item.puzzle.type === "choice"
+          ? `<div class="options-grid">
+              ${item.puzzle.options
+                .map(
+                  (opt) =>
+                    `<button class="option-btn" onclick="checkPuzzle('${item.id}', '${opt.replace(/'/g, "\\'")}')">${opt}</button>`
+                )
+                .join("")}
+            </div>`
+          : `<div class="input-row" style="margin-top:10px; margin-bottom:0;">
+              <input type="text" id="puzzleInput_${item.id}" class="input" placeholder="Cevabını buraya yaz..." />
+              <button class="btn btn-primary btn-sm" onclick="checkPuzzle('${item.id}', document.getElementById('puzzleInput_${item.id}').value)">Doğrula</button>
+            </div>`;
+
+      const confessionHtml = `
+        <div class="confession-letter" id="confession_${item.id}" style="display:${isSolved ? "block" : "none"};">
+          <h4>İtiraf Mektubu — Fail: ${item.culprit}</h4>
+          <p>${item.confession}</p>
+        </div>
+      `;
+
+      content.innerHTML = `
+        <div class="modal-top">
+          <div>
+            <span class="badge">${diffLabel(item.diff).toUpperCase()} VAKA</span>
+            <h3>${item.title}</h3>
+          </div>
+          <button class="close-btn" onclick="closeModal('caseModal')">×</button>
+        </div>
+        <p style="color:var(--muted); font-size:0.93rem;">${item.summary}</p>
+
+        <div class="clue-list">
+          ${item.clues.map((cl, i) => `<div class="clue-item"><strong>İpucu ${i + 1}:</strong> ${cl}</div>`).join("")}
+        </div>
+
+        <div class="puzzle-box">
+          <div class="puzzle-title">Bulmaca Adımı</div>
+          <p style="font-size:0.92rem;">${item.puzzle.question}</p>
+          ${puzzleHtml}
+          <div class="feedback" id="feedback_${item.id}"></div>
+        </div>
+
+        ${confessionHtml}
+      `;
+
+      modal.classList.add("open");
+    }
+
+    function checkPuzzle(caseId, given) {
+      const item = ALL_CASES.find((c) => c.id === caseId);
+      const fb = document.getElementById(`feedback_${caseId}`);
+      if (!item || !fb) return;
+
+      const cleanGiven = String(given || "").trim().toLowerCase();
+      const cleanAns = String(item.puzzle.answer).trim().toLowerCase();
+
+      if (cleanGiven === cleanAns) {
+        fb.className = "feedback ok";
+        fb.textContent = `Doğru çıkarım! Fail: ${item.culprit}. İtiraf mektubu açıldı.`;
+
+        if (!state.solvedIds.includes(caseId)) {
+          state.solvedIds.push(caseId);
+          saveState();
+          updateHeaderAndStats();
+          renderHomeDifficultyCards();
+          renderCases();
+        }
+
+        const conf = document.getElementById(`confession_${caseId}`);
+        if (conf) conf.style.display = "block";
+      } else {
+        fb.className = "feedback err";
+        fb.textContent = `Henüz eşleşmedi. İpucu: ${item.puzzle.hint}`;
+      }
+    }
+
+    function renderArchive() {
+      const grid = document.getElementById("archiveGrid");
+      const solvedCases = ALL_CASES.filter((c) => state.solvedIds.includes(c.id));
+
+      if (solvedCases.length === 0) {
+        grid.innerHTML = `<div class="guide-box"><p style="color:var(--muted);">Henüz çözülmüş vaka yok. Vakalar sekmesinden ilk dosyanı çözüp itiraf mektubunu açabilirsin.</p></div>`;
         return;
       }
 
-      if (!Array.isArray(siteDurumu.incelenenIpuclari[vakaId])) {
-        siteDurumu.incelenenIpuclari[vakaId] = [];
-      }
-      const acikIpuclar = new Set(siteDurumu.incelenenIpuclari[vakaId]);
-      const bulmacaCozuldu = Boolean(siteDurumu.cozulenBulmacalar[vakaId]);
-      const kayitliVaka = siteDurumu.cozulenVakalar[vakaId];
-
-      kok.innerHTML = `
-        <section class="sayfa-anim space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <button id="detayGeriBtn" type="button" class="rounded-xl border border-dosya-700 bg-dosya-850 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-amber-500/40 hover:text-amber-300">
-              ← ${vaka.seviye.toUpperCase()} Listesine Dön
-            </button>
-            <div class="flex flex-wrap items-center gap-2.5">
-              <span class="font-mono text-xs font-bold text-amber-400">${guvenliMetin(vaka.numara)}</span>
-              ${
-                kayitliVaka
-                  ? `<button id="detayMektupAcBtn" type="button" class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3.5 py-1.5 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/25">
-                      ✓ Çözüldü • İtiraf Mektubunu Aç
-                    </button>`
-                  : ''
-              }
-            </div>
-          </div>
-
-          <div class="rounded-2xl border border-dosya-700 bg-dosya-900 p-6 sm:p-7">
-            <h1 class="text-2xl font-bold text-white sm:text-3xl">${guvenliMetin(vaka.baslik)}</h1>
-            <div class="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-xs text-slate-400 sm:text-sm">
-              <span><strong class="text-slate-200">Mekan:</strong> ${guvenliMetin(vaka.mekan)}</span>
-              <span><strong class="text-slate-200">Maktul:</strong> ${guvenliMetin(vaka.maktul)}</span>
-            </div>
-            <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">${guvenliMetin(vaka.ozet)}</p>
-          </div>
-
-          <!-- 1. İpuçları -->
-          <div class="rounded-2xl border border-dosya-700 bg-dosya-900/90 p-5 sm:p-6">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h2 class="text-lg font-bold text-white sm:text-xl">1. İpuçları ve Deliller</h2>
-              <span class="text-xs font-semibold text-amber-300">İncelenen: ${acikIpuclar.size} / ${vaka.ipuclari.length}</span>
-            </div>
-
-            <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
-              ${vaka.ipuclari.map((ip) => {
-                const acik = acikIpuclar.has(ip.id);
-                return `
-                  <div class="rounded-xl border ${acik ? 'border-amber-500/40 bg-dosya-850 ipucu-isigi' : 'border-dosya-700 bg-dosya-950/70'} p-4 transition">
-                    <div class="flex items-center justify-between gap-2">
-                      <span class="rounded-md bg-amber-500/10 px-2 py-0.5 text-[11px] font-semibold text-amber-300">${guvenliMetin(ip.etiket)}</span>
-                      <span class="text-[11px] text-slate-400">${acik ? 'İncelendi' : 'Kapalı'}</span>
-                    </div>
-                    <h3 class="mt-2.5 text-sm font-bold text-white sm:text-base">${guvenliMetin(ip.baslik)}</h3>
-                    ${
-                      acik
-                        ? `<p class="mt-2.5 text-xs leading-relaxed text-slate-200 sm:text-sm">${guvenliMetin(ip.icerik)}</p>`
-                        : `<button type="button" data-ip-id="${ip.id}" class="ipucu-ac-btn mt-3 w-full rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs font-semibold text-amber-300 transition hover:bg-amber-500/20">
-                            İpucunu Aç
-                          </button>`
-                    }
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          </div>
-
-          <!-- 2. Bulmaca -->
-          <div class="rounded-2xl border border-dosya-700 bg-dosya-900/90 p-5 sm:p-6">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h2 class="text-lg font-bold text-white sm:text-xl">2. Bulmaca</h2>
-              <span class="rounded-full border border-amber-500/35 bg-amber-500/10 px-3 py-0.5 text-xs font-semibold text-amber-300">
-                ${guvenliMetin(vaka.bulmaca.etiket)}
-              </span>
-            </div>
-            <p class="mt-3 text-sm leading-relaxed text-slate-200 sm:text-base">${guvenliMetin(vaka.bulmaca.soru)}</p>
-            ${bulmacaIcerginiCiz(vaka, bulmacaCozuldu)}
-          </div>
-
-          <!-- 3. Şüpheliler ve Suçlama -->
-          <div class="rounded-2xl border border-dosya-700 bg-dosya-900/90 p-5 sm:p-6">
-            <h2 class="text-lg font-bold text-white sm:text-xl">3. Şüpheliler ve Suçlama</h2>
-            <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
-              ${vaka.supheliler.map((sup) => `
-                <div class="rounded-xl border border-dosya-700 bg-dosya-950/70 p-4">
-                  <h3 class="text-base font-bold text-white">${guvenliMetin(sup.ad)}</h3>
-                  <p class="text-xs font-medium text-amber-300/90">${guvenliMetin(sup.rol)}</p>
-                  <p class="mt-2.5 text-xs leading-relaxed text-slate-300 sm:text-sm"><strong class="text-slate-200">İfadesi:</strong> ${guvenliMetin(sup.ifade)}</p>
-                </div>
-              `).join('')}
-            </div>
-
-            <form id="suclamaFormu" class="mt-6 space-y-4 rounded-xl border border-dosya-700 bg-dosya-950/80 p-4 sm:p-5">
-              <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-                <div>
-                  <label for="katilSecim" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Katil Kim?</label>
-                  <select id="katilSecim" class="mt-2 w-full rounded-xl border border-dosya-700 bg-dosya-900 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none">
-                    <option value="">-- Şüpheli Seçin --</option>
-                    ${vaka.supheliler.map((s) => `<option value="${s.id}">${guvenliMetin(s.ad)} (${guvenliMetin(s.rol)})</option>`).join('')}
-                  </select>
-                </div>
-
-                <div>
-                  <label for="gerekceSecim" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Cinayet Nedeni (Gerekçe)</label>
-                  <select id="gerekceSecim" class="mt-2 w-full rounded-xl border border-dosya-700 bg-dosya-900 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none">
-                    <option value="">-- Gerekçe Seçin --</option>
-                    ${vaka.gerekceler.map((g) => `<option value="${g.id}">${guvenliMetin(g.metin)}</option>`).join('')}
-                  </select>
-                </div>
-              </div>
-
-              <div id="suclamaBildirim" class="hidden rounded-xl border p-3 text-xs sm:text-sm"></div>
-
-              <div class="flex flex-wrap items-center justify-end gap-3 pt-1">
-                <button type="submit" class="rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow transition hover:bg-amber-400">
-                  Suçlamayı Onayla ve İtiraf Mektubunu Aç
-                </button>
-              </div>
-            </form>
-          </div>
-        </section>
-      `;
-
-      document.getElementById('detayGeriBtn')?.addEventListener('click', () => {
-        siteDurumu.seciliSeviye = vaka.seviye;
-        sayfayaGit('vakalar');
-      });
-
-      document.getElementById('detayMektupAcBtn')?.addEventListener('click', () => {
-        if (kayitliVaka) itirafPenceresiniAc(kayitliVaka.itiraf, kayitliVaka.vakaId);
-      });
-
-      kok.querySelectorAll('.ipucu-ac-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const id = btn.getAttribute('data-ip-id');
-          if (id && !acikIpuclar.has(id)) {
-            siteDurumu.incelenenIpuclari[vakaId].push(id);
-            vakaDetaySayfasiniCiz(kok, vakaId);
-          }
-        });
-      });
-
-      document.getElementById('bulmacaIpucuBtn')?.addEventListener('click', () => {
-        const kutu = document.getElementById('bulmacaIpucuKutusu');
-        if (kutu) kutu.classList.toggle('hidden');
-      });
-
-      document.getElementById('sifreBulmacaFormu')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const giris = document.getElementById('sifreGiris');
-        const bildirim = document.getElementById('bulmacaBildirim');
-        if (!giris || !bildirim) return;
-
-        if (vaka.bulmaca.dogruCevaplar.includes(giris.value.trim())) {
-          siteDurumu.cozulenBulmacalar[vakaId] = true;
-          vakaDetaySayfasiniCiz(kok, vakaId);
-        } else {
-          bildirim.className = 'mt-3 rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-200 sm:text-sm';
-          bildirim.textContent = vaka.bulmaca.hataliMesaj;
-          bildirim.classList.remove('hidden');
-        }
-      });
-
-      document.getElementById('mantikBulmacaFormu')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const secili = kok.querySelector('input[name="mantikSecenek"]:checked');
-        const bildirim = document.getElementById('bulmacaBildirim');
-        if (!bildirim) return;
-
-        if (!secili) {
-          bildirim.className = 'mt-3 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-200 sm:text-sm';
-          bildirim.textContent = 'Lütfen önce bir çıkarım seçeneği seç.';
-          bildirim.classList.remove('hidden');
-          return;
-        }
-
-        if (secili.value === vaka.bulmaca.dogruSecenekId) {
-          siteDurumu.cozulenBulmacalar[vakaId] = true;
-          vakaDetaySayfasiniCiz(kok, vakaId);
-        } else {
-          bildirim.className = 'mt-3 rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-200 sm:text-sm';
-          bildirim.textContent = vaka.bulmaca.hataliMesaj;
-          bildirim.classList.remove('hidden');
-        }
-      });
-
-      document.getElementById('suclamaFormu')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const katil = document.getElementById('katilSecim')?.value || '';
-        const gerekce = document.getElementById('gerekceSecim')?.value || '';
-        const bildirim = document.getElementById('suclamaBildirim');
-        if (!bildirim) return;
-
-        if (!katil || !gerekce) {
-          bildirim.className = 'rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-200 sm:text-sm';
-          bildirim.textContent = 'Hem katili hem de cinayet gerekçesini seçmelisin.';
-          bildirim.classList.remove('hidden');
-          return;
-        }
-
-        if (katil === vaka.dogruKatilId && gerekce === vaka.dogruGerekceId) {
-          vakayiKaydet(vaka);
-          itirafPenceresiniAc(vaka.itiraf, vaka.id);
-          vakaDetaySayfasiniCiz(kok, vakaId);
-        } else {
-          bildirim.className = 'rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-200 sm:text-sm';
-          bildirim.textContent = `Teşhis hatalı: ${vaka.yanlisSuclamaMesaji}`;
-          bildirim.classList.remove('hidden');
-        }
-      });
-    }
-
-    function bulmacaIcerginiCiz(vaka, cozuldu) {
-      if (cozuldu) {
-        return `
-          <div class="mt-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4">
-            <p class="text-sm font-bold text-emerald-300">✓ Bulmaca Çözüldü — ${guvenliMetin(vaka.bulmaca.acilanKanitBasligi)}</p>
-            <p class="mt-1.5 text-xs leading-relaxed text-emerald-100/90 sm:text-sm">${guvenliMetin(vaka.bulmaca.acilanKanit)}</p>
-          </div>
-        `;
-      }
-
-      if (vaka.bulmaca.tur === 'sifre') {
-        return `
-          <form id="sifreBulmacaFormu" class="mt-4 space-y-3">
-            <div class="flex flex-col gap-3 sm:flex-row">
-              <input
-                id="sifreGiris"
-                type="text"
-                inputmode="numeric"
-                autocomplete="off"
-                placeholder="${guvenliMetin(vaka.bulmaca.yerTutucu)}"
-                class="flex-1 rounded-xl border border-dosya-700 bg-dosya-950 px-4 py-2.5 font-mono text-sm text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none"
-              />
-              <button type="submit" class="rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-amber-400">
-                Kilidi Aç
-              </button>
-              <button id="bulmacaIpucuBtn" type="button" class="rounded-xl border border-dosya-700 bg-dosya-850 px-4 py-2.5 text-xs font-semibold text-slate-300 transition hover:border-amber-500/40 hover:text-amber-300 sm:text-sm">
-                İpucu Göster
-              </button>
-            </div>
-            <div id="bulmacaIpucuKutusu" class="hidden rounded-xl border border-amber-500/25 bg-amber-500/5 p-3 text-xs text-amber-200">
-              💡 ${guvenliMetin(vaka.bulmaca.ipucu)}
-            </div>
-            <div id="bulmacaBildirim" class="hidden"></div>
-          </form>
-        `;
-      }
-
-      return `
-        <form id="mantikBulmacaFormu" class="mt-4 space-y-3">
-          <div class="space-y-2.5">
-            ${vaka.bulmaca.secenekler.map((sec) => `
-              <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-dosya-700 bg-dosya-950/75 p-3.5 text-xs text-slate-200 transition hover:border-amber-500/40 sm:text-sm">
-                <input type="radio" name="mantikSecenek" value="${sec.id}" class="mt-1 accent-amber-500" />
-                <span>${guvenliMetin(sec.metin)}</span>
-              </label>
-            `).join('')}
-          </div>
-          <div class="flex flex-wrap items-center gap-3 pt-1">
-            <button type="submit" class="rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-amber-400">
-              Çıkarımı Doğrula
-            </button>
-            <button id="bulmacaIpucuBtn" type="button" class="rounded-xl border border-dosya-700 bg-dosya-850 px-4 py-2.5 text-xs font-semibold text-slate-300 transition hover:border-amber-500/40 hover:text-amber-300 sm:text-sm">
-              İpucu Göster
-            </button>
-          </div>
-          <div id="bulmacaIpucuKutusu" class="hidden rounded-xl border border-amber-500/25 bg-amber-500/5 p-3 text-xs text-amber-200">
-            💡 ${guvenliMetin(vaka.bulmaca.ipucu)}
-          </div>
-          <div id="bulmacaBildirim" class="hidden"></div>
-        </form>
-      `;
-    }
-
-    /**
-     * 3 ADIMLI ETKİLEŞİMLİ İLK GİRİŞ EĞİTİMİ
-     */
-    function egitimSayfasiniCiz(kok) {
-      const adim = siteDurumu.egitimAdimi;
-      const aktifSinif = 'rounded-xl border border-amber-500/60 bg-amber-500/20 py-2.5 text-xs font-semibold text-amber-300';
-      const bittiSinif = 'rounded-xl border border-emerald-500/40 bg-emerald-500/15 py-2.5 text-xs font-semibold text-emerald-300';
-      const bekleyenSinif = 'rounded-xl border border-dosya-700 bg-dosya-850 py-2.5 text-xs text-slate-400';
-
-      let adimIcerigi = '';
-      if (adim === 1) {
-        adimIcerigi = `
-          <div class="rounded-2xl border border-dosya-700 bg-dosya-950/75 p-5 sm:p-6">
-            <h2 class="text-lg font-bold text-white sm:text-xl">1. Adım: İpucu Kartını Aç</h2>
-            <p class="mt-1.5 text-sm leading-relaxed text-slate-300">
-              Olay yerindeki notu açarak toplantı saatini öğren.
-            </p>
-            ${
-              siteDurumu.egitimNotAcildi
-                ? `
-                  <div class="mt-4 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-amber-100">
-                    <strong>Masadaki Not:</strong> "Toplantı saati gece yarısından 2 saat önceydi (22:00 veya 2200)."
-                  </div>
-                  <button id="egitimAdim2Btn" type="button" class="mt-4 rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-amber-400">
-                    2. Adıma Geç →
-                  </button>
-                `
-                : `
-                  <button id="egitimNotAcBtn" type="button" class="mt-4 rounded-xl border border-amber-500/50 bg-amber-500/15 px-5 py-3 text-sm font-semibold text-amber-300 transition hover:bg-amber-500/25">
-                    📄 Masadaki Notu Aç
-                  </button>
-                `
-            }
-          </div>
-        `;
-      } else if (adim === 2) {
-        adimIcerigi = `
-          <div class="rounded-2xl border border-dosya-700 bg-dosya-950/75 p-5 sm:p-6">
-            <h2 class="text-lg font-bold text-white sm:text-xl">2. Adım: Saat Şifresiyle Kilidi Çöz</h2>
-            <p class="mt-1.5 text-sm leading-relaxed text-slate-300">
-              Gece yarısından 2 saat önceki saati (<strong class="text-amber-300">22:00</strong> veya <strong class="text-amber-300">2200</strong>) girerek kilidi aç.
-            </p>
-            <form id="egitimKilitFormu" class="mt-4 flex flex-col gap-3 sm:flex-row">
-              <input
-                id="egitimKilitGiris"
-                type="text"
-                placeholder="Örn: 22:00 veya 2200"
-                class="flex-1 rounded-xl border border-dosya-700 bg-dosya-900 px-4 py-2.5 font-mono text-sm text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none"
-              />
-              <button type="submit" class="rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-amber-400">
-                Kilidi Aç
-              </button>
-            </form>
-            <div id="egitimKilitUyari" class="mt-3 hidden rounded-xl border p-3 text-xs sm:text-sm"></div>
-            ${
-              siteDurumu.egitimKilitAcildi
-                ? `
-                  <div class="mt-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-xs text-emerald-100 sm:text-sm">
-                    ✓ Kilit açıldı! Çekmecede <strong>Bülent Yılmaz</strong> adına kesilmiş bir fiş bulundu.
-                  </div>
-                  <button id="egitimAdim3Btn" type="button" class="mt-4 rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-amber-400">
-                    3. Adıma Geç →
-                  </button>
-                `
-                : ''
-            }
-          </div>
-        `;
-      } else {
-        adimIcerigi = `
-          <div class="rounded-2xl border border-dosya-700 bg-dosya-950/75 p-5 sm:p-6">
-            <h2 class="text-lg font-bold text-white sm:text-xl">3. Adım: Şüpheliyi Seç ve İtiraf Mektubunu Gör</h2>
-            <p class="mt-1.5 text-sm leading-relaxed text-slate-300">
-              22:00 fişinde adı geçen <strong>Bülent Yılmaz</strong>'ı seçerek örnek itiraf mektubunu aç.
-            </p>
-            <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <button type="button" data-egitim-supheli="bulent_yilmaz" class="egitim-supheli-btn rounded-xl border border-dosya-700 bg-dosya-900 p-4 text-left transition hover:border-amber-500/50">
-                <span class="block text-sm font-bold text-white">Bülent Yılmaz</span>
-                <span class="block text-xs text-slate-400">22:00 buluşma fişindeki isim</span>
-              </button>
-              <button type="button" data-egitim-supheli="emre_kilic" class="egitim-supheli-btn rounded-xl border border-dosya-700 bg-dosya-900 p-4 text-left transition hover:border-amber-500/50">
-                <span class="block text-sm font-bold text-white">Emre Kılıç</span>
-                <span class="block text-xs text-slate-400">Şehir dışında olduğu kayıtlı</span>
-              </button>
-            </div>
-            ${
-              siteDurumu.egitimHataMesaji
-                ? `<div class="mt-3 rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-200 sm:text-sm">${guvenliMetin(siteDurumu.egitimHataMesaji)}</div>`
-                : ''
-            }
-            ${
-              siteDurumu.egitimSupheliSecildi
-                ? `
-                  <div class="mt-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-xs text-emerald-100 sm:text-sm">
-                    <p class="font-bold text-emerald-300">✉️ Örnek İtiraf Mektubu (Bülent Yılmaz):</p>
-                    <p class="mt-1.5 italic">"Saat 22:00 buluşmasının sırları açığa çıkaracağını anlayınca panikledim. Artık Kolay, Orta veya Zor vakalara geçebilirsin."</p>
-                  </div>
-                  <div class="mt-4 flex flex-wrap gap-3">
-                    <button id="egitimBitirBtn" type="button" class="rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-amber-400">
-                      Vakalar Sayfasına Git
-                    </button>
-                    <button id="egitimTekrarBtn" type="button" class="rounded-xl border border-dosya-700 bg-dosya-900 px-4 py-2.5 text-sm font-medium text-slate-300">
-                      Baştan Oynat
-                    </button>
-                  </div>
-                `
-                : ''
-            }
-          </div>
-        `;
-      }
-
-      kok.innerHTML = `
-        <section class="sayfa-anim space-y-6">
-          <div class="rounded-2xl border border-dosya-700 bg-dosya-900 p-6 sm:p-7">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <span class="inline-block rounded-full border border-amber-500/35 bg-amber-500/10 px-3 py-0.5 text-xs font-semibold text-amber-300">
-                  İlk Giriş Rehberi • 3 Adımlı Eğitim
-                </span>
-                <h1 class="mt-2 text-2xl font-bold text-white sm:text-3xl">Nasıl Oynanır?</h1>
-              </div>
-              <button id="egitimAtlaBtn" type="button" class="rounded-xl border border-dosya-700 bg-dosya-850 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-amber-500/40 hover:text-amber-300">
-                Vakalar'a Geç →
-              </button>
-            </div>
-
-            <div class="mt-5 grid grid-cols-3 gap-2 text-center">
-              <div class="${adim === 1 ? aktifSinif : bittiSinif}">1. İpucu</div>
-              <div class="${adim === 2 ? aktifSinif : adim > 2 ? bittiSinif : bekleyenSinif}">2. Kilit</div>
-              <div class="${adim === 3 ? (siteDurumu.egitimSupheliSecildi ? bittiSinif : aktifSinif) : bekleyenSinif}">3. İtiraf Mektubu</div>
-            </div>
-
-            <div class="mt-5">${adimIcerigi}</div>
-          </div>
-        </section>
-      `;
-
-      document.getElementById('egitimAtlaBtn')?.addEventListener('click', () => {
-        egitimiTamamlandiSay();
-        sayfayaGit('vakalar');
-      });
-
-      document.getElementById('egitimNotAcBtn')?.addEventListener('click', () => {
-        siteDurumu.egitimNotAcildi = true;
-        egitimSayfasiniCiz(kok);
-      });
-
-      document.getElementById('egitimAdim2Btn')?.addEventListener('click', () => {
-        siteDurumu.egitimAdimi = 2;
-        egitimSayfasiniCiz(kok);
-      });
-
-      document.getElementById('egitimKilitFormu')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const val = (document.getElementById('egitimKilitGiris')?.value || '').trim();
-        const uyari = document.getElementById('egitimKilitUyari');
-        if (!uyari) return;
-        if (val === '22:00' || val === '2200') {
-          siteDurumu.egitimKilitAcildi = true;
-          uyari.classList.add('hidden');
-          egitimSayfasiniCiz(kok);
-        } else {
-          uyari.className = 'mt-3 rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-200 sm:text-sm';
-          uyari.textContent = 'Gece yarısından 2 saat öncesi 22:00 (veya 2200) eder.';
-          uyari.classList.remove('hidden');
-        }
-      });
-
-      document.getElementById('egitimAdim3Btn')?.addEventListener('click', () => {
-        siteDurumu.egitimAdimi = 3;
-        egitimSayfasiniCiz(kok);
-      });
-
-      kok.querySelectorAll('.egitim-supheli-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const sec = btn.getAttribute('data-egitim-supheli');
-          if (sec === 'bulent_yilmaz') {
-            siteDurumu.egitimHataMesaji = '';
-            siteDurumu.egitimSupheliSecildi = true;
-            egitimiTamamlandiSay();
-            egitimSayfasiniCiz(kok);
-          } else {
-            siteDurumu.egitimHataMesaji = '22:00 fişinde adı geçen Bülent Yılmaz’ı seçmelisin.';
-            egitimSayfasiniCiz(kok);
-          }
-        });
-      });
-
-      document.getElementById('egitimBitirBtn')?.addEventListener('click', () => {
-        egitimiTamamlandiSay();
-        sayfayaGit('vakalar');
-      });
-
-      document.getElementById('egitimTekrarBtn')?.addEventListener('click', () => {
-        siteDurumu.egitimAdimi = 1;
-        siteDurumu.egitimNotAcildi = false;
-        siteDurumu.egitimKilitAcildi = false;
-        siteDurumu.egitimHataMesaji = '';
-        siteDurumu.egitimSupheliSecildi = false;
-        egitimSayfasiniCiz(kok);
-      });
-    }
-
-    /**
-     * ÇÖZÜLENLER ARŞİVİ SAYFASI
-     */
-    function arsivSayfasiniCiz(kok) {
-      const kayitlar = Object.values(siteDurumu.cozulenVakalar);
-      const rutbe = rutbeBilgisiGetir(kayitlar.length);
-
-      kok.innerHTML = `
-        <section class="sayfa-anim space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dosya-700 bg-dosya-900 p-6 sm:p-7">
+      grid.innerHTML = solvedCases
+        .map(
+          (c) => `
+          <div class="case-card solved">
             <div>
-              <span class="inline-block rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3 py-0.5 text-xs font-semibold text-emerald-300">
-                ${guvenliMetin(siteDurumu.dedektifAdi)} • ${guvenliMetin(rutbe.ad)} (${kayitlar.length}/45)
-              </span>
-              <h1 class="mt-2 text-2xl font-bold text-white sm:text-3xl">Çözülenler Arşivi</h1>
-              <p class="mt-1 text-sm text-slate-300">
-                Çözdüğün vakalar ve açılan katil itiraf mektupları tarayıcı hafızasında saklanır.
-              </p>
+              <div class="case-meta">
+                <span>${diffLabel(c.diff)}</span>
+                <span class="status-pill status-solved">Fail: ${c.culprit}</span>
+              </div>
+              <div class="case-title">${c.title}</div>
+              <div class="case-desc" style="font-style:italic;">"${c.confession}"</div>
             </div>
-            <button id="arsivVakalarBtn" type="button" class="rounded-xl border border-dosya-700 bg-dosya-850 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-amber-500/40 hover:text-amber-300">
-              ← Vakalar'a Dön
-            </button>
+            <button class="btn btn-sm" onclick="openCase('${c.id}')">Dosyayı Tekrar Aç</button>
           </div>
+        `
+        )
+        .join("");
+    }
 
-          ${
-            kayitlar.length === 0
-              ? `
-                <div class="rounded-2xl border border-dashed border-dosya-700 bg-dosya-900/60 p-8 text-center">
-                  <p class="text-base font-semibold text-slate-200">Çözülenler Arşivi şu an boş.</p>
-                  <p class="mt-1 text-sm text-slate-400">Bir vakayı çözdüğünde katilin itiraf mektubu burada kalıcı olarak saklanır.</p>
-                  <button id="bosArsivBaslaBtn" type="button" class="mt-4 rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-amber-400">
-                    Vakaları İncele
-                  </button>
-                </div>
-              `
-              : `
-                <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-                  ${kayitlar.map((k) => `
-                    <article class="flex flex-col justify-between rounded-2xl border border-emerald-500/35 bg-dosya-900 p-5 sm:p-6">
-                      <div>
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                          <span class="font-mono text-xs font-bold text-amber-400">${guvenliMetin(k.numara)} • ${guvenliMetin(String(k.seviye || '').toUpperCase())}</span>
-                          <span class="text-xs text-slate-400">${guvenliMetin(k.cozulmeTarihi)}</span>
-                        </div>
-                        <h2 class="mt-2 text-xl font-bold text-white">${guvenliMetin(k.baslik)}</h2>
-                        <p class="mt-1 text-xs text-slate-400">${guvenliMetin(k.mekan)}</p>
-                        <p class="mt-3 text-sm text-slate-200"><strong class="text-amber-300">Katil:</strong> ${guvenliMetin(k.katil)}</p>
-                        <p class="mt-1 text-xs italic text-slate-400">Mektup: "${guvenliMetin(k.itiraf.mektupBasligi)}"</p>
-                      </div>
-                      <div class="mt-5 border-t border-dosya-800 pt-4">
-                        <button type="button" data-arsiv-oku="${k.vakaId}" class="arsiv-oku-btn w-full rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-amber-400">
-                          ✉️ İtiraf Mektubunu Oku
-                        </button>
-                      </div>
-                    </article>
-                  `).join('')}
-                </div>
-              `
-          }
-        </section>
+    function openTutorialModal() {
+      const modal = document.getElementById("tutorialModal");
+      const box = document.getElementById("tutorialModalContent");
+      box.innerHTML = `
+        <div class="modal-top">
+          <div>
+            <span class="badge">3 ADIMLI HIZLI EĞİTİM</span>
+            <h3>Dedektiflik Mantığına Hoş Geldin</h3>
+          </div>
+          <button class="close-btn" onclick="closeTutorial()">×</button>
+        </div>
+        <p style="color:var(--muted); font-size:0.92rem;">
+          Mini deneme: Masa saatinde <strong>19:30</strong> yazıyor; şüpheli Kerem o saatte sinemadaydı ama bilet <strong>21:00</strong> tarihli.
+        </p>
+        <div class="puzzle-box">
+          <div class="puzzle-title">Deneme Sorusu</div>
+          <p style="font-size:0.9rem;">19:30’daki olay için 'Sinemadaydım' diyen ama 21:00 bileti gösteren şüphelinin ifadesi nasıl değerlendirilir?</p>
+          <div class="options-grid">
+            <button class="option-btn" onclick="finishTutorial(false)">Tamamen tutarlıdır</button>
+            <button class="option-btn" onclick="finishTutorial(true)">Saat uyuşmazlığı nedeniyle çelişkilidir</button>
+          </div>
+          <div class="feedback" id="tutFeedback"></div>
+        </div>
       `;
-
-      document.getElementById('arsivVakalarBtn')?.addEventListener('click', () => sayfayaGit('vakalar'));
-      document.getElementById('bosArsivBaslaBtn')?.addEventListener('click', () => sayfayaGit('vakalar'));
-
-      kok.querySelectorAll('.arsiv-oku-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const id = btn.getAttribute('data-arsiv-oku');
-          const kayit = id ? siteDurumu.cozulenVakalar[id] : null;
-          if (kayit) itirafPenceresiniAc(kayit.itiraf, kayit.vakaId);
-        });
-      });
+      modal.classList.add("open");
     }
 
-    function itirafPenceresiniAc(itiraf, vakaId) {
-      const pencere = document.getElementById('itirafPenceresi');
-      const baslik = document.getElementById('itirafBaslik');
-      const bilgi = document.getElementById('itirafBilgi');
-      const metin = document.getElementById('itirafMetni');
-      const kanit = document.getElementById('itirafKanitBaglantisi');
-      const arsiveGitBtn = document.getElementById('itirafArsiveGitBtn');
-
-      if (!pencere || !baslik || !bilgi || !metin || !kanit) return;
-
-      baslik.textContent = itiraf.mektupBasligi;
-      bilgi.textContent = `Vaka: ${itiraf.vakaAdi} • İtiraf Eden: ${itiraf.katilAdi}`;
-      kanit.textContent = ` ${itiraf.kanitBaglantisi}`;
-
-      metin.innerHTML = `
-        ${itiraf.paragraflar.map((p) => `<p>${guvenliMetin(p)}</p>`).join('')}
-        <p class="pt-2 text-right font-semibold text-stone-950">${guvenliMetin(itiraf.imza)}</p>
-      `;
-
-      if (arsiveGitBtn) arsiveGitBtn.dataset.vakaId = vakaId || '';
-
-      pencere.classList.remove('hidden');
-      pencere.classList.add('flex');
-    }
-
-    function itirafPenceresiniKapat() {
-      const pencere = document.getElementById('itirafPenceresi');
-      if (pencere) {
-        pencere.classList.add('hidden');
-        pencere.classList.remove('flex');
-      }
-    }
-
-    function pwaPenceresiniAc() {
-      const p = document.getElementById('pwaPenceresi');
-      if (p) {
-        p.classList.remove('hidden');
-        p.classList.add('flex');
-      }
-    }
-
-    function pwaPenceresiniKapat() {
-      const p = document.getElementById('pwaPenceresi');
-      if (p) {
-        p.classList.add('hidden');
-        p.classList.remove('flex');
-      }
-    }
-
-    function guvenliMetin(metin) {
-      return String(metin ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function olaylariBagla() {
-      document.getElementById('siteLogoBtn')?.addEventListener('click', () => sayfayaGit('ana-sayfa'));
-
-      document.querySelectorAll('.menu-baglanti').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const hedef = btn.getAttribute('data-nav');
-          if (hedef) sayfayaGit(hedef);
-        });
-      });
-
-      document.getElementById('hizliDedektifKaydetBtn')?.addEventListener('click', () => {
-        const giris = document.getElementById('hizliDedektifGiris');
-        dedektifAdiniKaydet(giris ? giris.value : '');
-        if (siteDurumu.aktifSayfa === 'ana-sayfa') anaSayfayiCiz(document.getElementById('sayfaKok'));
-        if (siteDurumu.aktifSayfa === 'vakalar') vakalarSayfasiniCiz(document.getElementById('sayfaKok'));
-        if (siteDurumu.aktifSayfa === 'arsiv') arsivSayfasiniCiz(document.getElementById('sayfaKok'));
-      });
-
-      document.getElementById('hizliDedektifGiris')?.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          document.getElementById('hizliDedektifKaydetBtn')?.click();
-        }
-      });
-
-      document.getElementById('anaEkranRehberBtn')?.addEventListener('click', pwaPenceresiniAc);
-      document.getElementById('pwaKapatBtn')?.addEventListener('click', pwaPenceresiniKapat);
-      document.getElementById('pwaTamamBtn')?.addEventListener('click', pwaPenceresiniKapat);
-
-      document.getElementById('pwaYukleTetikBtn')?.addEventListener('click', async () => {
-        if (siteDurumu.kurulumIstemi) {
-          siteDurumu.kurulumIstemi.prompt();
-          await siteDurumu.kurulumIstemi.userChoice;
-          siteDurumu.kurulumIstemi = null;
-          pwaPenceresiniKapat();
-        }
-      });
-
-      document.getElementById('itirafKapatBtn')?.addEventListener('click', itirafPenceresiniKapat);
-      document.getElementById('itirafTamamBtn')?.addEventListener('click', () => {
-        itirafPenceresiniKapat();
-        sayfayaGit('vakalar');
-      });
-      document.getElementById('itirafArsiveGitBtn')?.addEventListener('click', () => {
-        itirafPenceresiniKapat();
-        sayfayaGit('arsiv');
-      });
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      pwaVeIkonKur();
-      kayitlariYukle();
-      olaylariBagla();
-      ustBilgiyiGuncelle();
-
-      if (!siteDurumu.egitimTamamlandi) {
-        sayfayaGit('egitim');
+    function finishTutorial(ok) {
+      const fb = document.getElementById("tutFeedback");
+      if (!fb) return;
+      if (ok) {
+        fb.className = "feedback ok";
+        fb.textContent = "Harika! Temel mantığı çözdün. Şimdi gerçek vakalara geçebilirsin.";
+        state.tutorialDone = true;
+        saveState();
       } else {
-        sayfayaGit('ana-sayfa');
+        fb.className = "feedback err";
+        fb.textContent = "Saat farkına dikkat et: 19:30 ile 21:00 aynı zaman dilimi değil.";
       }
-    });
+    }
+
+    function closeTutorial() {
+      state.tutorialDone = true;
+      saveState();
+      closeModal("tutorialModal");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function openInstallGuide() {
+      switchView("guide");
+    }
+
+    function resetProgress() {
+      if (confirm("Tüm çözülen vakalar ve rütbe ilerlemesi sıfırlansın mı?")) {
+        state.solvedIds = [];
+        saveState();
+        updateHeaderAndStats();
+        renderHomeDifficultyCards();
+        renderArchive();
+      }
+    }
+
+    // İlk kurulum
+    updateHeaderAndStats();
+    renderHomeDifficultyCards();
+    if (!state.tutorialDone && state.solvedIds.length === 0) {
+      openTutorialModal();
+    }
   </script>
 </body>
 </html>
