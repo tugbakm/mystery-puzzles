@@ -4,25 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Karanlık Dosya — Vaka Arşivi</title>
-  <meta name="theme-color" content="#0d1117" />
+  <meta name="theme-color" content="#090d14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Karanlık Dosya" />
 
   <style>
     :root {
-      --bg: #0b0f17;
-      --surface: #121824;
-      --surface-2: #182132;
-      --border: #263248;
-      --text: #e6edf7;
-      --muted: #94a3b8;
-      --accent: #f59e0b;
-      --accent-soft: rgba(245, 158, 11, 0.14);
-      --danger: #ef4444;
-      --success: #22c55e;
-      --info: #38bdf8;
-      --radius: 14px;
+      --bg-main: #090d14;
+      --bg-panel: #101724;
+      --bg-card: #151f30;
+      --bg-card-hover: #1b283d;
+      --border: #27354f;
+      --text-main: #eef3fa;
+      --text-muted: #9aa8be;
+      --gold: #f59e0b;
+      --gold-bright: #fbbf24;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --blue: #38bdf8;
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
     }
 
     * {
@@ -32,41 +36,33 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at top, #131c2e 0%, var(--bg) 55%);
-      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(245, 158, 11, 0.08), transparent 42%),
+        radial-gradient(circle at 85% 10%, rgba(56, 189, 248, 0.07), transparent 38%),
+        var(--bg-main);
+      color: var(--text-main);
       min-height: 100vh;
-      line-height: 1.55;
+      line-height: 1.58;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button, input, select {
+    button, input {
       font-family: inherit;
     }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 18px 60px;
-    }
-
-    header {
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 30;
-      backdrop-filter: blur(12px);
-      background: rgba(11, 15, 23, 0.84);
+      z-index: 40;
+      background: rgba(9, 13, 20, 0.86);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
 
-    .nav-wrap {
-      max-width: 1120px;
+    .topbar-inner {
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 12px 18px;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -74,67 +70,140 @@
       flex-wrap: wrap;
     }
 
-    .brand {
+    .logo-group {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: 0.3px;
+      gap: 12px;
+      cursor: pointer;
     }
 
-    .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--accent-soft);
-      border: 1px solid rgba(245, 158, 11, 0.45);
+    .q-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.22), rgba(245, 158, 11, 0.06));
+      border: 1px solid rgba(245, 158, 11, 0.5);
       display: grid;
       place-items: center;
-      color: var(--accent);
-      font-weight: 800;
-      font-size: 1.15rem;
+      color: var(--gold);
+      font-family: Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.14);
     }
 
-    nav {
+    .logo-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.2px;
+    }
+
+    .logo-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .nav-pills {
       display: flex;
-      align-items: center;
       gap: 6px;
       flex-wrap: wrap;
     }
 
-    .nav-btn {
-      background: transparent;
+    .nav-pill {
+      padding: 8px 13px;
+      border-radius: 10px;
       border: 1px solid transparent;
-      color: var(--muted);
-      padding: 8px 12px;
-      border-radius: 9px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
       cursor: pointer;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: 0.18s ease;
+      transition: 0.16s ease;
     }
 
-    .nav-btn:hover, .nav-btn.active {
-      color: var(--text);
-      background: var(--surface-2);
+    .nav-pill:hover,
+    .nav-pill.active {
+      color: var(--text-main);
+      background: var(--bg-card);
       border-color: var(--border);
     }
 
-    .detective-pill {
+    .detective-hud {
       display: flex;
       align-items: center;
-      gap: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
+      gap: 8px;
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      font-size: 0.83rem;
     }
 
-    .rank-tag {
-      color: var(--accent);
+    .detective-hud .rank {
+      color: var(--gold);
       font-weight: 700;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 26px 20px 68px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .hero-panel {
+      background: linear-gradient(135deg, rgba(21, 31, 48, 0.96), rgba(16, 23, 36, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero-panel {
+        grid-template-columns: 1fr;
+        padding: 22px;
+      }
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--gold);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 3.3vw, 2.4rem);
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+
+    .hero-copy {
+      color: var(--text-muted);
+      font-size: 0.97rem;
+      margin-bottom: 22px;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .btn {
@@ -143,149 +212,110 @@
       justify-content: center;
       gap: 8px;
       padding: 10px 16px;
-      border-radius: 10px;
+      border-radius: 11px;
       border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.9rem;
       font-weight: 600;
-      font-size: 0.92rem;
       cursor: pointer;
-      transition: 0.18s ease;
+      transition: 0.16s ease;
     }
 
     .btn:hover {
-      border-color: #3a4c6e;
+      background: var(--bg-card-hover);
+      border-color: #3c5075;
       transform: translateY(-1px);
     }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #0b0f17;
-      border-color: var(--accent);
+    .btn-gold {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #090d14;
     }
 
-    .btn-primary:hover {
-      background: #fbbf24;
-      border-color: #fbbf24;
+    .btn-gold:hover {
+      background: var(--gold-bright);
+      border-color: var(--gold-bright);
     }
 
     .btn-sm {
       padding: 7px 12px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
     }
 
-    .hero {
-      margin-top: 28px;
-      background: linear-gradient(135deg, rgba(24, 33, 50, 0.92), rgba(18, 24, 36, 0.96));
+    .dossier-box {
+      background: var(--bg-main);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 28px;
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 24px;
-      align-items: center;
+      border-radius: 16px;
+      padding: 20px;
     }
 
-    @media (max-width: 820px) {
-      .hero {
-        grid-template-columns: 1fr;
-        padding: 22px;
-      }
-    }
-
-    .badge {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    h1 {
-      font-size: clamp(1.6rem, 3.2vw, 2.35rem);
-      line-height: 1.2;
-      margin-bottom: 12px;
-    }
-
-    .lead {
-      color: var(--muted);
-      font-size: 0.98rem;
-      margin-bottom: 20px;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .profile-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-    }
-
-    .profile-card label {
+    .dossier-box label {
       display: block;
-      font-size: 0.82rem;
-      color: var(--muted);
+      font-size: 0.8rem;
+      color: var(--text-muted);
       margin-bottom: 6px;
     }
 
-    .input-row {
+    .field-group {
       display: flex;
       gap: 8px;
       margin-bottom: 14px;
     }
 
-    .input {
+    .field {
       flex: 1;
-      background: var(--surface);
+      padding: 10px 12px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      color: var(--text);
-      padding: 9px 12px;
-      border-radius: 9px;
+      background: var(--bg-panel);
+      color: var(--text-main);
       font-size: 0.92rem;
     }
 
-    .input:focus {
+    .field:focus {
       outline: none;
-      border-color: var(--accent);
+      border-color: var(--gold);
     }
 
-    .stats-grid {
+    .rank-line {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .rank-line strong {
+      color: var(--gold);
+    }
+
+    .metric-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-top: 10px;
+      margin-top: 14px;
     }
 
-    .stat-box {
-      background: var(--surface);
+    .metric {
+      background: var(--bg-panel);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
+      border-radius: 12px;
+      padding: 11px 8px;
       text-align: center;
     }
 
-    .stat-num {
-      font-size: 1.2rem;
+    .metric-val {
+      font-size: 1.15rem;
       font-weight: 800;
-      color: var(--accent);
+      color: var(--gold);
     }
 
-    .stat-label {
-      font-size: 0.75rem;
-      color: var(--muted);
+    .metric-lbl {
+      font-size: 0.74rem;
+      color: var(--text-muted);
     }
 
-    .section-head {
-      margin: 30px 0 16px;
+    .section-bar {
+      margin: 34px 0 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -293,129 +323,129 @@
       flex-wrap: wrap;
     }
 
-    .section-title {
-      font-size: 1.3rem;
-      font-weight: 700;
+    .section-bar h2 {
+      font-size: 1.32rem;
     }
 
-    .tabs {
+    .filter-group {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .tab-btn {
-      padding: 9px 15px;
+    .filter-btn {
+      padding: 8px 14px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
+      background: var(--bg-panel);
+      color: var(--text-muted);
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
-      font-size: 0.9rem;
     }
 
-    .tab-btn.active {
-      background: var(--accent-soft);
-      color: var(--accent);
+    .filter-btn.active {
+      background: var(--gold-soft);
       border-color: rgba(245, 158, 11, 0.5);
+      color: var(--gold);
     }
 
-    .cases-grid {
+    .grid-cards {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
     }
 
-    .case-card {
-      background: var(--surface);
+    .card {
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
+      border-radius: 16px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
-      transition: 0.18s ease;
+      gap: 14px;
+      transition: 0.16s ease;
     }
 
-    .case-card:hover {
-      border-color: #3a4d70;
+    .card:hover {
+      background: var(--bg-card-hover);
+      border-color: #3a4f75;
       transform: translateY(-2px);
     }
 
-    .case-card.solved {
+    .card.done {
       border-color: rgba(34, 197, 94, 0.45);
-      background: linear-gradient(180deg, rgba(34, 197, 94, 0.06), var(--surface));
+      background: linear-gradient(180deg, rgba(34, 197, 94, 0.06), var(--bg-card));
     }
 
-    .case-meta {
+    .card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 6px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
     }
 
-    .status-pill {
-      padding: 2px 8px;
+    .tag {
+      padding: 3px 9px;
       border-radius: 999px;
-      font-weight: 700;
       font-size: 0.72rem;
+      font-weight: 700;
     }
 
-    .status-solved {
-      background: rgba(34, 197, 94, 0.16);
-      color: var(--success);
+    .tag-done {
+      background: var(--green-soft);
+      color: var(--green);
     }
 
-    .status-open {
-      background: rgba(148, 163, 184, 0.14);
-      color: var(--muted);
+    .tag-open {
+      background: rgba(154, 168, 190, 0.14);
+      color: var(--text-muted);
     }
 
-    .case-title {
-      font-size: 1.04rem;
+    .card-title {
+      font-size: 1.06rem;
       font-weight: 700;
       margin-bottom: 6px;
     }
 
-    .case-desc {
-      font-size: 0.88rem;
-      color: var(--muted);
+    .card-text {
+      font-size: 0.89rem;
+      color: var(--text-muted);
     }
 
-    .modal-backdrop {
+    .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(4, 7, 13, 0.78);
-      backdrop-filter: blur(6px);
-      z-index: 50;
+      background: rgba(4, 7, 13, 0.8);
+      backdrop-filter: blur(7px);
+      z-index: 60;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      overflow-y: auto;
     }
 
-    .modal-backdrop.open {
+    .overlay.open {
       display: flex;
     }
 
-    .modal {
+    .dialog {
       width: 100%;
-      max-width: 720px;
+      max-width: 740px;
       max-height: 90vh;
       overflow-y: auto;
-      background: var(--surface);
+      background: var(--bg-panel);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
     }
 
-    .modal-top {
+    .dialog-head {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
@@ -423,390 +453,376 @@
       margin-bottom: 14px;
     }
 
-    .close-btn {
-      background: var(--surface-2);
+    .x-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      color: var(--text);
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 1.15rem;
       cursor: pointer;
-      font-size: 1.1rem;
     }
 
-    .clue-list {
+    .clues {
       display: grid;
-      gap: 8px;
-      margin: 14px 0;
-    }
-
-    .clue-item {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      padding: 10px 12px;
-      border-radius: 9px;
-      font-size: 0.9rem;
-    }
-
-    .puzzle-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
+      gap: 9px;
       margin: 16px 0;
     }
 
-    .puzzle-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--accent);
+    .clue {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.9rem;
+    }
+
+    .puzzle-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .puzzle-panel h4 {
+      color: var(--gold);
+      font-size: 0.94rem;
       margin-bottom: 8px;
     }
 
-    .options-grid {
+    .choices {
       display: grid;
       gap: 8px;
       margin-top: 10px;
     }
 
-    .option-btn {
+    .choice {
       text-align: left;
-      padding: 10px 12px;
-      border-radius: 9px;
-      background: var(--bg);
+      padding: 10px 13px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      color: var(--text);
-      cursor: pointer;
+      background: var(--bg-main);
+      color: var(--text-main);
       font-size: 0.9rem;
+      cursor: pointer;
     }
 
-    .option-btn:hover {
-      border-color: var(--accent);
+    .choice:hover {
+      border-color: var(--gold);
     }
 
-    .feedback {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 9px;
+    .msg {
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: 10px;
       font-size: 0.88rem;
       display: none;
     }
 
-    .feedback.err {
+    .msg.bad {
       display: block;
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.4);
+      background: var(--red-soft);
+      border: 1px solid rgba(239, 68, 68, 0.45);
       color: #fca5a5;
     }
 
-    .feedback.ok {
+    .msg.good {
       display: block;
-      background: rgba(34, 197, 94, 0.14);
-      border: 1px solid rgba(34, 197, 94, 0.4);
+      background: var(--green-soft);
+      border: 1px solid rgba(34, 197, 94, 0.45);
       color: #86efac;
     }
 
-    .confession-letter {
-      margin-top: 16px;
-      background: #1d1912;
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      border-radius: 12px;
+    .letter {
+      margin-top: 18px;
+      background: #1c170f;
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      border-radius: 14px;
       padding: 18px;
     }
 
-    .confession-letter h4 {
-      color: var(--accent);
+    .letter h4 {
+      color: var(--gold);
       margin-bottom: 8px;
       font-size: 1rem;
     }
 
-    .confession-letter p {
+    .letter p {
       font-style: italic;
-      color: #f3e8d2;
+      color: #f6ebd4;
       font-size: 0.94rem;
       white-space: pre-line;
     }
 
-    .guide-box {
-      background: var(--surface);
+    .info-card {
+      background: var(--bg-panel);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 20px;
-      margin-top: 16px;
+      margin-bottom: 16px;
     }
 
-    .guide-steps {
+    .steps-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
 
-    .step-card {
-      background: var(--bg);
+    .step {
+      background: var(--bg-main);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
     }
 
-    .step-num {
-      color: var(--accent);
+    .step .num {
+      color: var(--gold);
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       margin-bottom: 4px;
-    }
-
-    .hidden-view {
-      display: none;
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="nav-wrap">
-      <div class="brand">
-        <div class="brand-icon">?</div>
-        <span>Karanlık Dosya</span>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="logo-group" onclick="showTab('home')">
+        <div class="q-badge">?</div>
+        <div>
+          <div class="logo-title">Karanlık Dosya</div>
+          <div class="logo-sub">Vaka & Bulmaca Arşivi</div>
+        </div>
       </div>
 
-      <nav>
-        <button class="nav-btn active" data-view="home">Ana Sayfa</button>
-        <button class="nav-btn" data-view="cases">Vakalar (45)</button>
-        <button class="nav-btn" data-view="guide">Nasıl Oynanır?</button>
-        <button class="nav-btn" data-view="archive">Çözülenler Arşivi</button>
+      <nav class="nav-pills">
+        <button class="nav-pill active" data-tab="home" onclick="showTab('home')">Ana Sayfa</button>
+        <button class="nav-pill" data-tab="cases" onclick="showTab('cases')">Vakalar (45)</button>
+        <button class="nav-pill" data-tab="guide" onclick="showTab('guide')">Nasıl Oynanır?</button>
+        <button class="nav-pill" data-tab="archive" onclick="showTab('archive')">Çözülenler Arşivi</button>
       </nav>
 
-      <div class="detective-pill">
-        <span id="headerDetectiveName">Dedektif</span>
+      <div class="detective-hud">
+        <span id="hudName">Dedektif</span>
         <span>•</span>
-        <span class="rank-tag" id="headerRank">Stajyer Dedektif</span>
+        <span class="rank" id="hudRank">Stajyer Dedektif</span>
       </div>
     </div>
   </header>
 
-  <main class="container">
+  <main class="page">
     <!-- ANA SAYFA -->
-    <section id="view-home">
-      <div class="hero">
+    <section id="tab-home">
+      <div class="hero-panel">
         <div>
-          <span class="badge">45 ÖZGÜN TÜRKÇE VAKA • BULMACA & İTİRAF ARŞİVİ</span>
-          <h1>İpuçlarını Birleştir, Bulmacayı Çöz, Gerçeği Ortaya Çıkar.</h1>
-          <p class="lead">
-            Her vakada olay yeri notlarını ve ifadeleri incele, şifre veya mantık bulmacasını çöz, doğru suçluyu belirle ve katilin itiraf mektubunu aç. Çözdüğün her dosya rütbeni yükseltir.
+          <div class="kicker">45 TÜRKÇE VAKA • BULMACALAR & İTİRAF MEKTUPLARI</div>
+          <h1>İpuçlarını Birleştir, Bulmacayı Çöz, Gerçeğe Ulaş.</h1>
+          <p class="hero-copy">
+            Her dosyada tanık ifadelerini, saat kayıtlarını ve şifreleri incele; bulmacayı çözerek katili ortaya çıkar. Çözdüğün her vaka rütbeni yükseltir ve failin itiraf mektubunu arşivine ekler.
           </p>
-          <div class="hero-actions">
-            <button class="btn btn-primary" onclick="switchView('cases')">Vakalara Başla</button>
-            <button class="btn" onclick="openTutorialModal()">3 Adımlı Hızlı Eğitim</button>
-            <button class="btn" id="installBtn" onclick="openInstallGuide()">Ana Ekrana Ekle</button>
+          <div class="action-row">
+            <button class="btn btn-gold" onclick="showTab('cases')">Vakaları Aç</button>
+            <button class="btn" onclick="openTutorial()">3 Adımlı Eğitim</button>
+            <button class="btn" onclick="showTab('guide')">Ana Ekrana Ekle</button>
           </div>
         </div>
 
-        <div class="profile-card">
-          <label for="detectiveInput">Dedektif Adın</label>
-          <div class="input-row">
-            <input type="text" id="detectiveInput" class="input" maxlength="28" placeholder="Adını yaz (örn: Emre)" />
-            <button class="btn btn-sm btn-primary" onclick="saveDetectiveName()">Kaydet</button>
+        <div class="dossier-box">
+          <label for="nameField">Dedektif Adın</label>
+          <div class="field-group">
+            <input id="nameField" class="field" type="text" maxlength="30" placeholder="Dedektif adını gir..." />
+            <button class="btn btn-gold btn-sm" onclick="saveName()">Kaydet</button>
           </div>
-          <div style="font-size: 0.84rem; color: var(--muted);">
-            Mevcut Rütbe: <strong class="rank-tag" id="profileRank">Stajyer Dedektif</strong>
-          </div>
-          <div style="font-size: 0.78rem; color: var(--muted); margin-top: 4px;" id="nextRankInfo">
+          <div class="rank-line">Rütbe: <strong id="dossierRank">Stajyer Dedektif</strong></div>
+          <div class="rank-line" style="font-size:0.78rem; margin-top:4px;" id="dossierNext">
             Sonraki rütbe için 4 vaka çöz.
           </div>
 
-          <div class="stats-grid">
-            <div class="stat-box">
-              <div class="stat-num" id="statSolved">0/45</div>
-              <div class="stat-label">Çözülen</div>
+          <div class="metric-grid">
+            <div class="metric">
+              <div class="metric-val" id="mTotal">0/45</div>
+              <div class="metric-lbl">Toplam</div>
             </div>
-            <div class="stat-box">
-              <div class="stat-num" id="statEasy">0/10</div>
-              <div class="stat-label">Kolay</div>
+            <div class="metric">
+              <div class="metric-val" id="mEasy">0/10</div>
+              <div class="metric-lbl">Kolay</div>
             </div>
-            <div class="stat-box">
-              <div class="stat-num" id="statMedHard">0/35</div>
-              <div class="stat-label">Orta & Zor</div>
+            <div class="metric">
+              <div class="metric-val" id="mPlus">0/35</div>
+              <div class="metric-lbl">Orta & Zor</div>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="section-head">
-        <h2 class="section-title">Zorluk Seç ve Dosya Aç</h2>
+      <div class="section-bar">
+        <h2>Zorluk Seç</h2>
       </div>
-      <div class="cases-grid" id="homeDifficultyCards"></div>
+      <div class="grid-cards" id="homeLevels"></div>
     </section>
 
     <!-- VAKALAR -->
-    <section id="view-cases" class="hidden-view">
-      <div class="section-head">
-        <h2 class="section-title">Vaka Dosyaları</h2>
-        <div class="tabs">
-          <button class="tab-btn active" data-diff="all" onclick="setDifficulty('all')">Tümü (45)</button>
-          <button class="tab-btn" data-diff="easy" onclick="setDifficulty('easy')">Kolay (10)</button>
-          <button class="tab-btn" data-diff="medium" onclick="setDifficulty('medium')">Orta (15)</button>
-          <button class="tab-btn" data-diff="hard" onclick="setDifficulty('hard')">Zor (20)</button>
+    <section id="tab-cases" class="hidden">
+      <div class="section-bar">
+        <h2>Vaka Dosyaları</h2>
+        <div class="filter-group">
+          <button class="filter-btn active" data-level="all" onclick="pickLevel('all')">Tümü (45)</button>
+          <button class="filter-btn" data-level="easy" onclick="pickLevel('easy')">Kolay (10)</button>
+          <button class="filter-btn" data-level="medium" onclick="pickLevel('medium')">Orta (15)</button>
+          <button class="filter-btn" data-level="hard" onclick="pickLevel('hard')">Zor (20)</button>
         </div>
       </div>
-      <div class="cases-grid" id="casesGrid"></div>
+      <div class="grid-cards" id="casesList"></div>
     </section>
 
     <!-- NASIL OYNANIR -->
-    <section id="view-guide" class="hidden-view">
-      <div class="section-head">
-        <h2 class="section-title">Nasıl Oynanır & Ana Ekrana Ekleme</h2>
-        <button class="btn btn-primary btn-sm" onclick="openTutorialModal()">Etkileşimli Eğitimi Aç</button>
+    <section id="tab-guide" class="hidden">
+      <div class="section-bar">
+        <h2>Nasıl Oynanır & Ana Ekrana Ekleme</h2>
+        <button class="btn btn-gold btn-sm" onclick="openTutorial()">Eğitimi Başlat</button>
       </div>
 
-      <div class="guide-box">
-        <h3>Oyun Döngüsü</h3>
-        <div class="guide-steps">
-          <div class="step-card">
-            <div class="step-num">1. İPUÇLARINI OKU</div>
-            <p style="font-size: 0.88rem; color: var(--muted);">
-              Olay yeri kayıtlarındaki saatleri, notları ve şüphelilerin çelişkili ifadelerini karşılaştır.
-            </p>
+      <div class="info-card">
+        <h3>Vaka Çözme Adımları</h3>
+        <div class="steps-grid">
+          <div class="step">
+            <div class="num">ADIM 1</div>
+            <p class="card-text">İpuçlarındaki saatleri, mekanları ve çelişkili ifadeleri dikkatle oku.</p>
           </div>
-          <div class="step-card">
-            <div class="step-num">2. BULMACAYI ÇÖZ</div>
-            <p style="font-size: 0.88rem; color: var(--muted);">
-              Şifre, sayı/mantık çıkarımı veya delil eşleştirme bulmacasını çözerek kilitli detayı aç.
-            </p>
+          <div class="step">
+            <div class="num">ADIM 2</div>
+            <p class="card-text">Bulmacadaki şifre, sayı veya mantık çıkarımını doğru cevapla.</p>
           </div>
-          <div class="step-card">
-            <div class="step-num">3. İTİRAF MEKTUBUNU OKU</div>
-            <p style="font-size: 0.88rem; color: var(--muted);">
-              Doğru faili bulduğunda cinayet gerekçesini anlatan itiraf mektubu açılır ve vaka arşivine işlenir.
-            </p>
+          <div class="step">
+            <div class="num">ADIM 3</div>
+            <p class="card-text">Failin itiraf mektubunu oku, rütbe kazan ve arşive kaydet.</p>
           </div>
         </div>
       </div>
 
-      <div class="guide-box">
-        <h3>Soru İşaretli İkon ile Ana Ekrana Ekleme</h3>
-        <p style="font-size: 0.9rem; color: var(--muted); margin-top: 8px;">
-          • <strong>iPhone / iPad (Safari):</strong> Paylaş simgesine dokun ve <em>Ana Ekrana Ekle</em> seçeneğini seç.<br />
-          • <strong>Android / Masaüstü (Chrome / Edge):</strong> Tarayıcı menüsünden <em>Ana ekrana ekle</em> veya <em>Uygulamayı yükle</em> seçeneğini kullan.
+      <div class="info-card">
+        <h3>Ana Ekrana Uygulama Gibi Ekleme</h3>
+        <p class="card-text" style="margin-top:8px;">
+          • <strong>Safari (iPhone / iPad / Mac):</strong> Paylaş butonuna basıp <em>Ana Ekrana Ekle</em> seçeneğini seç.<br />
+          • <strong>Chrome / Edge:</strong> Sağ üst menüden <em>Ana ekrana ekle</em> veya <em>Uygulamayı yükle</em> ile soru işaretli simgeyi sabitle.
         </p>
       </div>
     </section>
 
     <!-- ÇÖZÜLENLER ARŞİVİ -->
-    <section id="view-archive" class="hidden-view">
-      <div class="section-head">
-        <h2 class="section-title">Çözülen Vakalar ve İtiraf Mektupları</h2>
-        <button class="btn btn-sm" onclick="resetProgress()">İlerlemeyi Sıfırla</button>
+    <section id="tab-archive" class="hidden">
+      <div class="section-bar">
+        <h2>Çözülen Vakalar ve İtiraf Mektupları</h2>
+        <button class="btn btn-sm" onclick="clearProgress()">İlerlemeyi Sıfırla</button>
       </div>
-      <div class="cases-grid" id="archiveGrid"></div>
+      <div class="grid-cards" id="archiveList"></div>
     </section>
   </main>
 
-  <!-- VAKA / BULMACA MODALI -->
-  <div class="modal-backdrop" id="caseModal">
-    <div class="modal" id="caseModalContent"></div>
+  <div class="overlay" id="caseOverlay">
+    <div class="dialog" id="caseDialog"></div>
   </div>
 
-  <!-- İLK GİRİŞ EĞİTİM MODALI -->
-  <div class="modal-backdrop" id="tutorialModal">
-    <div class="modal" id="tutorialModalContent"></div>
+  <div class="overlay" id="tutOverlay">
+    <div class="dialog" id="tutDialog"></div>
   </div>
 
   <script>
-    // Soru işaretli SVG favicon ve apple-touch-icon oluşturma
-    (function setQuestionIcon() {
+    (function applyQuestionMarkIcon() {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-        <rect width="128" height="128" rx="28" fill="#121824"/>
-        <rect x="6" y="6" width="116" height="116" rx="24" fill="none" stroke="#f59e0b" stroke-width="4" stroke-opacity="0.55"/>
-        <text x="64" y="88" text-anchor="middle" font-size="74" font-family="Georgia, serif" font-weight="bold" fill="#f59e0b">?</text>
+        <rect width="128" height="128" rx="28" fill="#101724"/>
+        <rect x="6" y="6" width="116" height="116" rx="23" fill="none" stroke="#f59e0b" stroke-width="4" stroke-opacity="0.6"/>
+        <text x="64" y="90" text-anchor="middle" font-size="76" font-family="Georgia, serif" font-weight="bold" fill="#f59e0b">?</text>
       </svg>`;
-      const url = "data:image/svg+xml," + encodeURIComponent(svg);
-      const iconLink = document.createElement("link");
-      iconLink.rel = "icon";
-      iconLink.href = url;
-      document.head.appendChild(iconLink);
+      const dataUrl = "data:image/svg+xml," + encodeURIComponent(svg);
+      const fav = document.createElement("link");
+      fav.rel = "icon";
+      fav.href = dataUrl;
+      document.head.appendChild(fav);
 
-      const appleLink = document.createElement("link");
-      appleLink.rel = "apple-touch-icon";
-      appleLink.href = url;
-      document.head.appendChild(appleLink);
+      const apple = document.createElement("link");
+      apple.rel = "apple-touch-icon";
+      apple.href = dataUrl;
+      document.head.appendChild(apple);
     })();
 
     const RANKS = [
-      { min: 0, title: "Stajyer Dedektif" },
-      { min: 4, title: "Komiser Yardımcısı" },
-      { min: 10, title: "Başkomiser" },
-      { min: 20, title: "Kıdemli Müfettiş" },
-      { min: 32, title: "Efsane Dedektif" }
+      { min: 0, name: "Stajyer Dedektif" },
+      { min: 4, name: "Komiser Yardımcısı" },
+      { min: 10, name: "Başkomiser" },
+      { min: 20, name: "Kıdemli Müfettiş" },
+      { min: 32, name: "Efsane Dedektif" }
     ];
 
-    // 10 KOLAY VAKA
-    const EASY_CASES = [
+    const EASY = [
       {
-        id: "e01", diff: "easy", title: "Kuzguncuk’ta Yarım Kalan Gece",
-        summary: "Antika saatçi Tarık Karahan atölyesinde ölü bulundu. Durmuş duvar saati ve yırtık bir makbuz ilk izleri veriyor.",
+        id: "e01", level: "easy", title: "Kuzguncuk’ta Yarım Kalan Gece",
+        summary: "Antika saat ustası Tarık Karahan atölyesinde ölü bulundu. Durmuş duvar saati ve yırtık bir makbuz ilk ipuçlarını veriyor.",
         clues: [
           "Atölyedeki sarkaçlı saat 22:15’te durmuş; camında darbe izi yok.",
-          "Ortak Kerem Aksoy ifadesinde saat 21:00’de vapura binip Kadıköy’e geçtiğini söyledi.",
-          "Çöp kutusunda 22:05 tarihli, dükkana 400 metre mesafedeki bir büfe fişi bulundu."
+          "Ortak Kerem Aksoy saat 21:00’de vapurla Kadıköy’e geçtiğini öne sürdü.",
+          "Çöp kutusunda 22:05 tarihli, dükkana 400 metre uzaklıktaki bir büfe fişi bulundu."
         ],
         puzzle: {
-          type: "choice",
-          question: "Saat ve fiş ipucuna göre ifadesi çelişen ve olay saatinde yakınlarda olan kimdir?",
+          kind: "choice",
+          prompt: "Saat ve fiş bilgisine göre ifadesi çelişen şüpheli kimdir?",
           options: ["Selin Karahan", "Kerem Aksoy", "Mert Demir"],
           answer: "Kerem Aksoy",
-          hint: "22:05’te büfe fişi varken 21:00’de Kadıköy’e geçtiği iddiası tutarsız."
+          hint: "22:05’te yakındaki büfeden fiş varken 21:00’de Kadıköy’e geçtiği iddiası tutarsız."
         },
         culprit: "Kerem Aksoy",
         confession: "Bütün birikimimizi gizli bir hesaba aktardığını o gece öğrendim. Yüzleşince pişmanlık bile duymadı, sadece küçümser gibi güldü. Gözüm karardı."
       },
       {
-        id: "e02", diff: "easy", title: "Kütüphanedeki Kilitli Çekmece",
-        summary: "Tarih araştırmacısı Hakan Soylu çalışma odasında baygın bulundu; nadir bir el yazması kayıp. Çekmecede 3 haneli bir şifre var.",
+        id: "e02", level: "easy", title: "Kütüphanedeki Kilitli Çekmece",
+        summary: "Tarih araştırmacısı Hakan Soylu çalışma odasında baygın bulundu; nadir bir el yazması kayıp.",
         clues: [
-          "Hakan’ın masasında 'Kuruluş yılımızın son üç rakamı: 1881’in tersi değil, son üç hanesi' yazılı bir not var.",
+          "Çekmece notunda '1881 sayısının son üç rakamı şifredir' yazıyor.",
           "Asistan Elif Yılmaz odadan en son çıkan kişi olduğunu kabul etti.",
-          "Baskı makinesinin sayacında 881 rakamı okunuyor."
+          "Baskı sayacında da 881 rakamları görünüyor."
         ],
         puzzle: {
-          type: "input",
-          question: "Not ve sayaçtaki 3 haneli şifre nedir? (Sadece rakam gir)",
+          kind: "input",
+          prompt: "Çekmecenin 3 haneli şifresi nedir?",
           answer: "881",
-          hint: "1881 yılının son üç rakamı."
+          hint: "1881 sayısının son üç rakamını gir."
         },
         culprit: "Elif Yılmaz",
         confession: "Yıllarca birlikte çalıştık ama tezin tüm emeğini tek başına sahiplendi. O el yazması benim de hakkımdı, almak istedim."
       },
       {
-        id: "e03", diff: "easy", title: "Yağmurlu İskele",
-        summary: "Balıkçı teknesi sahibi Osman Kaya iskelede yaralı bulundu. Yağmur gece yarısı 00:00’da başladı.",
+        id: "e03", level: "easy", title: "Yağmurlu İskele",
+        summary: "Tekne sahibi Osman Kaya iskelede yaralı bulundu. Yağmur gece yarısı 00:00’da başladı.",
         clues: [
-          "Meteorolojiye göre sağanak yağmur tam 00:00’da başladı ve sabah 05:00’e kadar sürdü.",
-          "Şüpheli Bora Tunç, 'Gece 01:00’de iskeleye yürüdüm, üstüm kuru kaldı ama şemsiyem yoktu' dedi.",
-          "Güvenlik kamerası 00:58’de iskele girişini gösteriyor."
+          "Sağanak yağmur 00:00’da başlayıp sabah 05:00’e kadar aralıksız sürdü.",
+          "Bora Tunç, '01:00’de şemsiyesiz iskeleye yürüdüm ama üstüm tamamen kuruydu' dedi.",
+          "Kamera kaydı 00:58’de iskele girişini gösteriyor."
         ],
         puzzle: {
-          type: "choice",
-          question: "Hangi ifade gerçek dışı?",
-          options: ["Bora’nın 'üstüm kuru kaldı' sözü", "Yağmurun 05:00’te bitmesi", "Kameranın 00:58’i göstermesi"],
-          answer: "Bora’nın 'üstüm kuru kaldı' sözü",
-          hint: "01:00’de şemsiyesiz yürüyen biri sağanakta kuru kalamaz."
+          kind: "choice",
+          prompt: "Hangi ifade gerçekle çelişiyor?",
+          options: ["Bora’nın 'üstüm kuruydu' sözü", "Yağmurun 05:00’te bitmesi", "Kameranın 00:58’i göstermesi"],
+          answer: "Bora’nın 'üstüm kuruydu' sözü",
+          hint: "Sağanak altında şemsiyesiz yürüyen biri kuru kalamaz."
         },
         culprit: "Bora Tunç",
-        confession: "Tekne ortaklığındaki payımı vermedi, üstelik beni dolandırıcı diye suçladı. İskelede tartışırken dengesini kaybetti, yardım etmedim."
+        confession: "Tekne ortaklığındaki payımı vermedi, üstelik beni suçladı. İskelede tartışırken dengesini kaybetti, yardım etmedim."
       },
       {
-        id: "e04", diff: "easy", title: "Fırındaki Eksik Tepsi",
+        id: "e04", level: "easy", title: "Fırındaki Eksik Tepsi",
         summary: "Sabah açılan mahalle fırınında özel sipariş pastası kayıp ve kasa zorlanmış.",
         clues: [
-          "Gece vardiyasında yalnızca çırak Deniz Arslan ve kurye Kaan Yurt çalışıyordu.",
-          "Kaan 03:30’da teslimattan döndüğünü söyledi; fırın kapısı manyetik kilit loguna göre 03:30’da hiç açılmamış.",
-          "Un çuvalının yanında Kaan’ın düşürdüğü teslimat fişi duruyor."
+          "Gece vardiyasında yalnızca çırak Deniz Arslan ve kurye Kaan Yurt vardı.",
+          "Kaan 03:30’da döndüğünü söyledi; kapı loguna göre 03:30’da hiç açılmamış.",
+          "Un çuvalının yanında Kaan’a ait teslimat fişi bulundu."
         ],
         puzzle: {
-          type: "choice",
-          question: "Kayıtlarla çelişen kişi kimdir?",
-          options: ["Deniz Arslan", "Kaan Yurt", "Fırın Sahibi"],
+          kind: "choice",
+          prompt: "Kayıtlarla çelişen kişi kimdir?",
+          options: ["Deniz Arslan", "Kaan Yurt", "Fırın Ustası"],
           answer: "Kaan Yurt",
           hint: "Kapı logu 03:30’da açılma kaydetmemiş."
         },
@@ -814,68 +830,68 @@
         confession: "Ay sonunu getiremiyordum, bir gecelik açık aradım. Yakalanacağımı anlayınca panikledim."
       },
       {
-        id: "e05", diff: "easy", title: "Sera’daki Kırık Saksı",
-        summary: "Botanikçi Leyla Güneş serasında değer verilen nadir orkide devrilmiş ve anahtarlık düşmüş.",
+        id: "e05", level: "easy", title: "Sera’daki Kırık Saksı",
+        summary: "Botanikçi Leyla Güneş serasında değer verilen nadir orkide devrilmiş ve bir anahtarlık düşmüş.",
         clues: [
-          "Anahtarlıkta 'A-14' yazan bir otel odası kartı asılı.",
+          "Anahtarlıkta 'B-09' yazan bir oda kartı takılı.",
           "Bahçıvan Cemal Öztürk o gün izinli olduğunu söyledi.",
-          "Sera defterinde 16:20’de 'A-14 odasından gelen misafirle görüşüldü' notu var."
+          "Sera defterinde 16:20’de 'B-09 misafiriyle görüşüldü' notu yer alıyor."
         ],
         puzzle: {
-          type: "input",
-          question: "Anahtarlıktaki oda kodu nedir? (Örn: A-14)",
-          answer: "A-14",
-          hint: "Nottaki ve anahtarlıktaki kodu kontrol et."
+          kind: "input",
+          prompt: "Anahtarlıktaki oda kodu nedir?",
+          answer: "B-09",
+          hint: "Karttaki kodu B-09 biçiminde yaz."
         },
         culprit: "Cemal Öztürk",
-        confession: "İzinliymişim gibi gösterip seradaki özel örneği gizlice kaçırmak istedim. Karşıma çıkınca işler ters gitti."
+        confession: "İzinliymişim gibi gösterip seradaki özel örneği kaçırmak istedim. Karşıma çıkınca işler ters gitti."
       },
       {
-        id: "e06", diff: "easy", title: "Son Metro Bileti",
-        summary: "Gece 23:45’te istasyonda bir evrak çantası unutuldu ve içindeki flash bellek alındı.",
+        id: "e06", level: "easy", title: "Son Metro Bileti",
+        summary: "Gece 23:45’te istasyonda bir evrak çantası unutuldu ve içindeki bellek alındı.",
         clues: [
-          "İstasyon turnikesi 23:40’ta tek bir geçiş kaydetmiş.",
-          "Şüpheli Arda Keskin, 'Ben 22:10’da evdeyddim, hiç dışarı çıkmadım' dedi.",
+          "Turnike 23:40’ta tek bir geçiş kaydetmiş.",
+          "Arda Keskin, 'Ben 22:10’da evimdeydim, hiç çıkmadım' dedi.",
           "Çantanın yanında Arda’nın isminin yazılı olduğu kahve bardağı bulundu."
         ],
         puzzle: {
-          type: "choice",
-          question: "Evde olduğunu söyleyen ama iz bırakan kişi kimdir?",
+          kind: "choice",
+          prompt: "Evde olduğunu söyleyen ama iz bırakan kimdir?",
           options: ["Arda Keskin", "Gişe Görevlisi", "Temizlikçi"],
           answer: "Arda Keskin",
-          hint: "Bardaktaki isme ve 23:40 turnike kaydına bak."
+          hint: "Bardaktaki isme ve turnike kaydına bak."
         },
         culprit: "Arda Keskin",
         confession: "Projeyi benden önce teslim etmek için o belleğe ihtiyacım vardı. Tek bir anlık hırsla yaptım."
       },
       {
-        id: "e07", diff: "easy", title: "Sahafın Gizli Ayraçları",
-        summary: "Eski kitapçı Murat Akın’ın dükkanındaki kasadan nadir bir tablo çalındı.",
+        id: "e07", level: "easy", title: "Sahafın Gizli Ayraçları",
+        summary: "Sahaf Murat Akın’ın dükkanındaki kasadan nadir bir tablo çalındı.",
         clues: [
-          "Kasanın şifresi sayfanın ortasındaki yırtık notta '7 + 8' olarak işaretlenmiş.",
+          "Kasa şifresi için bırakılan notta '12 + 6' yazılı.",
           "Çalışan İpek Yılmaz şifreyi bilmediğini öne sürdü.",
-          "İpek’in defterinde aynı toplama işlemi ve altında '15' yazılı."
+          "İpek’in defterinde aynı toplama ve altında '18' yazıyor."
         ],
         puzzle: {
-          type: "input",
-          question: "7 + 8 işleminin sonucu olan şifre kaçtır?",
-          answer: "15",
-          hint: "Basit toplama işlemini yap."
+          kind: "input",
+          prompt: "12 + 6 işleminin sonucu olan şifre kaçtır?",
+          answer: "18",
+          hint: "12 ile 6’yı topla."
         },
         culprit: "İpek Yılmaz",
         confession: "Bana yıllarca düşük ücret ödedi, o tablo benim emeğimin karşılığıydı sandım."
       },
       {
-        id: "e08", diff: "easy", title: "Kıyıdaki Deniz Feneri",
+        id: "e08", level: "easy", title: "Kıyıdaki Deniz Feneri",
         summary: "Fener bekçisi Haluk Demir sabah vardiyasında bulunamadı; fener lambası söndürülmüş.",
         clues: [
           "Lamba 02:00’de manuel olarak kapatılmış.",
-          "Tekneci Sinan Kaya sabaha kadar kıyıya hiç yanaşmadığını söyledi.",
-          "Kıyıdaki kumda Sinan’ın teknesinin lastik izi net şekilde görülüyor."
+          "Tekneci Sinan Kaya sabaha kadar kıyıya yanaşmadığını söyledi.",
+          "Kıyıdaki kumda Sinan’ın teknesinin lastik izi duruyor."
         ],
         puzzle: {
-          type: "choice",
-          question: "Kıyıya yanaşmadığını söyleyen şüpheli kimdir?",
+          kind: "choice",
+          prompt: "Kıyıya yanaşmadığını söyleyen şüpheli kimdir?",
           options: ["Sinan Kaya", "Haluk Demir", "Sahil Güvenlik"],
           answer: "Sinan Kaya",
           hint: "Kumdaki tekne izini incele."
@@ -884,16 +900,16 @@
         confession: "Fener ışığı kaçak rotamızı açığa çıkarıyordu. Söndürmeye gittiğimde Haluk ile karşılaştık."
       },
       {
-        id: "e09", diff: "easy", title: "Müzik Stüdyosundaki Kayıt",
+        id: "e09", level: "easy", title: "Müzik Stüdyosundaki Kayıt",
         summary: "Albüm kaydı silinen prodüktör Caner Özdemir stüdyoda tek başına kalmıştı.",
         clues: [
           "Kayıt masasına şifre girilen son saat 21:30.",
           "Ses mühendisi Pelin Aydın o saatte konser salonunda olduğunu söyledi.",
-          "Konser bileti 19:00 matinesine ait ve kullanılmış."
+          "Konser bileti 19:00 matinesine ait."
         ],
         puzzle: {
-          type: "choice",
-          question: "İfadesi biletle çelişen kişi kimdir?",
+          kind: "choice",
+          prompt: "İfadesi biletle çelişen kişi kimdir?",
           options: ["Pelin Aydın", "Caner Özdemir", "Güvenlik"],
           answer: "Pelin Aydın",
           hint: "Bilet saatine dikkat et."
@@ -902,16 +918,16 @@
         confession: "Parçanın haklarını benden habersiz devretmeye kalktı. Kaydı sildim ama ortalık bu kadar karışsın istemezdim."
       },
       {
-        id: "e10", diff: "easy", title: "Bahçe Kulübesindeki Anahtar",
+        id: "e10", level: "easy", title: "Bahçe Kulübesindeki Anahtar",
         summary: "Malikanedeki tohum kasası açılmış ve değerli soğanlar alınmış.",
         clues: [
-          "Kulübe kapısındaki asma kilit 4 haneli: '2026 - 26' yazıyor.",
+          "Kulübe kilidinde '2026 - 26' yazan bir not var.",
           "Bahçıvan Tolga Şahin kilidi açamadığını söyledi.",
-          "Çıkarma işleminin sonucu anahtarlıkta kazınmış."
+          "İşlemin sonucu anahtarlıkta kazınmış."
         ],
         puzzle: {
-          type: "input",
-          question: "2026 - 26 işleminin sonucu nedir?",
+          kind: "input",
+          prompt: "2026 - 26 işleminin sonucu nedir?",
           answer: "2000",
           hint: "2026’dan 26 çıkar."
         },
@@ -920,391 +936,235 @@
       }
     ];
 
-    // 15 ORTA VAKA
-    const MEDIUM_CASES = [
-      {
-        id: "m01", diff: "medium", title: "Boğaz Hattında Gece Yarısı",
-        summary: "İş insanı Tarık Sarıoğlu yalısında ölü bulundu. Kasadaki zarf kayıp ve güvenlik kaydı 23:10’da kesilmiş.",
-        clues: [
-          "Avukat Burak Yalçın 22:45’te yalıdan ayrıldığını, köprü trafiğine takılmadan 23:15’te Levent’te olduğunu söyledi.",
-          "Yalı ile Levent arası normal trafikte en az 35 dakika sürüyor.",
-          "Kasanın tuş takımında yalnızca 3, 7 ve 9 rakamlarında parmak izi var; zarfın tutarı 397 bin TL."
-        ],
-        puzzle: {
-          type: "choice",
-          question: "Süre ve parmak izi analizine göre fail kimdir?",
-          options: ["Burak Yalçın", "Yalı Kâhyası", "Gece Bekçisi"],
-          answer: "Burak Yalçın",
-          hint: "22:45’ten 23:15’e 30 dakikada Levent’e varması süreyle çelişiyor."
-        },
-        culprit: "Burak Yalçın",
-        confession: "Yıllarca sadakatle savunduğum adam, tüm hisseleri tek bir imzayla başkasının üzerine geçirdi. O gece yüzleşmeye gittim."
-      },
-      {
-        id: "m02", diff: "medium", title: "Eski Matbaadaki Kırmızı Mürekkep",
-        summary: "Matbaa sahibi Necati Kılıç arşiv odasında bulundu; elinde kırmızı mürekkep lekesi var.",
-        clues: [
-          "Kırmızı mürekkep şişesi yalnızca üst rafta duruyor ve boyu 1.85 m olmayan biri uzanamaz.",
-          "Dizgi ustası Ozan Kara 1.68 m boyunda olduğunu belirtti.",
-          "Mürekkep lekesi Necati’nin sağ omzunda, üstten damlamış şekilde."
-        ],
-        puzzle: {
-          type: "choice",
-          question: "Boy ve damla yönü hangi şüpheliyi işaret eder?",
-          options: ["Ozan Kara", "Yüksek Boylu Ortak", "Kurye"],
-          answer: "Ozan Kara",
-          hint: "1.68 m boyundaki biri üst raftaki şişeye doğrudan uzanamaz; sahne kurgulanmış olabilir mi?"
-        },
-        culprit: "Ozan Kara",
-        confession: "Matbaayı satıp hepimizi ortada bırakacaktı. Mürekkebi kendi üstüne döküp kaza süsü verdim ama panikten her şeyi elime yüzüme bulaştırdım."
-      },
-      {
-        id: "m03", diff: "medium", title: "Çay Bahçesindeki İki Fincan",
-        summary: "Adada düzenlenen toplantı sonrası danışman Serhat Aydın fenalaştı. İki çay fincanından birine acı badem özü karışmış.",
-        clues: [
-          "Garson masaya iki çay bıraktı: soldakine şeker atıldı, sağdakine limon sıkıldı.",
-          "Serhat çayını her zaman şekerli içer; limonlu çayı içen konuk Seda Akman masadan erken kalktı.",
-          "Zehir, şekerli fincanın dibinde tortu halinde bulundu."
-        ],
-        puzzle: {
-          type: "choice",
-          question: "Zehirli fincan hangisiydi ve kime yönelikti?",
-          options: ["Şekerli fincan — Serhat’a yönelikti", "Limonlu fincan — Seda’ya yönelikti", "İkisi de zehirsizdi"],
-          answer: "Şekerli fincan — Serhat’a yönelikti",
-          hint: "Serhat çayını şekerli içiyordu ve tortu şekerli fincandaydı."
-        },
-        culprit: "Seda Akman",
-        confession: "Aile şirketimizi batıran o hatalı raporu bilerek onaylamıştı. Masadan kalkarken fincanına damlattım."
-      },
-      {
-        id: "m04", diff: "medium", title: "Saat Kulesindeki Not",
-        summary: "Saat ustası Ekrem Taş atölyede ölü bulundu; yanında 'Akrep 4’te, yelkovan 12’de' yazılı bir not var.",
-        clues: [
-          "Not, buluşma veya olay saatini tarif ediyor.",
-          "Şüpheli Murat Demir saat 04:00’te uyuduğunu söyledi.",
-          "Atölye kapısındaki zil 04:02’de çalmış."
-        ],
-        puzzle: {
-          type: "input",
-          question: "Akrep 4’te, yelkovan 12’de ise saat kaçtır? (Örn: 04:00)",
-          answer: "04:00",
-          hint: "Yelkovan 12’deyken dakika 00 olur."
-        },
-        culprit: "Murat Demir",
-        confession: "Benden çaldığı tasarımı kendi adına tescil ettirecekti. Gece yarısından sonra tam 04:00’te kapısına dayandım."
-      },
-      {
-        id: "m05", diff: "medium", title: "Oteldeki Yedek Anahtar",
-        summary: "402 numaralı odadaki iş kadını Aslıhan Korkmaz kayıp; odada boğuşma izi var.",
-        clues: [
-          "402’nin elektronik kilidi o gece yalnızca 'MASTER-02' koduyla açılmış.",
-          "Resepsiyonist Volkan Çelik gece vardiyasındaydı.",
-          "Oda servisi 01:15’te kapıyı çaldığında içeriden ses gelmemiş."
-        ],
-        puzzle: {
-          type: "choice",
-          question: "Kilit kaydı kime işaret ediyor?",
-          options: ["Volkan Çelik", "Temizlik Şefi", "Komşu Oda"],
-          answer: "Volkan Çelik",
-          hint: "Master kodu gece vardiyasındaki görevlinin yetkisinde."
-        },
-        culprit: "Volkan Çelik",
-        confession: "Bana iftira atıp işimden ettirdi. O gece odasına girdiğimde tüm öfkem bir anda boşaldı."
-      },
-      ...Array.from({ length: 10 }, (_, idx) => {
-        const n = idx + 6;
-        const names = [
-          ["Cemre Yıldız", "Tamer Koç", "Nihal Demir"],
-          ["Kaan Polat", "Ebru Kaya", "Sarp Arslan"],
-          ["Yasemin Öz", "Fırat Güneş", "Berrak Ak"],
-          ["Onur Çetin", "Derya Tekin", "Mertcan Şen"],
-          ["İrem Kara", "Hakan Uçar", "Zeynep Bal"],
-          ["Tolga Aydın", "Melis Kurt", "Emre Yalçın"],
-          ["Gökçe Demir", "Barış Koç", "Pınar Sarı"],
-          ["Kerem Taş", "Defne Öz", "Umut Kaya"],
-          ["Selin Arslan", "Cenk Yılmaz", "Aylin Bulut"],
-          ["Deniz Korkmaz", "Ege Acar", "Bahar Tunç"]
-        ][idx];
-        const code = String(120 + n * 13);
-        return {
-          id: `m${String(n).padStart(2, "0")}`,
-          diff: "medium",
-          title: `Dosya #M${n}: Sisli Liman Sırrı`,
-          summary: `Liman deposunda bulunan ${names[0]} ile ilgili incelemede kilitli kasa ve çelişkili tanık ifadeleri öne çıkıyor.`,
-          clues: [
-            `Depo giriş defterinde son kayıt saat 22:${10 + n} olarak görünüyor.`,
-            `${names[1]} o saatte liman dışında olduğunu söyledi ancak fişi 22:${15 + n} tarihli.`,
-            `Kasada bulunan şifre notunda '${code}' sayısı işaretlenmiş.`
-          ],
-          puzzle: {
-            type: "input",
-            question: `Kasada işaretli şifre kodu nedir? (${code})`,
-            answer: code,
-            hint: `Üçüncü ipucundaki sayıyı gir: ${code}`
-          },
-          culprit: names[1],
-          confession: `Yıllarca sakladığım sırrı açığa çıkarmakla tehdit etti. O gece depoda tartışırken kontrolümü kaybettim.`
-        };
-      })
+    const MEDIUM_NAMES = [
+      ["Cemre Yıldız", "Tamer Koç", "Nihal Demir"],
+      ["Kaan Polat", "Ebru Kaya", "Sarp Arslan"],
+      ["Yasemin Öz", "Fırat Güneş", "Berrak Ak"],
+      ["Onur Çetin", "Derya Tekin", "Mertcan Şen"],
+      ["İrem Kara", "Hakan Uçar", "Zeynep Bal"],
+      ["Tolga Aydın", "Melis Kurt", "Emre Yalçın"],
+      ["Gökçe Demir", "Barış Koç", "Pınar Sarı"],
+      ["Kerem Taş", "Defne Öz", "Umut Kaya"],
+      ["Selin Arslan", "Cenk Yılmaz", "Aylin Bulut"],
+      ["Deniz Korkmaz", "Ege Acar", "Bahar Tunç"],
+      ["Burak Yalçın", "Seda Akman", "Murat Demir"],
+      ["Necati Kılıç", "Ozan Kara", "Volkan Çelik"],
+      ["Serhat Aydın", "Aslıhan Korkmaz", "Tarık Sarıoğlu"],
+      ["Ekrem Taş", "Hakan Soylu", "Osman Kaya"],
+      ["Leyla Güneş", "Murat Akın", "Caner Özdemir"]
     ];
 
-    // 20 ZOR VAKA
-    const HARD_CASES = [
-      {
-        id: "h01", diff: "hard", title: "Karanlık Stüdyodaki Üç Tanık",
-        summary: "Gece yayın yapan radyo sunucusu Yiğit Karaman stüdyoda ölü bulundu. Elektrik 23:20’de kesilmiş.",
+    const MEDIUM = MEDIUM_NAMES.map((grp, i) => {
+      const idx = i + 1;
+      const code = String(210 + idx * 17);
+      return {
+        id: `m${String(idx).padStart(2, "0")}`,
+        level: "medium",
+        title: `Dosya #M${idx}: ${grp[0]} Soruşturması`,
+        summary: `${grp[0]} ile ilgili incelemede kilitli kasa, saat farkları ve çelişkili ifadeler bir araya geliyor.`,
         clues: [
-          "Teknisyen Alperen Deniz: '23:15’te sigortayı kontrol ettim, ışıklıydı.'",
-          "Yapımcı Sibel Ersoy: '23:25’te stüdyo kapısından çıktım, Yiğit hayattaydı.'",
-          "Ses kaydı logu 23:18’de mikrofonun kapandığını ve ardından tek bir ağır darbe sesini kaydetmiş."
+          `Kayıt defterinde son giriş 22:${String(10 + (idx % 30)).padStart(2, "0")} olarak görülüyor.`,
+          `${grp[1]} o saatte şehir dışında olduğunu söyledi fakat fişi olay saatine yakın kesilmiş.`,
+          `Kasada bulunan nottaki şifre kodu: ${code}.`
         ],
         puzzle: {
-          type: "choice",
-          question: "Ses logu ve ifadelere göre kimin anlatımı çelişiyor?",
-          options: ["Sibel Ersoy", "Alperen Deniz", "İkisi de doğru"],
-          answer: "Sibel Ersoy",
-          hint: "Mikrofon 23:18’de kapanmış ve darbe sesi kaydedilmiş; 23:25’te hala hayatta olması zor."
+          kind: "input",
+          prompt: `Kasadaki şifre kodunu gir (${code}):`,
+          answer: code,
+          hint: `Üçüncü ipucundaki sayıyı yaz: ${code}`
         },
-        culprit: "Sibel Ersoy",
-        confession: "Canlı yayında beni küçük düşürüp tüm projeyi elinden almaya kalktı. O an gözüm hiçbir şeyi görmedi."
-      },
-      {
-        id: "h02", diff: "hard", title: "Buzdolabındaki Saat Farkı",
-        summary: "Kimyager Selim Aydın laboratuvarda ölü bulundu. Saati 01:40’ta durmuş, ancak klima kaydı 03:10’da kapanmış.",
-        clues: [
-          "Selim’in kol saati su geçirmez değil ve lavaboya düşmüş.",
-          "Laboratuvar asistanı Mertcan Kılıç 01:30’da ayrıldığını söyledi.",
-          "03:10’da kartlı geçiş sistemi içeride tek bir çıkış kaydetmiş."
-        ],
-        puzzle: {
-          type: "choice",
-          question: "03:10’da içeriden çıkan kişi kimdir?",
-          options: ["Mertcan Kılıç", "Gece Bekçisi", "Kimse çıkmamış"],
-          answer: "Mertcan Kılıç",
-          hint: "Saat 01:40’ta durmuş olsa da kapı kaydı 03:10’daki çıkışı gösteriyor."
-        },
-        culprit: "Mertcan Kılıç",
-        confession: "İki yıl boyunca tüm deneyleri ben yaptım, o ise adını ilk sıraya yazdı. Hakkımı istemeye gittiğimde kavga çıktı."
-      },
-      {
-        id: "h03", diff: "hard", title: "Ters Yazılmış Vasiyet",
-        summary: "Koleksiyoner Cahit Demir’in çalışma odasında kasanın şifresi aynaya ters yazılmış bir notla bırakılmış.",
-        clues: [
-          "Aynadaki yansıma düzeltildiğinde '946' rakamları okunuyor.",
-          "Yeğeni Tarık Demir kasadan hiç haberi olmadığını iddia etti.",
-          "Kasanın içinden Tarık’ın borç senetleri çıktı."
-        ],
-        puzzle: {
-          type: "input",
-          question: "Aynadaki ters notun gerçek şifresi nedir?",
-          answer: "946",
-          hint: "946 sayısını gir."
-        },
-        culprit: "Tarık Demir",
-        confession: "Borçlarım yüzünden beni mirasından sileceğini söyledi. Kasadaki senetleri almak isterken yakalandım."
-      },
-      ...Array.from({ length: 17 }, (_, idx) => {
-        const n = idx + 4;
-        const set = [
-          ["Kaan Demir", "Sude Kaya", "Bora Ak"],
-          ["Emirhan Öz", "Ceren Bal", "Deniz Taş"],
-          ["Tuna Yılmaz", "İlayda Koç", "Arda Şen"],
-          ["Kuzey Acar", "Nazlı Güneş", "Mertcan Öz"],
-          ["Doruk Kaya", "Eylül Demir", "Caner Ak"],
-          ["Rüzgar Tekin", "Melisa Kara", "Yavuz Can"],
-          ["Ömer Faruk", "Zehra Polat", "Burak Şen"],
-          ["Alaz Yıldız", "Damla Kurt", "Sarp Kaya"],
-          ["Eren Bulut", "Sıla Aydın", "Kaan Koç"],
-          ["Tarik Öz", "Buse Demir", "Emre Taş"],
-          ["Mertcan Bal", "Dilara Çelik", "Onur Kaya"],
-          ["Cemil Arslan", "Nisa Korkmaz", "Bora Yılmaz"],
-          ["Hakan Demir", "Esra Kaya", "Kaan Polat"],
-          ["Selçuk Öz", "Gamze Aydın", "Emre Kara"],
-          ["Yiğit Taş", "Cansu Demir", "Kaan Şen"],
-          ["Oğuz Kaya", "İrem Yılmaz", "Bora Demir"],
-          ["Tamer Öz", "Selin Kaya", "Kaan Ak"]
-        ][idx];
-        const code = String(400 + n * 19);
-        return {
-          id: `h${String(n).padStart(2, "0")}`,
-          diff: "hard",
-          title: `Dosya #Z${n}: Gece Vardiyasındaki Gölge`,
-          summary: `${set[0]} ile ilgili karmaşık dosyada iki farklı zaman çizelgesi ve şifreli bir kayıt bulunuyor.`,
-          clues: [
-            `İlk kamera 23:${10 + (n % 35)}’te girişi, ikinci kayıt ise 23:${12 + (n % 35)}’te çıkışı gösteriyor.`,
-            `${set[1]} olay anında şehir merkezinde olduğunu öne sürdü fakat telefon sinyali olay bölgesinde.`,
-            `Şifreli dosyadaki kilit kodu: ${code}.`
-          ],
-          puzzle: {
-            type: "input",
-            question: `Kilitli dosyayı açmak için kodu gir (${code}):`,
-            answer: code,
-            hint: `İpucu kodunu yaz: ${code}`
-          },
-          culprit: set[1],
-          confession: `Yıllardır saklanan bir ihanetin bedelini o gece ödedik. Kaçmak yerine gerçeği kabulleniyorum.`
-        };
-      })
+        culprit: grp[1],
+        confession: "Yıllardır sakladığım sırrı açığa çıkarmakla tehdit etti. Yüzleşmeye gittiğimde tartışma büyüdü ve kontrolümü kaybettim."
+      };
+    });
+
+    const HARD_NAMES = [
+      ["Yiğit Karaman", "Sibel Ersoy", "Alperen Deniz"],
+      ["Selim Aydın", "Mertcan Kılıç", "Cahit Demir"],
+      ["Tarık Demir", "Kaan Demir", "Sude Kaya"],
+      ["Emirhan Öz", "Ceren Bal", "Tuna Yılmaz"],
+      ["İlayda Koç", "Kuzey Acar", "Nazlı Güneş"],
+      ["Doruk Kaya", "Eylül Demir", "Rüzgar Tekin"],
+      ["Melisa Kara", "Ömer Faruk", "Zehra Polat"],
+      ["Alaz Yıldız", "Damla Kurt", "Eren Bulut"],
+      ["Sıla Aydın", "Tarik Öz", "Buse Demir"],
+      ["Mertcan Bal", "Dilara Çelik", "Cemil Arslan"],
+      ["Nisa Korkmaz", "Hakan Demir", "Esra Kaya"],
+      ["Selçuk Öz", "Gamze Aydın", "Yiğit Taş"],
+      ["Cansu Demir", "Oğuz Kaya", "İrem Yılmaz"],
+      ["Tamer Öz", "Selin Kaya", "Kerem Aksoy"],
+      ["Elif Yılmaz", "Bora Tunç", "Kaan Yurt"],
+      ["Cemal Öztürk", "Arda Keskin", "İpek Yılmaz"],
+      ["Sinan Kaya", "Pelin Aydın", "Tolga Şahin"],
+      ["Burak Yalçın", "Ozan Kara", "Seda Akman"],
+      ["Murat Demir", "Volkan Çelik", "Fırat Güneş"],
+      ["Derya Tekin", "Hakan Uçar", "Melis Kurt"]
     ];
 
-    const ALL_CASES = [...EASY_CASES, ...MEDIUM_CASES, ...HARD_CASES];
+    const HARD = HARD_NAMES.map((grp, i) => {
+      const idx = i + 1;
+      const code = String(500 + idx * 23);
+      return {
+        id: `h${String(idx).padStart(2, "0")}`,
+        level: "hard",
+        title: `Dosya #Z${idx}: Gece Vardiyasındaki Sır`,
+        summary: `${grp[0]} dosyasındaki iki farklı zaman çizelgesi ve şifreli kayıt gerçeğin anahtarını taşıyor.`,
+        clues: [
+          `İlk kamera 23:${String(10 + (idx % 30)).padStart(2, "0")}’te girişi, ikinci kayıt ise 23:${String(12 + (idx % 30)).padStart(2, "0")}’te çıkışı gösteriyor.`,
+          `${grp[1]} olay anında uzakta olduğunu öne sürdü; ancak telefon sinyali olay bölgesinde görüldü.`,
+          `Şifreli dosyadaki kilit kodu: ${code}.`
+        ],
+        puzzle: {
+          kind: "input",
+          prompt: `Kilitli dosyayı açmak için kodu gir (${code}):`,
+          answer: code,
+          hint: `İpucu kodunu yaz: ${code}`
+        },
+        culprit: grp[1],
+        confession: "Yıllardır süren bir ihanetin ve haksızlığın bedelini o gece ödedik. Kaçmayacağım, her şeyi anlatıyorum."
+      };
+    });
 
-    const STORAGE_KEY = "karanlik_dosya_state_v1";
+    const ALL = [...EASY, ...MEDIUM, ...HARD];
+    const STORE_KEY = "karanlik_dosya_arsiv_v2";
 
-    function loadState() {
+    function readStore() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORE_KEY);
         if (raw) {
-          const parsed = JSON.parse(raw);
+          const d = JSON.parse(raw);
           return {
-            detectiveName: parsed.detectiveName || "Dedektif",
-            solvedIds: Array.isArray(parsed.solvedIds) ? parsed.solvedIds : [],
-            tutorialDone: Boolean(parsed.tutorialDone)
+            name: d.name || "Dedektif",
+            solved: Array.isArray(d.solved) ? d.solved : [],
+            tutSeen: Boolean(d.tutSeen)
           };
         }
       } catch (e) {}
-      return { detectiveName: "Dedektif", solvedIds: [], tutorialDone: false };
+      return { name: "Dedektif", solved: [], tutSeen: false };
     }
 
-    let state = loadState();
-    let currentDifficulty = "all";
+    let db = readStore();
+    let activeLevel = "all";
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    function writeStore() {
+      localStorage.setItem(STORE_KEY, JSON.stringify(db));
     }
 
-    function getRank(solvedCount) {
-      let current = RANKS[0];
-      for (const r of RANKS) {
-        if (solvedCount >= r.min) current = r;
+    function rankFor(count) {
+      let r = RANKS[0];
+      for (const item of RANKS) {
+        if (count >= item.min) r = item;
       }
-      return current;
+      return r;
     }
 
-    function getNextRankText(solvedCount) {
-      const next = RANKS.find((r) => r.min > solvedCount);
-      if (!next) return "En yüksek rütbeye ulaştın!";
-      return `Sonraki rütbe (${next.title}) için ${next.min - solvedCount} vaka daha çöz.`;
+    function nextRankHint(count) {
+      const nxt = RANKS.find((item) => item.min > count);
+      if (!nxt) return "En yüksek dedektif rütbesine ulaştın.";
+      return `Sonraki rütbe (${nxt.name}) için ${nxt.min - count} vaka daha çöz.`;
     }
 
-    function updateHeaderAndStats() {
-      const solvedCount = state.solvedIds.length;
-      const rank = getRank(solvedCount);
-      const easySolved = EASY_CASES.filter((c) => state.solvedIds.includes(c.id)).length;
-      const medHardSolved = [...MEDIUM_CASES, ...HARD_CASES].filter((c) =>
-        state.solvedIds.includes(c.id)
-      ).length;
+    function refreshHUD() {
+      const total = db.solved.length;
+      const r = rankFor(total);
+      const easyDone = EASY.filter((c) => db.solved.includes(c.id)).length;
+      const plusDone = [...MEDIUM, ...HARD].filter((c) => db.solved.includes(c.id)).length;
 
-      document.getElementById("headerDetectiveName").textContent = state.detectiveName || "Dedektif";
-      document.getElementById("headerRank").textContent = rank.title;
-      document.getElementById("profileRank").textContent = rank.title;
-      document.getElementById("nextRankInfo").textContent = getNextRankText(solvedCount);
-      document.getElementById("detectiveInput").value =
-        state.detectiveName === "Dedektif" ? "" : state.detectiveName;
+      document.getElementById("hudName").textContent = db.name || "Dedektif";
+      document.getElementById("hudRank").textContent = r.name;
+      document.getElementById("dossierRank").textContent = r.name;
+      document.getElementById("dossierNext").textContent = nextRankHint(total);
+      document.getElementById("nameField").value = db.name === "Dedektif" ? "" : db.name;
 
-      document.getElementById("statSolved").textContent = `${solvedCount}/45`;
-      document.getElementById("statEasy").textContent = `${easySolved}/10`;
-      document.getElementById("statMedHard").textContent = `${medHardSolved}/35`;
+      document.getElementById("mTotal").textContent = `${total}/45`;
+      document.getElementById("mEasy").textContent = `${easyDone}/10`;
+      document.getElementById("mPlus").textContent = `${plusDone}/35`;
     }
 
-    function saveDetectiveName() {
-      const val = document.getElementById("detectiveInput").value.trim();
-      state.detectiveName = val || "Dedektif";
-      saveState();
-      updateHeaderAndStats();
+    function saveName() {
+      const val = document.getElementById("nameField").value.trim();
+      db.name = val || "Dedektif";
+      writeStore();
+      refreshHUD();
     }
 
-    function switchView(viewName) {
-      document.querySelectorAll("main > section").forEach((sec) => {
-        sec.classList.add("hidden-view");
-      });
-      document.getElementById(`view-${viewName}`).classList.remove("hidden-view");
+    function showTab(tab) {
+      document.querySelectorAll("main > section").forEach((s) => s.classList.add("hidden"));
+      document.getElementById(`tab-${tab}`).classList.remove("hidden");
 
-      document.querySelectorAll(".nav-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.view === viewName);
+      document.querySelectorAll(".nav-pill").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tab);
       });
 
-      if (viewName === "cases") renderCases();
-      if (viewName === "archive") renderArchive();
+      if (tab === "cases") drawCases();
+      if (tab === "archive") drawArchive();
     }
 
-    document.querySelectorAll(".nav-btn").forEach((btn) => {
-      btn.addEventListener("click", () => switchView(btn.dataset.view));
-    });
-
-    function diffLabel(diff) {
-      if (diff === "easy") return "Kolay";
-      if (diff === "medium") return "Orta";
+    function levelText(lvl) {
+      if (lvl === "easy") return "Kolay";
+      if (lvl === "medium") return "Orta";
       return "Zor";
     }
 
-    function renderHomeDifficultyCards() {
-      const configs = [
-        { key: "easy", title: "Kolay Seviye (10 Vaka)", desc: "Net ipuçları ve temel mantık/şifre bulmacaları." },
-        { key: "medium", title: "Orta Seviye (15 Vaka)", desc: "Çelişkili ifadeler, saat analizleri ve ipucu bağlantıları." },
-        { key: "hard", title: "Zor Seviye (20 Vaka)", desc: "Çoklu kanıt, zaman çizelgesi ve derin çıkarım dosyaları." }
+    function drawHomeLevels() {
+      const defs = [
+        { key: "easy", title: "Kolay (10 Vaka)", desc: "Açık ipuçları, basit şifreler ve temel çelişki bulmacaları." },
+        { key: "medium", title: "Orta (15 Vaka)", desc: "Saat kayıtları, çelişkili ifadeler ve ipucu eşleştirme dosyaları." },
+        { key: "hard", title: "Zor (20 Vaka)", desc: "Zaman çizelgesi analizi, kilit kodları ve derin çıkarım vakaları." }
       ];
-
-      const wrap = document.getElementById("homeDifficultyCards");
-      wrap.innerHTML = configs
-        .map((cfg) => {
-          const list = ALL_CASES.filter((c) => c.diff === cfg.key);
-          const done = list.filter((c) => state.solvedIds.includes(c.id)).length;
+      const box = document.getElementById("homeLevels");
+      box.innerHTML = defs
+        .map((d) => {
+          const list = ALL.filter((c) => c.level === d.key);
+          const done = list.filter((c) => db.solved.includes(c.id)).length;
           return `
-            <div class="case-card ${done === list.length ? "solved" : ""}">
+            <div class="card ${done === list.length ? "done" : ""}">
               <div>
-                <div class="case-meta">
-                  <span>${diffLabel(cfg.key).toUpperCase()}</span>
+                <div class="card-top">
+                  <span>${levelText(d.key).toUpperCase()}</span>
                   <span>${done}/${list.length} Çözüldü</span>
                 </div>
-                <div class="case-title">${cfg.title}</div>
-                <div class="case-desc">${cfg.desc}</div>
+                <div class="card-title">${d.title}</div>
+                <div class="card-text">${d.desc}</div>
               </div>
-              <button class="btn btn-sm" onclick="goDifficulty('${cfg.key}')">Seviyeyi Aç</button>
+              <button class="btn btn-sm" onclick="openLevel('${d.key}')">Seviyeyi Aç</button>
             </div>
           `;
         })
         .join("");
     }
 
-    function goDifficulty(diff) {
-      currentDifficulty = diff;
-      switchView("cases");
-      setDifficulty(diff);
+    function openLevel(lvl) {
+      showTab("cases");
+      pickLevel(lvl);
     }
 
-    function setDifficulty(diff) {
-      currentDifficulty = diff;
-      document.querySelectorAll(".tab-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.diff === diff);
+    function pickLevel(lvl) {
+      activeLevel = lvl;
+      document.querySelectorAll(".filter-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.level === lvl);
       });
-      renderCases();
+      drawCases();
     }
 
-    function renderCases() {
-      const grid = document.getElementById("casesGrid");
-      const list =
-        currentDifficulty === "all"
-          ? ALL_CASES
-          : ALL_CASES.filter((c) => c.diff === currentDifficulty);
-
-      grid.innerHTML = list
+    function drawCases() {
+      const box = document.getElementById("casesList");
+      const list = activeLevel === "all" ? ALL : ALL.filter((c) => c.level === activeLevel);
+      box.innerHTML = list
         .map((c, idx) => {
-          const isSolved = state.solvedIds.includes(c.id);
+          const isDone = db.solved.includes(c.id);
           return `
-            <div class="case-card ${isSolved ? "solved" : ""}">
+            <div class="card ${isDone ? "done" : ""}">
               <div>
-                <div class="case-meta">
-                  <span>${diffLabel(c.diff)} • #${idx + 1}</span>
-                  <span class="status-pill ${isSolved ? "status-solved" : "status-open"}">
-                    ${isSolved ? "Çözüldü" : "Açık"}
-                  </span>
+                <div class="card-top">
+                  <span>${levelText(c.level)} • #${idx + 1}</span>
+                  <span class="tag ${isDone ? "tag-done" : "tag-open"}">${isDone ? "Çözüldü" : "Açık"}</span>
                 </div>
-                <div class="case-title">${c.title}</div>
-                <div class="case-desc">${c.summary}</div>
+                <div class="card-title">${c.title}</div>
+                <div class="card-text">${c.summary}</div>
               </div>
-              <button class="btn btn-sm ${isSolved ? "" : "btn-primary"}" onclick="openCase('${c.id}')">
-                ${isSolved ? "Dosyayı & Mektubu Gör" : "Vakasını İncele"}
+              <button class="btn btn-sm ${isDone ? "" : "btn-gold"}" onclick="openCase('${c.id}')">
+                ${isDone ? "Dosyayı & Mektubu Gör" : "Bulmacayı Aç"}
               </button>
             </div>
           `;
@@ -1312,189 +1172,167 @@
         .join("");
     }
 
-    function openCase(caseId) {
-      const item = ALL_CASES.find((c) => c.id === caseId);
-      if (!item) return;
+    function openCase(id) {
+      const c = ALL.find((item) => item.id === id);
+      if (!c) return;
+      const isDone = db.solved.includes(c.id);
 
-      const isSolved = state.solvedIds.includes(item.id);
-      const modal = document.getElementById("caseModal");
-      const content = document.getElementById("caseModalContent");
-
-      const puzzleHtml =
-        item.puzzle.type === "choice"
-          ? `<div class="options-grid">
-              ${item.puzzle.options
+      const inputOrChoice =
+        c.puzzle.kind === "choice"
+          ? `<div class="choices">
+              ${c.puzzle.options
                 .map(
                   (opt) =>
-                    `<button class="option-btn" onclick="checkPuzzle('${item.id}', '${opt.replace(/'/g, "\\'")}')">${opt}</button>`
+                    `<button class="choice" onclick="submitAnswer('${c.id}', '${opt.replace(/'/g, "\\'")}')">${opt}</button>`
                 )
                 .join("")}
             </div>`
-          : `<div class="input-row" style="margin-top:10px; margin-bottom:0;">
-              <input type="text" id="puzzleInput_${item.id}" class="input" placeholder="Cevabını buraya yaz..." />
-              <button class="btn btn-primary btn-sm" onclick="checkPuzzle('${item.id}', document.getElementById('puzzleInput_${item.id}').value)">Doğrula</button>
+          : `<div class="field-group" style="margin-top:10px; margin-bottom:0;">
+              <input id="ans_${c.id}" class="field" type="text" placeholder="Cevabını yaz..." />
+              <button class="btn btn-gold btn-sm" onclick="submitAnswer('${c.id}', document.getElementById('ans_${c.id}').value)">Doğrula</button>
             </div>`;
 
-      const confessionHtml = `
-        <div class="confession-letter" id="confession_${item.id}" style="display:${isSolved ? "block" : "none"};">
-          <h4>İtiraf Mektubu — Fail: ${item.culprit}</h4>
-          <p>${item.confession}</p>
-        </div>
-      `;
-
-      content.innerHTML = `
-        <div class="modal-top">
+      document.getElementById("caseDialog").innerHTML = `
+        <div class="dialog-head">
           <div>
-            <span class="badge">${diffLabel(item.diff).toUpperCase()} VAKA</span>
-            <h3>${item.title}</h3>
+            <div class="kicker">${levelText(c.level).toUpperCase()} VAKA</div>
+            <h3>${c.title}</h3>
           </div>
-          <button class="close-btn" onclick="closeModal('caseModal')">×</button>
+          <button class="x-btn" onclick="closeOverlay('caseOverlay')">×</button>
         </div>
-        <p style="color:var(--muted); font-size:0.93rem;">${item.summary}</p>
-
-        <div class="clue-list">
-          ${item.clues.map((cl, i) => `<div class="clue-item"><strong>İpucu ${i + 1}:</strong> ${cl}</div>`).join("")}
+        <p class="card-text">${c.summary}</p>
+        <div class="clues">
+          ${c.clues.map((cl, i) => `<div class="clue"><strong>İpucu ${i + 1}:</strong> ${cl}</div>`).join("")}
         </div>
-
-        <div class="puzzle-box">
-          <div class="puzzle-title">Bulmaca Adımı</div>
-          <p style="font-size:0.92rem;">${item.puzzle.question}</p>
-          ${puzzleHtml}
-          <div class="feedback" id="feedback_${item.id}"></div>
+        <div class="puzzle-panel">
+          <h4>Bulmaca</h4>
+          <p style="font-size:0.92rem;">${c.puzzle.prompt}</p>
+          ${inputOrChoice}
+          <div class="msg" id="msg_${c.id}"></div>
         </div>
-
-        ${confessionHtml}
+        <div class="letter" id="letter_${c.id}" style="display:${isDone ? "block" : "none"};">
+          <h4>İtiraf Mektubu — Fail: ${c.culprit}</h4>
+          <p>${c.confession}</p>
+        </div>
       `;
-
-      modal.classList.add("open");
+      document.getElementById("caseOverlay").classList.add("open");
     }
 
-    function checkPuzzle(caseId, given) {
-      const item = ALL_CASES.find((c) => c.id === caseId);
-      const fb = document.getElementById(`feedback_${caseId}`);
-      if (!item || !fb) return;
+    function submitAnswer(id, val) {
+      const c = ALL.find((item) => item.id === id);
+      const msg = document.getElementById(`msg_${id}`);
+      if (!c || !msg) return;
 
-      const cleanGiven = String(given || "").trim().toLowerCase();
-      const cleanAns = String(item.puzzle.answer).trim().toLowerCase();
+      const guess = String(val || "").trim().toLowerCase();
+      const target = String(c.puzzle.answer).trim().toLowerCase();
 
-      if (cleanGiven === cleanAns) {
-        fb.className = "feedback ok";
-        fb.textContent = `Doğru çıkarım! Fail: ${item.culprit}. İtiraf mektubu açıldı.`;
-
-        if (!state.solvedIds.includes(caseId)) {
-          state.solvedIds.push(caseId);
-          saveState();
-          updateHeaderAndStats();
-          renderHomeDifficultyCards();
-          renderCases();
+      if (guess === target) {
+        msg.className = "msg good";
+        msg.textContent = `Doğru çözüm! Fail: ${c.culprit}. İtiraf mektubu açıldı.`;
+        if (!db.solved.includes(id)) {
+          db.solved.push(id);
+          writeStore();
+          refreshHUD();
+          drawHomeLevels();
+          drawCases();
         }
-
-        const conf = document.getElementById(`confession_${caseId}`);
-        if (conf) conf.style.display = "block";
+        const letter = document.getElementById(`letter_${id}`);
+        if (letter) letter.style.display = "block";
       } else {
-        fb.className = "feedback err";
-        fb.textContent = `Henüz eşleşmedi. İpucu: ${item.puzzle.hint}`;
+        msg.className = "msg bad";
+        msg.textContent = `Eşleşmedi. İpucu: ${c.puzzle.hint}`;
       }
     }
 
-    function renderArchive() {
-      const grid = document.getElementById("archiveGrid");
-      const solvedCases = ALL_CASES.filter((c) => state.solvedIds.includes(c.id));
-
-      if (solvedCases.length === 0) {
-        grid.innerHTML = `<div class="guide-box"><p style="color:var(--muted);">Henüz çözülmüş vaka yok. Vakalar sekmesinden ilk dosyanı çözüp itiraf mektubunu açabilirsin.</p></div>`;
+    function drawArchive() {
+      const box = document.getElementById("archiveList");
+      const list = ALL.filter((c) => db.solved.includes(c.id));
+      if (!list.length) {
+        box.innerHTML = `<div class="info-card"><p class="card-text">Henüz çözülmüş dosya yok. Vakalar sekmesinden bulmacaları çözüp itiraf mektuplarını buraya toplayabilirsin.</p></div>`;
         return;
       }
-
-      grid.innerHTML = solvedCases
+      box.innerHTML = list
         .map(
           (c) => `
-          <div class="case-card solved">
+          <div class="card done">
             <div>
-              <div class="case-meta">
-                <span>${diffLabel(c.diff)}</span>
-                <span class="status-pill status-solved">Fail: ${c.culprit}</span>
+              <div class="card-top">
+                <span>${levelText(c.level)}</span>
+                <span class="tag tag-done">Fail: ${c.culprit}</span>
               </div>
-              <div class="case-title">${c.title}</div>
-              <div class="case-desc" style="font-style:italic;">"${c.confession}"</div>
+              <div class="card-title">${c.title}</div>
+              <div class="card-text" style="font-style:italic;">"${c.confession}"</div>
             </div>
-            <button class="btn btn-sm" onclick="openCase('${c.id}')">Dosyayı Tekrar Aç</button>
+            <button class="btn btn-sm" onclick="openCase('${c.id}')">Dosyayı Aç</button>
           </div>
         `
         )
         .join("");
     }
 
-    function openTutorialModal() {
-      const modal = document.getElementById("tutorialModal");
-      const box = document.getElementById("tutorialModalContent");
-      box.innerHTML = `
-        <div class="modal-top">
+    function openTutorial() {
+      document.getElementById("tutDialog").innerHTML = `
+        <div class="dialog-head">
           <div>
-            <span class="badge">3 ADIMLI HIZLI EĞİTİM</span>
-            <h3>Dedektiflik Mantığına Hoş Geldin</h3>
+            <div class="kicker">3 ADIMLI HIZLI EĞİTİM</div>
+            <h3>Dedektiflik Mantığını Test Et</h3>
           </div>
-          <button class="close-btn" onclick="closeTutorial()">×</button>
+          <button class="x-btn" onclick="closeTut()">×</button>
         </div>
-        <p style="color:var(--muted); font-size:0.92rem;">
-          Mini deneme: Masa saatinde <strong>19:30</strong> yazıyor; şüpheli Kerem o saatte sinemadaydı ama bilet <strong>21:00</strong> tarihli.
+        <p class="card-text">
+          Deneme senaryosu: Olay saati <strong>19:30</strong>. Şüpheli <strong>Kerem</strong> o saatte sinemada olduğunu söyledi; ancak elindeki bilet <strong>21:00</strong> seansına ait.
         </p>
-        <div class="puzzle-box">
-          <div class="puzzle-title">Deneme Sorusu</div>
-          <p style="font-size:0.9rem;">19:30’daki olay için 'Sinemadaydım' diyen ama 21:00 bileti gösteren şüphelinin ifadesi nasıl değerlendirilir?</p>
-          <div class="options-grid">
-            <button class="option-btn" onclick="finishTutorial(false)">Tamamen tutarlıdır</button>
-            <button class="option-btn" onclick="finishTutorial(true)">Saat uyuşmazlığı nedeniyle çelişkilidir</button>
+        <div class="puzzle-panel">
+          <h4>Deneme Bulmacası</h4>
+          <p style="font-size:0.9rem;">Bu durumda Kerem’in ifadesi nasıl değerlendirilmelidir?</p>
+          <div class="choices">
+            <button class="choice" onclick="answerTut(false)">Saat farkına rağmen tamamen tutarlıdır</button>
+            <button class="choice" onclick="answerTut(true)">19:30 ile 21:00 uyuşmadığı için çelişkilidir</button>
           </div>
-          <div class="feedback" id="tutFeedback"></div>
+          <div class="msg" id="tutMsg"></div>
         </div>
       `;
-      modal.classList.add("open");
+      document.getElementById("tutOverlay").classList.add("open");
     }
 
-    function finishTutorial(ok) {
-      const fb = document.getElementById("tutFeedback");
-      if (!fb) return;
+    function answerTut(ok) {
+      const m = document.getElementById("tutMsg");
+      if (!m) return;
       if (ok) {
-        fb.className = "feedback ok";
-        fb.textContent = "Harika! Temel mantığı çözdün. Şimdi gerçek vakalara geçebilirsin.";
-        state.tutorialDone = true;
-        saveState();
+        m.className = "msg good";
+        m.textContent = "Harika! Çelişkiyi yakaladın. Artık vakalara geçebilirsin.";
+        db.tutSeen = true;
+        writeStore();
       } else {
-        fb.className = "feedback err";
-        fb.textContent = "Saat farkına dikkat et: 19:30 ile 21:00 aynı zaman dilimi değil.";
+        m.className = "msg bad";
+        m.textContent = "Olay saati 19:30 iken 21:00 bileti bu saatle örtüşmez.";
       }
     }
 
-    function closeTutorial() {
-      state.tutorialDone = true;
-      saveState();
-      closeModal("tutorialModal");
+    function closeTut() {
+      db.tutSeen = true;
+      writeStore();
+      closeOverlay("tutOverlay");
     }
 
-    function closeModal(id) {
+    function closeOverlay(id) {
       document.getElementById(id).classList.remove("open");
     }
 
-    function openInstallGuide() {
-      switchView("guide");
-    }
-
-    function resetProgress() {
-      if (confirm("Tüm çözülen vakalar ve rütbe ilerlemesi sıfırlansın mı?")) {
-        state.solvedIds = [];
-        saveState();
-        updateHeaderAndStats();
-        renderHomeDifficultyCards();
-        renderArchive();
+    function clearProgress() {
+      if (confirm("Çözülen vakalar ve rütbe ilerlemesi sıfırlansın mı?")) {
+        db.solved = [];
+        writeStore();
+        refreshHUD();
+        drawHomeLevels();
+        drawArchive();
       }
     }
 
-    // İlk kurulum
-    updateHeaderAndStats();
-    renderHomeDifficultyCards();
-    if (!state.tutorialDone && state.solvedIds.length === 0) {
-      openTutorialModal();
+    refreshHUD();
+    drawHomeLevels();
+    if (!db.tutSeen && db.solved.length === 0) {
+      openTutorial();
     }
   </script>
 </body>
