@@ -100,6 +100,16 @@
             margin-bottom: 20px;
         }
 
+        .case-meta-line {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
         .case-header h2 {
             margin: 0 0 8px 0;
             font-size: 1.65rem;
@@ -142,7 +152,7 @@
         }
 
         .entity-badge {
-            min-width: 68px;
+            min-width: 72px;
             text-align: center;
             background-color: var(--cell-bg);
             border: 1.5px solid var(--border);
@@ -431,6 +441,7 @@
     </header>
 
     <div class="case-header">
+        <div class="case-meta-line" id="caseDifficulty"></div>
         <h2 id="caseTitle"></h2>
         <p class="case-story" id="caseStory"></p>
     </div>
@@ -490,6 +501,7 @@
     const cases = [
         {
             title: "1. Hollywood'da Cinayet",
+            difficulty: "Seviye 1 • Başlangıç Dosyası",
             story: "Çıkarım Ustası Logico, Hollywood Hills'teki bir malikânede verilen akşam yemeği partisine davet edildiğinde sonunda şeytanın bacağını kırdığını düşündü. Fakat ne yazık ki onur konuğu o değildi: Onur konuğunun kurban gittiği cinayeti çözmek için orada bulunuyordu.",
             suspects: [
                 {
@@ -570,22 +582,23 @@
                 }
             ],
             clues: [
-                "Muhteşem Aureolin yanında çatal getiren şüpheliye güveniyordu (yani çatal onda değildi).",
+                "Muhteşem Aureolin yanında çatal getiren şüpheliye güveniyordu.",
                 "Logico olay yerine intikal ettiğinde Midnight III hâlâ elindeki alüminyum boruyu savuruyordu.",
                 "Yatak odasında ağır bir mum bulunmadı.",
                 "Bayan Obsidian kırmızı kadife koltukların altında saklanırken bulundu.",
                 "Ceset mermer bir küvetin içinde bulundu."
             ],
-            hint: "Midnight III'ün elinde alüminyum boru olduğuna ve Bayan Obsidian kırmızı kadife koltuklu Sinema Odası'nda olduğuna göre, Muhteşem Aureolin'in elindeki silahı ve bulunduğu yeri elemen yeterli!",
+            hint: "Midnight III'ün elinde alüminyum boru var, Bayan Obsidian ise kırmızı kadife koltuklu odada. Buradan hareketle diğerlerini ele!",
             solution: {
                 suspect: "aureolin",
                 weapon: "candle",
                 place: "bath"
             },
-            closingStory: "Tebrikler Dedektif! Muhteşem Aureolin, Devasa Banyo'da elindeki Ağır Mum ile onur konuğunu ortadan kaldırmıştı. Logico dosyayı kapattı!"
+            closingStory: "Tebrikler Dedektif! Muhteşem Aureolin, Devasa Banyo'da elindeki Ağır Mum ile onur konuğunu ortadan kaldırmıştı."
         },
         {
             title: "2. Doğu Ekspresi'nde Gece Yarısı",
+            difficulty: "Seviye 2 • Kolay-Orta",
             story: "Kar fırtınası yüzünden dağ geçidinde mahsur kalan lüks trende sabah kahvesi servisi hiç başlamadı. Ünlü koleksiyoncu kompartımanında cansız yatıyordu ve trendeki üç yolcudan biri gece yarısı sessizce içeri sızmıştı.",
             suspects: [
                 {
@@ -672,7 +685,7 @@
                 "İpek fular Yemek Vagonu'ndaki sandalyelerden birinin üzerindeydi.",
                 "Kurban, Yataklı Kompartıman'da bulundu."
             ],
-            hint: "Dr. Zümrüt Yemek Vagonu'nda ve İpek Fular da orada! Baron zehir kullanmadığına göre Gümüş Mektup Açacağı kime kalıyor, kontrol et.",
+            hint: "Dr. Zümrüt Yemek Vagonu'nda, İpek Fular da orada. Baron zehir kullanmadığına göre diğer eşleştirmeleri çaprazlayarak ilerle.",
             solution: {
                 suspect: "diva",
                 weapon: "vial",
@@ -682,6 +695,7 @@
         },
         {
             title: "3. Müzede Gece Yarısı Gölgeleri",
+            difficulty: "Seviye 3 • Orta",
             story: "Şehir Müzesi'nin yeni kanadı açılmadan bir gece önce baş küratör antik heykelin dibinde hareketsiz bulundu. Alarm sistemi hiç çalmamıştı; bu da katilin içerideki üç davetli uzmandan biri olduğunu kanıtlıyordu.",
             suspects: [
                 {
@@ -762,13 +776,13 @@
                 }
             ],
             clues: [
-                "Bay Altınkese açık havada, İç Avlu'da telefon görüşmesi yapıyordu.",
-                "Bronz büst Arşiv Mahzeni'nde hiç görülmedi.",
-                "Bayan Vernik yanında çelik sergi teli taşıyordu.",
-                "Profesör Mermer rutubetli yerlerden nefret eder ve Arşiv Mahzeni'ne hiç inmedi.",
-                "Cinayet Heykel Galerisi'nde işlendi."
+                "Bay Altınkese açık havada, süs havuzunun yanında telefon görüşmesi yapıyordu.",
+                "Bronz büst rutubetli Arşiv Mahzeni'nde hiç görülmedi.",
+                "Solak olan şüpheli yanında çelik sergi teli taşıyordu.",
+                "Profesör Mermer serin ve rutubetli yerlerden nefret eder; mahzene hiç inmedi.",
+                "Ceset Heykel Galerisi'nde bulundu."
             ],
-            hint: "Profesör Mermer mahzene inmediyse ve Bay Altınkese İç Avlu'daysa, Arşiv Mahzeni'nde kimin olduğunu hemen bulabilirsin!",
+            hint: "Solak olan şüphelinin kartına bak! Bay Altınkese dış mekânda, Profesör Mermer ise mahzende değil.",
             solution: {
                 suspect: "arch",
                 weapon: "bust",
@@ -778,6 +792,7 @@
         },
         {
             title: "4. Gala Gecesi ve Kırık Kristal",
+            difficulty: "Seviye 4 • Orta-Zor",
             story: "Çıkarım Ustası Logico, şehrin en şatafatlı sanat ödülleri gecesinde kırmızı halıdan içeri adım attığında kuliste büyük bir karmaşa yaşandığını fark etti. Gecenin baş sunucusu yerde yatıyordu; belli ki ödül konuşması başlamadan birileri sahne arkasında kendi senaryosunu yazmıştı.",
             suspects: [
                 {
@@ -858,19 +873,213 @@
                 }
             ],
             clues: [
-                "Bay Parlak yüksek yerlerden hoşlanmaz ve gece boyunca Işık Köprüsü'ne hiç çıkmadı.",
-                "Kırık şampanya kadehi Kostüm Odası'ndaki makyaj masasının yanında bulundu.",
-                "Maestro Velours elinde ağır metronomla görülmedi; zaten metronom Orkestra Çukuru'nda değildi.",
-                "İpek sahne halatı Işık Köprüsü'nde asılı duruyordu.",
-                "Bayan Kadife tüm gece boyunca Kostüm Odası'nda dikim yapıyordu."
+                "Bay Parlak yüksek yerlerden hoşlanmaz ve gece boyunca sahnenin üstündeki geçide hiç çıkmadı.",
+                "Kırık şampanya kadehi makyaj masasının yanında bulundu.",
+                "Maestro Velours elinde ağır metronomla görülmedi; zaten metronom orkestra çukurunda değildi.",
+                "İpek sahne halatı sahnenin üstündeki dar geçitte asılı duruyordu.",
+                "Bayan Kadife tüm gece boyunca aynalar ve askılar arasındaki odada dikim yapıyordu."
             ],
-            hint: "Bayan Kadife geceyi Kostüm Odası'nda geçirdi ve Kırık Şampanya Kadehi de orada! Işık Köprüsü'ndeki halatla kimin eşleştiğine bak.",
+            hint: "Yer açıklamalarındaki 'sahnenin üstündeki dar geçit' ve 'aynalar ve askılar arasındaki oda' ifadelerini hangi yerlerle eşleştirebileceğine bak.",
             solution: {
                 suspect: "velvet",
                 weapon: "flute",
                 place: "costume"
             },
             closingStory: "Perde indi! Bayan Kadife, Kostüm Odası'ndaki Kırık Şampanya Kadehi ile geceye damgasını vurmuştu."
+        },
+        {
+            title: "5. Fırtınadaki Deniz Feneri",
+            difficulty: "Seviye 5 • Zor",
+            story: "Dalgalar kayalıklara vururken fener bekçisi sabah vardiyasında gözetleme noktasında hareketsiz bulundu. Fırtına yüzünden kıyıya tekne yanaşamıyordu; bu yüzden suçlu kesinlikle fenerdeki üç misafirden biriydi.",
+            suspects: [
+                {
+                    id: "captain",
+                    name: "Kaptan Rüzgar",
+                    short: "Kaptan",
+                    icon: "⚓",
+                    desc: "Eski bir denizci; sert rüzgârlara alışkın ama ıslanmaktan pek hoşlanmaz.",
+                    meta: "Erkek • 1.84 • Sağlak • Mavi Gözlü"
+                },
+                {
+                    id: "dew",
+                    name: "Bayan Çiy",
+                    short: "Çiy",
+                    icon: "🌫️",
+                    desc: "Sisli sabahları ve nemli kıyı yürüyüşlerini seven, not defterinden hiç ayrılmayan gözlemci.",
+                    meta: "Kadın • 1.66 • Solak • Gri Gözlü"
+                },
+                {
+                    id: "iron",
+                    name: "Bay Demir",
+                    short: "Demir",
+                    icon: "⛓️",
+                    desc: "Fenerin eski zincir ve vinç sistemlerini denetlemek için gelen güçlü mühendis.",
+                    meta: "Erkek • 1.79 • Sağlak • Kahverengi Gözlü"
+                }
+            ],
+            weapons: [
+                {
+                    id: "hook",
+                    name: "Pirinç Fener Kancası",
+                    short: "Kanca",
+                    icon: "🪝",
+                    desc: "Ağır fener lambalarını asmak için kullanılan ucu kıvrık metal kanca.",
+                    meta: "Ağır"
+                },
+                {
+                    id: "knot",
+                    name: "Kalın Halat Düğümü",
+                    short: "Halat",
+                    icon: "🪢",
+                    desc: "Tekne bağlamakta kullanılan sert, örgülü kalın urgan.",
+                    meta: "Ne Hafif Ne Ağır"
+                },
+                {
+                    id: "oil",
+                    name: "Cam Yağ Şişesi",
+                    short: "Yağ Şişesi",
+                    icon: "🫙",
+                    desc: "Fener kandillerini besleyen, kalın camlı ağır yağ şişesi.",
+                    meta: "Ne Hafif Ne Ağır"
+                }
+            ],
+            places: [
+                {
+                    id: "tower",
+                    name: "Fener Kulesi",
+                    short: "Kule",
+                    icon: "🗼",
+                    desc: "Rüzgârın uğuldadığı, dar basamaklarla çıkılan en üst gözetleme katı.",
+                    meta: "Yüksek / İç Mekân"
+                },
+                {
+                    id: "engine",
+                    name: "Makine Dairesi",
+                    short: "Makine D.",
+                    icon: "⚙️",
+                    desc: "Jeneratör ve zincir dişlilerinin bulunduğu gürültülü alt bölüm.",
+                    meta: "İç Mekân"
+                },
+                {
+                    id: "pier",
+                    name: "Kayalık İskele",
+                    short: "İskele",
+                    icon: "🪨",
+                    desc: "Dalgaların doğrudan çarptığı, açık ve kaygan dış kıyı noktası.",
+                    meta: "Dış Mekân"
+                }
+            ],
+            clues: [
+                "Cam yağ şişesi dışarıdaki rüzgârlı noktada bulunmadı; fenerin en üst katında da değildi.",
+                "Fırtınada dışarıda kalan kişi Kaptan Rüzgar değildi; Kaptan kapalı ve korunaklı bir yerde kaldı.",
+                "Bay Demir dar ve yüksek basamaklardan hoşlanmaz; en üst kata hiç çıkmadı.",
+                "Solak olan şüpheli yanında kalın halat düğümü taşımıyor ve gürültülü alt bölüme girmedi.",
+                "Cinayet en üst gözetleme katında işlendi."
+            ],
+            hint: "Önce 'dışarıdaki rüzgârlı nokta' ile 'en üst gözetleme katı'nın hangi yerler olduğunu netleştir, sonra solak şüphelinin hangi yerden elendiğini bul.",
+            solution: {
+                suspect: "dew",
+                weapon: "hook",
+                place: "tower"
+            },
+            closingStory: "Olağanüstü bir analiz! Bayan Çiy, Fener Kulesi'nde Pirinç Fener Kancası ile cinayeti işlemişti."
+        },
+        {
+            title: "6. Gece Yarısı Botanik Bahçesi",
+            difficulty: "Seviye 6 • Usta Dedektif",
+            story: "Cam seraların buğusu sabah güneşinde dağılırken baş botanikçi, nadir orkide koleksiyonunun ortasında bulundu. Bahçe kapısı gece boyunca kilitliydi ve içeride yalnızca üç uzman vardı; Logico bu kez ipuçlarını iki kat dikkatli okumalıydı.",
+            suspects: [
+                {
+                    id: "leaf",
+                    name: "Doktor Yaprak",
+                    short: "Dr. Yaprak",
+                    icon: "🌿",
+                    desc: "Zehirli bitkiler ve egzotik özütler üzerine çalışan, eldivensiz toprağa dokunmayan araştırmacı.",
+                    meta: "Kadın • 1.63 • Solak • Yeşil Gözlü"
+                },
+                {
+                    id: "manure",
+                    name: "Bay Gübre",
+                    short: "Gübre",
+                    icon: "🧤",
+                    desc: "Sera toprağı, kompost ve ağır çuvallarla uğraşan, sabahları en erken uyanan bahçıvan.",
+                    meta: "Erkek • 1.77 • Sağlak • Kahverengi Gözlü"
+                },
+                {
+                    id: "crocus",
+                    name: "Bayan Çiğdem",
+                    short: "Çiğdem",
+                    icon: "🌸",
+                    desc: "Kelebekler ve narin çiçek türleri üzerine çalışan, sesinin tonu bile yumuşak illüstratör.",
+                    meta: "Kadın • 1.69 • Sağlak • Ela Gözlü"
+                }
+            ],
+            weapons: [
+                {
+                    id: "shears",
+                    name: "Budama Makası",
+                    short: "Makas",
+                    icon: "✂️",
+                    desc: "Kalın dalları bile tek hamlede kesebilen çelik ağızlı ağır makas.",
+                    meta: "Ne Hafif Ne Ağır"
+                },
+                {
+                    id: "can",
+                    name: "Döküm Sulama Kabı",
+                    short: "Sulama K.",
+                    icon: "🚿",
+                    desc: "Su doluyken bilek zorlayan, uzun gagalı ağır metal kap.",
+                    meta: "Ağır"
+                },
+                {
+                    id: "loupe",
+                    name: "Cam Büyüteç",
+                    short: "Büyüteç",
+                    icon: "🔍",
+                    desc: "Tohum ve yaprak dokularını incelemek için kullanılan kalın kenarlı mercek.",
+                    meta: "Hafif"
+                }
+            ],
+            places: [
+                {
+                    id: "greenhouse",
+                    name: "Tropik Sera",
+                    short: "Sera",
+                    icon: "🌴",
+                    desc: "Sıcak ve nemli havanın hâkim olduğu, yüksek eğrelti otlarıyla kaplı bölüm.",
+                    meta: "İç Mekân"
+                },
+                {
+                    id: "seedVault",
+                    name: "Tohum Mahzeni",
+                    short: "Mahzen",
+                    icon: "🌱",
+                    desc: "Serin, kuru ve raflarında cam kavanozların dizili olduğu alt oda.",
+                    meta: "İç Mekân"
+                },
+                {
+                    id: "roseGarden",
+                    name: "Gül Bahçesi",
+                    short: "Gül Bahç.",
+                    icon: "🌹",
+                    desc: "Açık havada, taş patikalar ve dikenli çalılarla çevrili dış alan.",
+                    meta: "Dış Mekân"
+                }
+            ],
+            clues: [
+                "Döküm sulama kabı dışarıdaki açık alanda kullanılmadı; kuru ve serin alt odada da değildi.",
+                "Bay Gübre elindeki budama makasıyla açık alanda değildi; nemli seraya da hiç girmedi.",
+                "Cam büyüteç sıcak ve nemli serada bulundu.",
+                "Solak şüpheli serada değildi ve cam büyüteci kullanmadı.",
+                "Kurban Tropik Sera'da bulundu; cinayet ise oradaki ağır metal aletle işlendi."
+            ],
+            hint: "Önce 'dışarıdaki açık alan' ile 'kuru ve serin alt oda'yı eşleştir, sonra kimin nerede olamayacağını adım adım ele.",
+            solution: {
+                suspect: "crocus",
+                weapon: "can",
+                place: "greenhouse"
+            },
+            closingStory: "Kusursuz çıkarım! Bayan Çiğdem, Tropik Sera'daki Döküm Sulama Kabı ile baş botanikçiyi ortadan kaldırmıştı."
         }
     ];
 
@@ -899,6 +1108,7 @@
             b.classList.toggle("active", i === idx);
         });
 
+        document.getElementById("caseDifficulty").innerText = c.difficulty;
         document.getElementById("caseTitle").innerText = c.title;
         document.getElementById("caseStory").innerText = c.story;
 
