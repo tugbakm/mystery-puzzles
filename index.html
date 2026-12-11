@@ -376,4 +376,178 @@
                 roomColors: { "Laboratuvar": 0, "Giriş": 1, "Arşiv": 2, "Kütüphane": 3 },
                 characters: [
                     { id: "victim", name: "Profesör", icon: "💀" },
-                    { id
+                    { id: "assistant", name: "Asistan", icon: "🎓" },
+                    { id: "guard", name: "Bekçi", icon: "🔦" },
+                    { id: "technician", name: "Teknisyen", icon: "🔧" }
+                ],
+                fixed: [
+                    { r: 0, c: 3, charId: "victim" }
+                ],
+                clues: [
+                    "Her satırda ve her sütunda EN FAZLA 1 kişi bulunur.",
+                    "Profesör (💀), Kütüphane'nin en sağ üst köşesindedir (1. satır, 4. sütun).",
+                    "Asistan (🎓), Profesör'ün hemen SOLUNDAKİ karede yer alır (1. satır, 3. sütun) ve katildir.",
+                    "Bekçi (🔦), Giriş bölümündedir ve 2. satır, 2. sütundadır.",
+                    "Teknisyen (🔧), Laboratuvar'ın en sol alt köşesindedir (4. satır, 1. sütun)."
+                ],
+                solution: {
+                    "assistant":  { r: 0, c: 2 },
+                    "guard":      { r: 1, c: 1 },
+                    "technician": { r: 3, c: 0 }
+                }
+            }
+        ];
+
+        let currentCaseIndex = 0;
+        let boardState = [];
+
+        function init() {
+            const btnContainer = document.getElementById("levelButtons");
+            cases.forEach((c, index) => {
+                const btn = document.createElement("button");
+                btn.innerText = `Vaka ${index + 1}`;
+                btn.onclick = () => loadCase(index);
+                if (index === 0) btn.classList.add("active");
+                btnContainer.appendChild(btn);
+            });
+            loadCase(0);
+        }
+
+        function loadCase(index) {
+            currentCaseIndex = index;
+            const currentCase = cases[index];
+
+            const buttons = document.querySelectorAll("#levelButtons button");
+            buttons.forEach((b, i) => b.classList.toggle("active", i === index));
+
+            document.getElementById("caseTitle").innerText = currentCase.title;
+            document.getElementById("caseStory").innerText = currentCase.story;
+
+            const cluesUl = document.getElementById("caseClues");
+            cluesUl.innerHTML = "";
+            currentCase.clues.forEach(clue => {
+                const li = document.createElement("li");
+                li.innerText = clue;
+                cluesUl.appendChild(li);
+            });
+
+            const legendDiv = document.getElementById("suspectLegend");
+            legendDiv.innerHTML = "<span>❌ Boş/Elenmiş</span>";
+            currentCase.characters.forEach(char => {
+                legendDiv.innerHTML += `<span>${char.icon} ${char.name}</span>`;
+            });
+
+            resetBoard();
+        }
+
+        function resetBoard() {
+            const currentCase = cases[currentCaseIndex];
+            const size = currentCase.gridSize;
+            document.getElementById("message").innerText = "";
+
+            boardState = Array(size).fill(null).map(() => Array(size).fill(-1));
+
+            currentCase.fixed.forEach(f => {
+                const charIdx = currentCase.characters.findIndex(c => c.id === f.charId);
+                boardState[f.r][f.c] = { fixed: true, charIdx: charIdx };
+            });
+
+            renderGrid();
+        }
+
+        function renderGrid() {
+            const currentCase = cases[currentCaseIndex];
+            const size = currentCase.gridSize;
+            const gridDiv = document.getElementById("gameGrid");
+            gridDiv.style.gridTemplateColumns = `repeat(${size}, 75px)`;
+            gridDiv.innerHTML = "";
+
+            const movableChars = currentCase.characters.filter(c =>
+                !currentCase.fixed.some(f => f.charId === c.id)
+            );
+
+            for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) {
+                    const cell = document.createElement("div");
+                    const roomName = currentCase.rooms[r][c];
+                    const roomColorIdx = currentCase.roomColors[roomName];
+
+                    cell.className = `cell room-${roomColorIdx}`;
+
+                    const label = document.createElement("span");
+                    label.className = "room-label";
+                    label.innerText = roomName;
+                    cell.appendChild(label);
+
+                    const state = boardState[r][c];
+
+                    if (state && state.fixed) {
+                        cell.classList.add("fixed");
+                        const char = currentCase.characters[state.charIdx];
+                        cell.innerHTML += `<div class="cell-icon">${char.icon}</div><div class="cell-name">${char.name}</div>`;
+                    } else {
+                        if (state === 0) {
+                            cell.innerHTML += `<div class="cell-icon" style="color:#666; font-size:1.2rem;">❌</div>`;
+                        } else if (state > 0) {
+                            const char = movableChars[state - 1];
+                            cell.innerHTML += `<div class="cell-icon">${char.icon}</div><div class="cell-name">${char.name}</div>`;
+                        }
+
+                        cell.onclick = () => {
+                            let currentVal = boardState[r][c];
+                            if (currentVal === -1) boardState[r][c] = 0;
+                            else if (currentVal === 0) boardState[r][c] = 1;
+                            else if (currentVal < movableChars.length) boardState[r][c]++;
+                            else boardState[r][c] = -1;
+                            renderGrid();
+                        };
+                    }
+
+                    gridDiv.appendChild(cell);
+                }
+            }
+        }
+
+        function checkSolution() {
+            const currentCase = cases[currentCaseIndex];
+            const msgDiv = document.getElementById("message");
+            const movableChars = currentCase.characters.filter(c =>
+                !currentCase.fixed.some(f => f.charId === c.id)
+            );
+
+            let isCorrect = true;
+            let placedCount = 0;
+
+            for (let r = 0; r < currentCase.gridSize; r++) {
+                for (let c = 0; c < currentCase.gridSize; c++) {
+                    const state = boardState[r][c];
+                    if (state && !state.fixed && state > 0) {
+                        placedCount++;
+                        const placedChar = movableChars[state - 1];
+                        const expectedPos = currentCase.solution[placedChar.id];
+                        if (!expectedPos || expectedPos.r !== r || expectedPos.c !== c) {
+                            isCorrect = false;
+                        }
+                    }
+                }
+            }
+
+            if (placedCount !== movableChars.length) {
+                msgDiv.className = "error";
+                msgDiv.innerText = `Eksik şüpheli var! Tüm şüphelileri (${movableChars.length} kişi) tahtaya yerleştirmelisin.`;
+                return;
+            }
+
+            if (isCorrect) {
+                msgDiv.className = "success";
+                msgDiv.innerText = "🎉 Tebrikler Dedektif! Tüm şüphelileri doğru yerleştirdin ve katili yakaladın!";
+            } else {
+                msgDiv.className = "error";
+                msgDiv.innerText = "❌ Bazı şüpheliler yanlış odada veya yanlış karede. İpuçlarını tekrar kontrol et!";
+            }
+        }
+
+        init();
+    </script>
+</body>
+</html>
