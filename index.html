@@ -22,39 +22,32 @@
       --gold-bright: #fbbf24;
       --gold-soft: rgba(245, 158, 11, 0.14);
       --green: #22c55e;
-      --green-soft: rgba(34, 197, 94, 0.14);
+      --green-soft: rgba(34, 197, 94, 0.16);
       --red: #ef4444;
-      --red-soft: rgba(239, 68, 68, 0.14);
-      --blue: #38bdf8;
+      --red-soft: rgba(239, 68, 68, 0.16);
       --shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       background:
         radial-gradient(circle at 15% 0%, rgba(245, 158, 11, 0.08), transparent 42%),
-        radial-gradient(circle at 85% 10%, rgba(56, 189, 248, 0.07), transparent 38%),
+        radial-gradient(circle at 85% 10%, rgba(56, 189, 248, 0.06), transparent 38%),
         var(--bg-main);
       color: var(--text-main);
       min-height: 100vh;
       line-height: 1.58;
     }
 
-    button, input {
-      font-family: inherit;
-    }
+    button, input, select { font-family: inherit; }
 
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(9, 13, 20, 0.86);
+      background: rgba(9, 13, 20, 0.88);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
@@ -89,25 +82,12 @@
       font-family: Georgia, serif;
       font-size: 1.4rem;
       font-weight: 700;
-      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.14);
     }
 
-    .logo-title {
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: 0.2px;
-    }
+    .logo-title { font-weight: 700; font-size: 1.05rem; }
+    .logo-sub { font-size: 0.74rem; color: var(--text-muted); }
 
-    .logo-sub {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-    }
-
-    .nav-pills {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .nav-pills { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .nav-pill {
       padding: 8px 13px;
@@ -121,8 +101,7 @@
       transition: 0.16s ease;
     }
 
-    .nav-pill:hover,
-    .nav-pill.active {
+    .nav-pill:hover, .nav-pill.active {
       color: var(--text-main);
       background: var(--bg-card);
       border-color: var(--border);
@@ -139,20 +118,10 @@
       font-size: 0.83rem;
     }
 
-    .detective-hud .rank {
-      color: var(--gold);
-      font-weight: 700;
-    }
+    .detective-hud .rank { color: var(--gold); font-weight: 700; }
 
-    .page {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 26px 20px 68px;
-    }
-
-    .hidden {
-      display: none !important;
-    }
+    .page { max-width: 1180px; margin: 0 auto; padding: 26px 20px 68px; }
+    .hidden { display: none !important; }
 
     .hero-panel {
       background: linear-gradient(135deg, rgba(21, 31, 48, 0.96), rgba(16, 23, 36, 0.98));
@@ -167,10 +136,7 @@
     }
 
     @media (max-width: 860px) {
-      .hero-panel {
-        grid-template-columns: 1fr;
-        padding: 22px;
-      }
+      .hero-panel { grid-template-columns: 1fr; padding: 22px; }
     }
 
     .kicker {
@@ -184,27 +150,12 @@
       color: var(--gold);
       font-size: 0.76rem;
       font-weight: 700;
-      letter-spacing: 0.4px;
       margin-bottom: 14px;
     }
 
-    h1 {
-      font-size: clamp(1.65rem, 3.3vw, 2.4rem);
-      line-height: 1.18;
-      margin-bottom: 12px;
-    }
-
-    .hero-copy {
-      color: var(--text-muted);
-      font-size: 0.97rem;
-      margin-bottom: 22px;
-    }
-
-    .action-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    h1 { font-size: clamp(1.65rem, 3.3vw, 2.4rem); line-height: 1.18; margin-bottom: 12px; }
+    .hero-copy { color: var(--text-muted); font-size: 0.97rem; margin-bottom: 22px; }
+    .action-row { display: flex; gap: 10px; flex-wrap: wrap; }
 
     .btn {
       display: inline-flex;
@@ -222,27 +173,10 @@
       transition: 0.16s ease;
     }
 
-    .btn:hover {
-      background: var(--bg-card-hover);
-      border-color: #3c5075;
-      transform: translateY(-1px);
-    }
-
-    .btn-gold {
-      background: var(--gold);
-      border-color: var(--gold);
-      color: #090d14;
-    }
-
-    .btn-gold:hover {
-      background: var(--gold-bright);
-      border-color: var(--gold-bright);
-    }
-
-    .btn-sm {
-      padding: 7px 12px;
-      font-size: 0.83rem;
-    }
+    .btn:hover { background: var(--bg-card-hover); border-color: #3c5075; transform: translateY(-1px); }
+    .btn-gold { background: var(--gold); border-color: var(--gold); color: #090d14; }
+    .btn-gold:hover { background: var(--gold-bright); border-color: var(--gold-bright); }
+    .btn-sm { padding: 7px 12px; font-size: 0.83rem; }
 
     .dossier-box {
       background: var(--bg-main);
@@ -251,20 +185,10 @@
       padding: 20px;
     }
 
-    .dossier-box label {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
+    .dossier-box label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 6px; }
+    .field-group { display: flex; gap: 8px; margin-bottom: 14px; }
 
-    .field-group {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .field {
+    .field, .select {
       flex: 1;
       padding: 10px 12px;
       border-radius: 10px;
@@ -274,26 +198,12 @@
       font-size: 0.92rem;
     }
 
-    .field:focus {
-      outline: none;
-      border-color: var(--gold);
-    }
+    .field:focus, .select:focus { outline: none; border-color: var(--gold); }
 
-    .rank-line {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-    }
+    .rank-line { font-size: 0.86rem; color: var(--text-muted); }
+    .rank-line strong { color: var(--gold); }
 
-    .rank-line strong {
-      color: var(--gold);
-    }
-
-    .metric-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 14px;
-    }
+    .metric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
 
     .metric {
       background: var(--bg-panel);
@@ -303,16 +213,8 @@
       text-align: center;
     }
 
-    .metric-val {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--gold);
-    }
-
-    .metric-lbl {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-    }
+    .metric-val { font-size: 1.15rem; font-weight: 800; color: var(--gold); }
+    .metric-lbl { font-size: 0.74rem; color: var(--text-muted); }
 
     .section-bar {
       margin: 34px 0 16px;
@@ -323,15 +225,8 @@
       flex-wrap: wrap;
     }
 
-    .section-bar h2 {
-      font-size: 1.32rem;
-    }
-
-    .filter-group {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .section-bar h2 { font-size: 1.32rem; }
+    .filter-group { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .filter-btn {
       padding: 8px 14px;
@@ -368,12 +263,7 @@
       transition: 0.16s ease;
     }
 
-    .card:hover {
-      background: var(--bg-card-hover);
-      border-color: #3a4f75;
-      transform: translateY(-2px);
-    }
-
+    .card:hover { background: var(--bg-card-hover); border-color: #3a4f75; transform: translateY(-2px); }
     .card.done {
       border-color: rgba(34, 197, 94, 0.45);
       background: linear-gradient(180deg, rgba(34, 197, 94, 0.06), var(--bg-card));
@@ -389,38 +279,16 @@
       margin-bottom: 8px;
     }
 
-    .tag {
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-    }
-
-    .tag-done {
-      background: var(--green-soft);
-      color: var(--green);
-    }
-
-    .tag-open {
-      background: rgba(154, 168, 190, 0.14);
-      color: var(--text-muted);
-    }
-
-    .card-title {
-      font-size: 1.06rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .card-text {
-      font-size: 0.89rem;
-      color: var(--text-muted);
-    }
+    .tag { padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+    .tag-done { background: var(--green-soft); color: var(--green); }
+    .tag-open { background: rgba(154, 168, 190, 0.14); color: var(--text-muted); }
+    .card-title { font-size: 1.06rem; font-weight: 700; margin-bottom: 6px; }
+    .card-text { font-size: 0.89rem; color: var(--text-muted); }
 
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(4, 7, 13, 0.8);
+      background: rgba(4, 7, 13, 0.82);
       backdrop-filter: blur(7px);
       z-index: 60;
       display: none;
@@ -429,14 +297,12 @@
       padding: 16px;
     }
 
-    .overlay.open {
-      display: flex;
-    }
+    .overlay.open { display: flex; }
 
     .dialog {
       width: 100%;
-      max-width: 740px;
-      max-height: 90vh;
+      max-width: 820px;
+      max-height: 92vh;
       overflow-y: auto;
       background: var(--bg-panel);
       border: 1px solid var(--border);
@@ -464,22 +330,71 @@
       cursor: pointer;
     }
 
-    .clues {
-      display: grid;
-      gap: 9px;
-      margin: 16px 0;
-    }
+    .clues { display: grid; gap: 8px; margin: 14px 0; }
 
     .clue {
       background: var(--bg-main);
       border: 1px solid var(--border);
       border-left: 3px solid var(--gold);
       border-radius: 10px;
-      padding: 11px 14px;
-      font-size: 0.9rem;
+      padding: 10px 13px;
+      font-size: 0.89rem;
     }
 
-    .puzzle-panel {
+    .matrix-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg-main);
+    }
+
+    table.logic-grid {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    table.logic-grid th,
+    table.logic-grid td {
+      border: 1px solid var(--border);
+      padding: 10px;
+      text-align: center;
+    }
+
+    table.logic-grid th:first-child,
+    table.logic-grid td:first-child {
+      text-align: left;
+      font-weight: 600;
+      background: var(--bg-card);
+    }
+
+    .mark-btn {
+      width: 44px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--text-muted);
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.12s ease;
+    }
+
+    .mark-btn.tick {
+      background: var(--green-soft);
+      border-color: rgba(34, 197, 94, 0.6);
+      color: var(--green);
+    }
+
+    .mark-btn.cross {
+      background: var(--red-soft);
+      border-color: rgba(239, 68, 68, 0.6);
+      color: var(--red);
+    }
+
+    .accuse-panel {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -487,32 +402,7 @@
       margin-top: 14px;
     }
 
-    .puzzle-panel h4 {
-      color: var(--gold);
-      font-size: 0.94rem;
-      margin-bottom: 8px;
-    }
-
-    .choices {
-      display: grid;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .choice {
-      text-align: left;
-      padding: 10px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-main);
-      color: var(--text-main);
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-
-    .choice:hover {
-      border-color: var(--gold);
-    }
+    .accuse-panel h4 { color: var(--gold); font-size: 0.94rem; margin-bottom: 8px; }
 
     .msg {
       margin-top: 12px;
@@ -544,18 +434,8 @@
       padding: 18px;
     }
 
-    .letter h4 {
-      color: var(--gold);
-      margin-bottom: 8px;
-      font-size: 1rem;
-    }
-
-    .letter p {
-      font-style: italic;
-      color: #f6ebd4;
-      font-size: 0.94rem;
-      white-space: pre-line;
-    }
+    .letter h4 { color: var(--gold); margin-bottom: 8px; font-size: 1rem; }
+    .letter p { font-style: italic; color: #f6ebd4; font-size: 0.94rem; white-space: pre-line; }
 
     .info-card {
       background: var(--bg-panel);
@@ -579,12 +459,7 @@
       padding: 14px;
     }
 
-    .step .num {
-      color: var(--gold);
-      font-weight: 800;
-      font-size: 0.8rem;
-      margin-bottom: 4px;
-    }
+    .step .num { color: var(--gold); font-weight: 800; font-size: 0.8rem; margin-bottom: 4px; }
   </style>
 </head>
 <body>
@@ -594,7 +469,7 @@
         <div class="q-badge">?</div>
         <div>
           <div class="logo-title">Karanlık Dosya</div>
-          <div class="logo-sub">Vaka & Bulmaca Arşivi</div>
+          <div class="logo-sub">Mantık Tablosu & Vaka Arşivi</div>
         </div>
       </div>
 
@@ -614,14 +489,13 @@
   </header>
 
   <main class="page">
-    <!-- ANA SAYFA -->
     <section id="tab-home">
       <div class="hero-panel">
         <div>
-          <div class="kicker">45 TÜRKÇE VAKA • BULMACALAR & İTİRAF MEKTUPLARI</div>
-          <h1>İpuçlarını Birleştir, Bulmacayı Çöz, Gerçeğe Ulaş.</h1>
+          <div class="kicker">45 TÜRKÇE VAKA • ✓ / ✕ MANTIK TABLOSU & İTİRAF ARŞİVİ</div>
+          <h1>İpuçlarını Tabloda İşaretle, Şüphelileri Ele, Gerçeği Bul.</h1>
           <p class="hero-copy">
-            Her dosyada tanık ifadelerini, saat kayıtlarını ve şifreleri incele; bulmacayı çözerek katili ortaya çıkar. Çözdüğün her vaka rütbeni yükseltir ve failin itiraf mektubunu arşivine ekler.
+            İpuçlarına göre tablodaki hücrelere tıklayarak tik (✓) ve çarpı (✕) koy; çelişen şüphelileri ele, doğru faili suçla ve katilin itiraf mektubunu aç. Çözdüğün her vaka rütbeni yükseltir.
           </p>
           <div class="action-row">
             <button class="btn btn-gold" onclick="showTab('cases')">Vakaları Aç</button>
@@ -664,7 +538,6 @@
       <div class="grid-cards" id="homeLevels"></div>
     </section>
 
-    <!-- VAKALAR -->
     <section id="tab-cases" class="hidden">
       <div class="section-bar">
         <h2>Vaka Dosyaları</h2>
@@ -678,7 +551,6 @@
       <div class="grid-cards" id="casesList"></div>
     </section>
 
-    <!-- NASIL OYNANIR -->
     <section id="tab-guide" class="hidden">
       <div class="section-bar">
         <h2>Nasıl Oynanır & Ana Ekrana Ekleme</h2>
@@ -686,19 +558,19 @@
       </div>
 
       <div class="info-card">
-        <h3>Vaka Çözme Adımları</h3>
+        <h3>Tablo ile Çözüm Adımları</h3>
         <div class="steps-grid">
           <div class="step">
-            <div class="num">ADIM 1</div>
-            <p class="card-text">İpuçlarındaki saatleri, mekanları ve çelişkili ifadeleri dikkatle oku.</p>
+            <div class="num">1. TABLOYA TİK / ÇARPI KOY</div>
+            <p class="card-text">Hücrelere tıklayarak sırayla Boş → ✓ (Uygun) → ✕ (Çelişkili/Elenmiş) şeklinde işaretle.</p>
           </div>
           <div class="step">
-            <div class="num">ADIM 2</div>
-            <p class="card-text">Bulmacadaki şifre, sayı veya mantık çıkarımını doğru cevapla.</p>
+            <div class="num">2. İPUÇLARINI KARŞILAŞTIR</div>
+            <p class="card-text">Saat, fiş, kamera veya sinyal kayıtlarıyla şüphelilerin ifadelerini eşleştir.</p>
           </div>
           <div class="step">
-            <div class="num">ADIM 3</div>
-            <p class="card-text">Failin itiraf mektubunu oku, rütbe kazan ve arşive kaydet.</p>
+            <div class="num">3. FAILİ SUÇLA & MEKTUBU AÇ</div>
+            <p class="card-text">Doğru şüpheliyi seçtiğinde katilin itiraf mektubu açılır ve vaka arşivlenir.</p>
           </div>
         </div>
       </div>
@@ -712,7 +584,6 @@
       </div>
     </section>
 
-    <!-- ÇÖZÜLENLER ARŞİVİ -->
     <section id="tab-archive" class="hidden">
       <div class="section-bar">
         <h2>Çözülen Vakalar ve İtiraf Mektupları</h2>
@@ -760,183 +631,147 @@
     const EASY = [
       {
         id: "e01", level: "easy", title: "Kuzguncuk’ta Yarım Kalan Gece",
-        summary: "Antika saat ustası Tarık Karahan atölyesinde ölü bulundu. Durmuş duvar saati ve yırtık bir makbuz ilk ipuçlarını veriyor.",
+        summary: "Saat ustası Tarık Karahan atölyesinde ölü bulundu. Sarkaçlı saat 22:15’te durmuş.",
+        suspects: ["Selin Karahan", "Kerem Aksoy", "Mert Demir"],
+        criteria: ["21:00 Kadıköy İddiası", "22:05 Yakın Büfe Fişi", "Olay Saati Yakınlığı"],
         clues: [
           "Atölyedeki sarkaçlı saat 22:15’te durmuş; camında darbe izi yok.",
-          "Ortak Kerem Aksoy saat 21:00’de vapurla Kadıköy’e geçtiğini öne sürdü.",
+          "Kerem Aksoy saat 21:00’de vapurla Kadıköy’e geçtiğini söyledi.",
           "Çöp kutusunda 22:05 tarihli, dükkana 400 metre uzaklıktaki bir büfe fişi bulundu."
         ],
-        puzzle: {
-          kind: "choice",
-          prompt: "Saat ve fiş bilgisine göre ifadesi çelişen şüpheli kimdir?",
-          options: ["Selin Karahan", "Kerem Aksoy", "Mert Demir"],
-          answer: "Kerem Aksoy",
-          hint: "22:05’te yakındaki büfeden fiş varken 21:00’de Kadıköy’e geçtiği iddiası tutarsız."
-        },
         culprit: "Kerem Aksoy",
+        hint: "22:05’te yakındaki büfeden fiş çıkan Kerem Aksoy’un 21:00 Kadıköy iddiası çelişkili.",
         confession: "Bütün birikimimizi gizli bir hesaba aktardığını o gece öğrendim. Yüzleşince pişmanlık bile duymadı, sadece küçümser gibi güldü. Gözüm karardı."
       },
       {
         id: "e02", level: "easy", title: "Kütüphanedeki Kilitli Çekmece",
-        summary: "Tarih araştırmacısı Hakan Soylu çalışma odasında baygın bulundu; nadir bir el yazması kayıp.",
+        summary: "Tarih araştırmacısı Hakan Soylu çalışma odasında baygın bulundu; nadir el yazması kayıp.",
+        suspects: ["Elif Yılmaz", "Hakan Soylu", "Güvenlik Görevlisi"],
+        criteria: ["Odadan Son Çıkış", "El Yazmasına Erişim", "İfade Tutarsızlığı"],
         clues: [
-          "Çekmece notunda '1881 sayısının son üç rakamı şifredir' yazıyor.",
+          "El yazmasının bulunduğu çekmece kilitli ama zorlanmamış.",
           "Asistan Elif Yılmaz odadan en son çıkan kişi olduğunu kabul etti.",
-          "Baskı sayacında da 881 rakamları görünüyor."
+          "Baskı sayacı Elif’in çalışma saatlerinde aktif görünmüş."
         ],
-        puzzle: {
-          kind: "input",
-          prompt: "Çekmecenin 3 haneli şifresi nedir?",
-          answer: "881",
-          hint: "1881 sayısının son üç rakamını gir."
-        },
         culprit: "Elif Yılmaz",
+        hint: "Odadan en son çıkan ve el yazmasına erişimi olan Elif Yılmaz’ı değerlendir.",
         confession: "Yıllarca birlikte çalıştık ama tezin tüm emeğini tek başına sahiplendi. O el yazması benim de hakkımdı, almak istedim."
       },
       {
         id: "e03", level: "easy", title: "Yağmurlu İskele",
-        summary: "Tekne sahibi Osman Kaya iskelede yaralı bulundu. Yağmur gece yarısı 00:00’da başladı.",
+        summary: "Tekne sahibi Osman Kaya iskelede yaralı bulundu. Sağanak yağmur 00:00’da başladı.",
+        suspects: ["Bora Tunç", "Osman Kaya", "İskele Bekçisi"],
+        criteria: ["01:00 İskele Yürüyüşü", "'Üstüm Kuruydu' İddiası", "00:58 Kamera Kaydı"],
         clues: [
           "Sağanak yağmur 00:00’da başlayıp sabah 05:00’e kadar aralıksız sürdü.",
-          "Bora Tunç, '01:00’de şemsiyesiz iskeleye yürüdüm ama üstüm tamamen kuruydu' dedi.",
+          "Bora Tunç, '01:00’de şemsiyesiz iskeleye yürüdüm ama üstüm kuruydu' dedi.",
           "Kamera kaydı 00:58’de iskele girişini gösteriyor."
         ],
-        puzzle: {
-          kind: "choice",
-          prompt: "Hangi ifade gerçekle çelişiyor?",
-          options: ["Bora’nın 'üstüm kuruydu' sözü", "Yağmurun 05:00’te bitmesi", "Kameranın 00:58’i göstermesi"],
-          answer: "Bora’nın 'üstüm kuruydu' sözü",
-          hint: "Sağanak altında şemsiyesiz yürüyen biri kuru kalamaz."
-        },
         culprit: "Bora Tunç",
+        hint: "Sağanak altında şemsiyesiz yürüyüp kuru kaldığını söyleyen Bora Tunç çelişiyor.",
         confession: "Tekne ortaklığındaki payımı vermedi, üstelik beni suçladı. İskelede tartışırken dengesini kaybetti, yardım etmedim."
       },
       {
         id: "e04", level: "easy", title: "Fırındaki Eksik Tepsi",
         summary: "Sabah açılan mahalle fırınında özel sipariş pastası kayıp ve kasa zorlanmış.",
+        suspects: ["Deniz Arslan", "Kaan Yurt", "Fırın Ustası"],
+        criteria: ["03:30 Dönüş İddiası", "Kapı Logu Uyuşmazlığı", "Un Çuvalındaki Fiş"],
         clues: [
           "Gece vardiyasında yalnızca çırak Deniz Arslan ve kurye Kaan Yurt vardı.",
-          "Kaan 03:30’da döndüğünü söyledi; kapı loguna göre 03:30’da hiç açılmamış.",
+          "Kaan 03:30’da döndüğünü söyledi; kapı loguna göre 03:30’da açılma yok.",
           "Un çuvalının yanında Kaan’a ait teslimat fişi bulundu."
         ],
-        puzzle: {
-          kind: "choice",
-          prompt: "Kayıtlarla çelişen kişi kimdir?",
-          options: ["Deniz Arslan", "Kaan Yurt", "Fırın Ustası"],
-          answer: "Kaan Yurt",
-          hint: "Kapı logu 03:30’da açılma kaydetmemiş."
-        },
         culprit: "Kaan Yurt",
+        hint: "Kapı logu 03:30’da açılma kaydetmemiş; fişi olay yerinde bulunan Kaan Yurt’a odaklan.",
         confession: "Ay sonunu getiremiyordum, bir gecelik açık aradım. Yakalanacağımı anlayınca panikledim."
       },
       {
         id: "e05", level: "easy", title: "Sera’daki Kırık Saksı",
-        summary: "Botanikçi Leyla Güneş serasında değer verilen nadir orkide devrilmiş ve bir anahtarlık düşmüş.",
+        summary: "Botanikçi Leyla Güneş serasında değer verilen nadir orkide devrilmiş ve anahtarlık düşmüş.",
+        suspects: ["Cemal Öztürk", "Leyla Güneş", "B-09 Misafiri"],
+        criteria: ["İzinli Olduğu Gün", "16:20 Sera Defteri", "Anahtarlık İzleri"],
         clues: [
           "Anahtarlıkta 'B-09' yazan bir oda kartı takılı.",
           "Bahçıvan Cemal Öztürk o gün izinli olduğunu söyledi.",
           "Sera defterinde 16:20’de 'B-09 misafiriyle görüşüldü' notu yer alıyor."
         ],
-        puzzle: {
-          kind: "input",
-          prompt: "Anahtarlıktaki oda kodu nedir?",
-          answer: "B-09",
-          hint: "Karttaki kodu B-09 biçiminde yaz."
-        },
         culprit: "Cemal Öztürk",
+        hint: "İzinli olduğunu söyleyen Cemal Öztürk’ün seradaki izlerini incele.",
         confession: "İzinliymişim gibi gösterip seradaki özel örneği kaçırmak istedim. Karşıma çıkınca işler ters gitti."
       },
       {
         id: "e06", level: "easy", title: "Son Metro Bileti",
         summary: "Gece 23:45’te istasyonda bir evrak çantası unutuldu ve içindeki bellek alındı.",
+        suspects: ["Arda Keskin", "Gişe Görevlisi", "Temizlikçi"],
+        criteria: ["22:10 Evdeyim İddiası", "23:40 Turnike Geçişi", "İsimli Kahve Bardağı"],
         clues: [
           "Turnike 23:40’ta tek bir geçiş kaydetmiş.",
           "Arda Keskin, 'Ben 22:10’da evimdeydim, hiç çıkmadım' dedi.",
           "Çantanın yanında Arda’nın isminin yazılı olduğu kahve bardağı bulundu."
         ],
-        puzzle: {
-          kind: "choice",
-          prompt: "Evde olduğunu söyleyen ama iz bırakan kimdir?",
-          options: ["Arda Keskin", "Gişe Görevlisi", "Temizlikçi"],
-          answer: "Arda Keskin",
-          hint: "Bardaktaki isme ve turnike kaydına bak."
-        },
         culprit: "Arda Keskin",
+        hint: "Evde olduğunu söyleyen ama bardağı olay yerinde bulunan Arda Keskin şüpheli.",
         confession: "Projeyi benden önce teslim etmek için o belleğe ihtiyacım vardı. Tek bir anlık hırsla yaptım."
       },
       {
         id: "e07", level: "easy", title: "Sahafın Gizli Ayraçları",
         summary: "Sahaf Murat Akın’ın dükkanındaki kasadan nadir bir tablo çalındı.",
+        suspects: ["İpek Yılmaz", "Murat Akın", "Müşteri"],
+        criteria: ["Şifreyi Bilmeme İddiası", "Defterdeki Şifre Notu", "Kasa Erişimi"],
         clues: [
-          "Kasa şifresi için bırakılan notta '12 + 6' yazılı.",
+          "Kasa şifresi için bırakılan notta '12 + 6 = 18' bilgisi var.",
           "Çalışan İpek Yılmaz şifreyi bilmediğini öne sürdü.",
-          "İpek’in defterinde aynı toplama ve altında '18' yazıyor."
+          "İpek’in defterinde aynı hesap ve kasa notu bulunuyor."
         ],
-        puzzle: {
-          kind: "input",
-          prompt: "12 + 6 işleminin sonucu olan şifre kaçtır?",
-          answer: "18",
-          hint: "12 ile 6’yı topla."
-        },
         culprit: "İpek Yılmaz",
+        hint: "Şifreyi bilmediğini söyleyen ama defterinde şifre notu bulunan İpek Yılmaz’a bak.",
         confession: "Bana yıllarca düşük ücret ödedi, o tablo benim emeğimin karşılığıydı sandım."
       },
       {
         id: "e08", level: "easy", title: "Kıyıdaki Deniz Feneri",
         summary: "Fener bekçisi Haluk Demir sabah vardiyasında bulunamadı; fener lambası söndürülmüş.",
+        suspects: ["Sinan Kaya", "Haluk Demir", "Sahil Güvenlik"],
+        criteria: ["Kıyıya Yanaşmama İddiası", "02:00 Lamba Kapanışı", "Kumdaki Tekne İzi"],
         clues: [
           "Lamba 02:00’de manuel olarak kapatılmış.",
           "Tekneci Sinan Kaya sabaha kadar kıyıya yanaşmadığını söyledi.",
           "Kıyıdaki kumda Sinan’ın teknesinin lastik izi duruyor."
         ],
-        puzzle: {
-          kind: "choice",
-          prompt: "Kıyıya yanaşmadığını söyleyen şüpheli kimdir?",
-          options: ["Sinan Kaya", "Haluk Demir", "Sahil Güvenlik"],
-          answer: "Sinan Kaya",
-          hint: "Kumdaki tekne izini incele."
-        },
         culprit: "Sinan Kaya",
+        hint: "Kıyıya yanaşmadığını söyleyen Sinan Kaya’nın tekne izi kumda duruyor.",
         confession: "Fener ışığı kaçak rotamızı açığa çıkarıyordu. Söndürmeye gittiğimde Haluk ile karşılaştık."
       },
       {
         id: "e09", level: "easy", title: "Müzik Stüdyosundaki Kayıt",
         summary: "Albüm kaydı silinen prodüktör Caner Özdemir stüdyoda tek başına kalmıştı.",
+        suspects: ["Pelin Aydın", "Caner Özdemir", "Güvenlik"],
+        criteria: ["21:30 Konser İddiası", "19:00 Matine Bileti", "Kayıt Masası Erişimi"],
         clues: [
           "Kayıt masasına şifre girilen son saat 21:30.",
           "Ses mühendisi Pelin Aydın o saatte konser salonunda olduğunu söyledi.",
           "Konser bileti 19:00 matinesine ait."
         ],
-        puzzle: {
-          kind: "choice",
-          prompt: "İfadesi biletle çelişen kişi kimdir?",
-          options: ["Pelin Aydın", "Caner Özdemir", "Güvenlik"],
-          answer: "Pelin Aydın",
-          hint: "Bilet saatine dikkat et."
-        },
         culprit: "Pelin Aydın",
+        hint: "19:00 matinesiyle 21:30 iddiasını karşılaştır; Pelin Aydın’ın ifadesi tutarsız.",
         confession: "Parçanın haklarını benden habersiz devretmeye kalktı. Kaydı sildim ama ortalık bu kadar karışsın istemezdim."
       },
       {
         id: "e10", level: "easy", title: "Bahçe Kulübesindeki Anahtar",
         summary: "Malikanedeki tohum kasası açılmış ve değerli soğanlar alınmış.",
+        suspects: ["Tolga Şahin", "Malikane Sahibi", "Kâhya"],
+        criteria: ["Kilidi Açamama İddiası", "Kazınmış Şifre Sonucu", "Kulübe Anahtarı"],
         clues: [
-          "Kulübe kilidinde '2026 - 26' yazan bir not var.",
+          "Kulübe kilidinde '2026 - 26 = 2000' şifresi not edilmiş.",
           "Bahçıvan Tolga Şahin kilidi açamadığını söyledi.",
-          "İşlemin sonucu anahtarlıkta kazınmış."
+          "Aynı sayı Tolga’nın anahtarlığında kazınmış halde bulundu."
         ],
-        puzzle: {
-          kind: "input",
-          prompt: "2026 - 26 işleminin sonucu nedir?",
-          answer: "2000",
-          hint: "2026’dan 26 çıkar."
-        },
         culprit: "Tolga Şahin",
+        hint: "Kilidi açamadığını söyleyen Tolga Şahin’in anahtarlığındaki şifre izini incele.",
         confession: "Bütün emeklerimi yok sayıp beni işten çıkarmak istedi. Son bir kez hakkımı almak istedim."
       }
     ];
 
-    const MEDIUM_NAMES = [
+    const MEDIUM_POOL = [
       ["Cemre Yıldız", "Tamer Koç", "Nihal Demir"],
       ["Kaan Polat", "Ebru Kaya", "Sarp Arslan"],
       ["Yasemin Öz", "Fırat Güneş", "Berrak Ak"],
@@ -954,31 +789,28 @@
       ["Leyla Güneş", "Murat Akın", "Caner Özdemir"]
     ];
 
-    const MEDIUM = MEDIUM_NAMES.map((grp, i) => {
+    const MEDIUM = MEDIUM_POOL.map((grp, i) => {
       const idx = i + 1;
-      const code = String(210 + idx * 17);
+      const t = `22:${String(10 + (idx % 30)).padStart(2, "0")}`;
       return {
         id: `m${String(idx).padStart(2, "0")}`,
         level: "medium",
         title: `Dosya #M${idx}: ${grp[0]} Soruşturması`,
-        summary: `${grp[0]} ile ilgili incelemede kilitli kasa, saat farkları ve çelişkili ifadeler bir araya geliyor.`,
+        summary: `${grp[0]} ile ilgili incelemede kilitli kasa, saat kayıtları ve çelişkili ifadeler bir araya geliyor.`,
+        suspects: [grp[1], grp[2], grp[0]],
+        criteria: [`${t} Kayıt Saati`, "Şehir Dışı İddiası", "Fiş / Kasa Kanıtı"],
         clues: [
-          `Kayıt defterinde son giriş 22:${String(10 + (idx % 30)).padStart(2, "0")} olarak görülüyor.`,
+          `Kayıt defterinde son giriş ${t} olarak görülüyor.`,
           `${grp[1]} o saatte şehir dışında olduğunu söyledi fakat fişi olay saatine yakın kesilmiş.`,
-          `Kasada bulunan nottaki şifre kodu: ${code}.`
+          `Kasada bulunan not ${grp[1]}’in ifadelerindeki çelişkiyi doğruluyor.`
         ],
-        puzzle: {
-          kind: "input",
-          prompt: `Kasadaki şifre kodunu gir (${code}):`,
-          answer: code,
-          hint: `Üçüncü ipucundaki sayıyı yaz: ${code}`
-        },
         culprit: grp[1],
+        hint: `Şehir dışında olduğunu söyleyen ancak fişi olay saatine yakın olan ${grp[1]} faildir.`,
         confession: "Yıllardır sakladığım sırrı açığa çıkarmakla tehdit etti. Yüzleşmeye gittiğimde tartışma büyüdü ve kontrolümü kaybettim."
       };
     });
 
-    const HARD_NAMES = [
+    const HARD_POOL = [
       ["Yiğit Karaman", "Sibel Ersoy", "Alperen Deniz"],
       ["Selim Aydın", "Mertcan Kılıç", "Cahit Demir"],
       ["Tarık Demir", "Kaan Demir", "Sude Kaya"],
@@ -1001,32 +833,30 @@
       ["Derya Tekin", "Hakan Uçar", "Melis Kurt"]
     ];
 
-    const HARD = HARD_NAMES.map((grp, i) => {
+    const HARD = HARD_POOL.map((grp, i) => {
       const idx = i + 1;
-      const code = String(500 + idx * 23);
+      const t1 = `23:${String(10 + (idx % 25)).padStart(2, "0")}`;
+      const t2 = `23:${String(15 + (idx % 25)).padStart(2, "0")}`;
       return {
         id: `h${String(idx).padStart(2, "0")}`,
         level: "hard",
         title: `Dosya #Z${idx}: Gece Vardiyasındaki Sır`,
-        summary: `${grp[0]} dosyasındaki iki farklı zaman çizelgesi ve şifreli kayıt gerçeğin anahtarını taşıyor.`,
+        summary: `${grp[0]} dosyasındaki iki farklı zaman çizelgesi ve sinyal verisi gerçeğin anahtarını taşıyor.`,
+        suspects: [grp[1], grp[2], grp[0]],
+        criteria: [`${t1}–${t2} Zaman Çizelgesi`, "Uzakta Olma İddiası", "Bölge Telefon Sinyali"],
         clues: [
-          `İlk kamera 23:${String(10 + (idx % 30)).padStart(2, "0")}’te girişi, ikinci kayıt ise 23:${String(12 + (idx % 30)).padStart(2, "0")}’te çıkışı gösteriyor.`,
+          `İlk kamera ${t1}’de girişi, ikinci kayıt ise ${t2}’de çıkışı gösteriyor.`,
           `${grp[1]} olay anında uzakta olduğunu öne sürdü; ancak telefon sinyali olay bölgesinde görüldü.`,
-          `Şifreli dosyadaki kilit kodu: ${code}.`
+          `Zaman çizelgesi ve sinyal verisi ${grp[1]}’in beyanını çürütüyor.`
         ],
-        puzzle: {
-          kind: "input",
-          prompt: `Kilitli dosyayı açmak için kodu gir (${code}):`,
-          answer: code,
-          hint: `İpucu kodunu yaz: ${code}`
-        },
         culprit: grp[1],
+        hint: `Telefon sinyali olay bölgesinde görülen ve ifadeleri çelişen ${grp[1]} faildir.`,
         confession: "Yıllardır süren bir ihanetin ve haksızlığın bedelini o gece ödedik. Kaçmayacağım, her şeyi anlatıyorum."
       };
     });
 
     const ALL = [...EASY, ...MEDIUM, ...HARD];
-    const STORE_KEY = "karanlik_dosya_arsiv_v2";
+    const STORE_KEY = "karanlik_dosya_mantik_v3";
 
     function readStore() {
       try {
@@ -1036,15 +866,17 @@
           return {
             name: d.name || "Dedektif",
             solved: Array.isArray(d.solved) ? d.solved : [],
-            tutSeen: Boolean(d.tutSeen)
+            tutSeen: Boolean(d.tutSeen),
+            marks: d.marks && typeof d.marks === "object" ? d.marks : {}
           };
         }
       } catch (e) {}
-      return { name: "Dedektif", solved: [], tutSeen: false };
+      return { name: "Dedektif", solved: [], tutSeen: false, marks: {} };
     }
 
     let db = readStore();
     let activeLevel = "all";
+    let activeCaseId = null;
 
     function writeStore() {
       localStorage.setItem(STORE_KEY, JSON.stringify(db));
@@ -1091,11 +923,9 @@
     function showTab(tab) {
       document.querySelectorAll("main > section").forEach((s) => s.classList.add("hidden"));
       document.getElementById(`tab-${tab}`).classList.remove("hidden");
-
       document.querySelectorAll(".nav-pill").forEach((b) => {
         b.classList.toggle("active", b.dataset.tab === tab);
       });
-
       if (tab === "cases") drawCases();
       if (tab === "archive") drawArchive();
     }
@@ -1108,12 +938,11 @@
 
     function drawHomeLevels() {
       const defs = [
-        { key: "easy", title: "Kolay (10 Vaka)", desc: "Açık ipuçları, basit şifreler ve temel çelişki bulmacaları." },
-        { key: "medium", title: "Orta (15 Vaka)", desc: "Saat kayıtları, çelişkili ifadeler ve ipucu eşleştirme dosyaları." },
-        { key: "hard", title: "Zor (20 Vaka)", desc: "Zaman çizelgesi analizi, kilit kodları ve derin çıkarım vakaları." }
+        { key: "easy", title: "Kolay (10 Vaka)", desc: "Net ipuçları ve ✓ / ✕ tablosuyla hızlı çözüm dosyaları." },
+        { key: "medium", title: "Orta (15 Vaka)", desc: "Saat kayıtları, fiş kanıtları ve çelişki eleme vakaları." },
+        { key: "hard", title: "Zor (20 Vaka)", desc: "Zaman çizelgesi, telefon sinyali ve derin çıkarım dosyaları." }
       ];
-      const box = document.getElementById("homeLevels");
-      box.innerHTML = defs
+      document.getElementById("homeLevels").innerHTML = defs
         .map((d) => {
           const list = ALL.filter((c) => c.level === d.key);
           const done = list.filter((c) => db.solved.includes(c.id)).length;
@@ -1164,7 +993,7 @@
                 <div class="card-text">${c.summary}</div>
               </div>
               <button class="btn btn-sm ${isDone ? "" : "btn-gold"}" onclick="openCase('${c.id}')">
-                ${isDone ? "Dosyayı & Mektubu Gör" : "Bulmacayı Aç"}
+                ${isDone ? "Tabloyu & Mektubu Gör" : "Tabloyu Aç"}
               </button>
             </div>
           `;
@@ -1172,63 +1001,127 @@
         .join("");
     }
 
+    function getMarkState(caseId, sIdx, cIdx) {
+      const key = `${caseId}_${sIdx}_${cIdx}`;
+      return db.marks[key] || 0; // 0: boş, 1: ✓, 2: ✕
+    }
+
+    function cycleMark(caseId, sIdx, cIdx) {
+      const key = `${caseId}_${sIdx}_${cIdx}`;
+      const cur = db.marks[key] || 0;
+      db.marks[key] = (cur + 1) % 3;
+      writeStore();
+      renderCaseDialog(caseId);
+    }
+
+    function markSymbol(val) {
+      if (val === 1) return "✓";
+      if (val === 2) return "✕";
+      return "·";
+    }
+
+    function markClass(val) {
+      if (val === 1) return "mark-btn tick";
+      if (val === 2) return "mark-btn cross";
+      return "mark-btn";
+    }
+
     function openCase(id) {
+      activeCaseId = id;
+      renderCaseDialog(id);
+      document.getElementById("caseOverlay").classList.add("open");
+    }
+
+    function renderCaseDialog(id) {
       const c = ALL.find((item) => item.id === id);
       if (!c) return;
       const isDone = db.solved.includes(c.id);
 
-      const inputOrChoice =
-        c.puzzle.kind === "choice"
-          ? `<div class="choices">
-              ${c.puzzle.options
-                .map(
-                  (opt) =>
-                    `<button class="choice" onclick="submitAnswer('${c.id}', '${opt.replace(/'/g, "\\'")}')">${opt}</button>`
-                )
-                .join("")}
-            </div>`
-          : `<div class="field-group" style="margin-top:10px; margin-bottom:0;">
-              <input id="ans_${c.id}" class="field" type="text" placeholder="Cevabını yaz..." />
-              <button class="btn btn-gold btn-sm" onclick="submitAnswer('${c.id}', document.getElementById('ans_${c.id}').value)">Doğrula</button>
-            </div>`;
+      const headerCols = c.criteria
+        .map((crit) => `<th>${crit}</th>`)
+        .join("");
+
+      const rowsHtml = c.suspects
+        .map((sus, sIdx) => {
+          const cells = c.criteria
+            .map((_, cIdx) => {
+              const st = getMarkState(c.id, sIdx, cIdx);
+              return `<td><button class="${markClass(st)}" onclick="cycleMark('${c.id}', ${sIdx}, ${cIdx})">${markSymbol(st)}</button></td>`;
+            })
+            .join("");
+          return `<tr><td>${sus}</td>${cells}</tr>`;
+        })
+        .join("");
+
+      const suspectOptions = c.suspects
+        .map((sus) => `<option value="${sus}">${sus}</option>`)
+        .join("");
 
       document.getElementById("caseDialog").innerHTML = `
         <div class="dialog-head">
           <div>
-            <div class="kicker">${levelText(c.level).toUpperCase()} VAKA</div>
+            <div class="kicker">${levelText(c.level).toUpperCase()} VAKA • MANTIK TABLOSU</div>
             <h3>${c.title}</h3>
           </div>
           <button class="x-btn" onclick="closeOverlay('caseOverlay')">×</button>
         </div>
         <p class="card-text">${c.summary}</p>
+
         <div class="clues">
           ${c.clues.map((cl, i) => `<div class="clue"><strong>İpucu ${i + 1}:</strong> ${cl}</div>`).join("")}
         </div>
-        <div class="puzzle-panel">
-          <h4>Bulmaca</h4>
-          <p style="font-size:0.92rem;">${c.puzzle.prompt}</p>
-          ${inputOrChoice}
-          <div class="msg" id="msg_${c.id}"></div>
+
+        <p style="font-size:0.84rem; color:var(--text-muted); margin-top:10px;">
+          Hücrelere tıklayarak <strong>·</strong> → <strong>✓</strong> → <strong>✕</strong> şeklinde işaretle:
+        </p>
+        <div class="matrix-wrap">
+          <table class="logic-grid">
+            <thead>
+              <tr>
+                <th>Şüpheli / Kişi</th>
+                ${headerCols}
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+            </tbody>
+          </table>
         </div>
+
+        <div class="accuse-panel">
+          <h4>Faili Belirle</h4>
+          <div class="field-group" style="margin-bottom:0;">
+            <select id="culpritSelect_${c.id}" class="select">
+              <option value="">Şüpheli seç...</option>
+              ${suspectOptions}
+            </select>
+            <button class="btn btn-gold btn-sm" onclick="accuseCulprit('${c.id}')">Suçlamayı Onayla</button>
+          </div>
+          <div class="msg" id="accuseMsg_${c.id}"></div>
+        </div>
+
         <div class="letter" id="letter_${c.id}" style="display:${isDone ? "block" : "none"};">
           <h4>İtiraf Mektubu — Fail: ${c.culprit}</h4>
           <p>${c.confession}</p>
         </div>
       `;
-      document.getElementById("caseOverlay").classList.add("open");
     }
 
-    function submitAnswer(id, val) {
+    function accuseCulprit(id) {
       const c = ALL.find((item) => item.id === id);
-      const msg = document.getElementById(`msg_${id}`);
-      if (!c || !msg) return;
+      const sel = document.getElementById(`culpritSelect_${id}`);
+      const msg = document.getElementById(`accuseMsg_${id}`);
+      if (!c || !sel || !msg) return;
 
-      const guess = String(val || "").trim().toLowerCase();
-      const target = String(c.puzzle.answer).trim().toLowerCase();
+      if (!sel.value) {
+        msg.className = "msg bad";
+        msg.textContent = "Önce tablodaki ipuçlarına göre bir şüpheli seç.";
+        return;
+      }
 
-      if (guess === target) {
+      if (sel.value === c.culprit) {
         msg.className = "msg good";
-        msg.textContent = `Doğru çözüm! Fail: ${c.culprit}. İtiraf mektubu açıldı.`;
+        msg.textContent = `Doğru suçlama! Fail: ${c.culprit}. İtiraf mektubu açıldı.`;
         if (!db.solved.includes(id)) {
           db.solved.push(id);
           writeStore();
@@ -1240,7 +1133,7 @@
         if (letter) letter.style.display = "block";
       } else {
         msg.className = "msg bad";
-        msg.textContent = `Eşleşmedi. İpucu: ${c.puzzle.hint}`;
+        msg.textContent = `Bu kişi değil. İpucu: ${c.hint}`;
       }
     }
 
@@ -1248,7 +1141,7 @@
       const box = document.getElementById("archiveList");
       const list = ALL.filter((c) => db.solved.includes(c.id));
       if (!list.length) {
-        box.innerHTML = `<div class="info-card"><p class="card-text">Henüz çözülmüş dosya yok. Vakalar sekmesinden bulmacaları çözüp itiraf mektuplarını buraya toplayabilirsin.</p></div>`;
+        box.innerHTML = `<div class="info-card"><p class="card-text">Henüz çözülmüş dosya yok. Vakalar sekmesinden tabloyu kullanarak bulmacaları çözüp itiraf mektuplarını toplayabilirsin.</p></div>`;
         return;
       }
       box.innerHTML = list
@@ -1275,19 +1168,19 @@
         <div class="dialog-head">
           <div>
             <div class="kicker">3 ADIMLI HIZLI EĞİTİM</div>
-            <h3>Dedektiflik Mantığını Test Et</h3>
+            <h3>Tablo ile Çözüm Mantığı</h3>
           </div>
           <button class="x-btn" onclick="closeTut()">×</button>
         </div>
         <p class="card-text">
-          Deneme senaryosu: Olay saati <strong>19:30</strong>. Şüpheli <strong>Kerem</strong> o saatte sinemada olduğunu söyledi; ancak elindeki bilet <strong>21:00</strong> seansına ait.
+          Olay saati <strong>19:30</strong>. Şüpheli <strong>Kerem</strong> 19:30’da sinemada olduğunu söyledi ama bileti <strong>21:00</strong> seansına ait. Tabloda çelişen satıra <strong>✕</strong>, tutarlı kanıta <strong>✓</strong> koyarak ilerlersin.
         </p>
-        <div class="puzzle-panel">
-          <h4>Deneme Bulmacası</h4>
-          <p style="font-size:0.9rem;">Bu durumda Kerem’in ifadesi nasıl değerlendirilmelidir?</p>
-          <div class="choices">
-            <button class="choice" onclick="answerTut(false)">Saat farkına rağmen tamamen tutarlıdır</button>
-            <button class="choice" onclick="answerTut(true)">19:30 ile 21:00 uyuşmadığı için çelişkilidir</button>
+        <div class="accuse-panel">
+          <h4>Deneme Kontrolü</h4>
+          <p style="font-size:0.9rem; margin-bottom:10px;">19:30 olay saatine rağmen 21:00 bileti gösteren şüphelinin ifadesi neyi gösterir?</p>
+          <div class="action-row">
+            <button class="btn btn-sm" onclick="answerTut(false)">İfadesi doğrudur</button>
+            <button class="btn btn-gold btn-sm" onclick="answerTut(true)">Saat uyuşmazlığı vardır (✕)</button>
           </div>
           <div class="msg" id="tutMsg"></div>
         </div>
@@ -1300,12 +1193,12 @@
       if (!m) return;
       if (ok) {
         m.className = "msg good";
-        m.textContent = "Harika! Çelişkiyi yakaladın. Artık vakalara geçebilirsin.";
+        m.textContent = "Harika! Mantık tablosuyla çelişkiyi yakaladın. Şimdi vakalara geçebilirsin.";
         db.tutSeen = true;
         writeStore();
       } else {
         m.className = "msg bad";
-        m.textContent = "Olay saati 19:30 iken 21:00 bileti bu saatle örtüşmez.";
+        m.textContent = "19:30 ile 21:00 aynı saat değil; bu bir çelişki işareti (✕).";
       }
     }
 
@@ -1320,8 +1213,9 @@
     }
 
     function clearProgress() {
-      if (confirm("Çözülen vakalar ve rütbe ilerlemesi sıfırlansın mı?")) {
+      if (confirm("Çözülen vakalar, tablo işaretleri ve rütbe ilerlemesi sıfırlansın mı?")) {
         db.solved = [];
+        db.marks = {};
         writeStore();
         refreshHUD();
         drawHomeLevels();
